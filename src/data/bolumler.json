@@ -1,0 +1,41 @@
+{
+  "1": {
+    "name": "İlk gece",
+    "emek": 150,
+    "skyStart": 6,
+    "sky": { "default": 10 },
+    "hatchDelay": 8,
+    "cards": ["ladybug", "trap", "bt", "kurek"],
+    "plan": [
+      { "t": 0, "ev": "day", "text": "İlk gece", "sub": "Akşam oluyor. Bu gece salkım güvesi uçacak.", "weather": "güneşli" },
+      { "t": 16, "ev": "night", "n": { "choice": [ { "p": 0.5, "range": [20, 26] }, { "p": 0.5, "range": [2, 4] } ] } },
+      { "t": [5, 28, 34, 40, 46, 52], "type": "aphid", "fast": true }
+    ]
+  },
+  "2": {
+    "name": "Dört günlük sezon",
+    "emek": 150,
+    "skyStart": 4,
+    "sky": { "default": 12, "yağmurlu": 14 },
+    "hatchDelay": 12,
+    "cards": "all",
+    "plan": [
+      { "t": 0, "ev": "day", "text": "1. gün", "sub": "Güneşli. Yaprak bitleri uyanıyor.", "weather": "güneşli" },
+      { "t": [20, 30, 38, 46, 52, 57], "type": "aphid" },
+      { "t": 50, "ev": "fore", "text": "Tahmin: yarın yağmur", "sub": "Nemli havada mildiyö yayılır. Bordo bulamacı hazırla." },
+      { "t": 62, "ev": "day", "text": "2. gün", "sub": "Yağmurlu ve nemli.", "weather": "yağmurlu" },
+      { "t": [68, 76, 86, 94, 100, 108], "type": "mildew" },
+      { "t": [70, 74, 82, 86, 92, 96, 104, 110], "type": "aphid" },
+      { "t": 114, "ev": "fore", "text": "Tuzaklarda ilk kelebekler", "sub": "Bu gece salkım güvesi uçacak. Tuzak kur; sabah sayıma bak." },
+      { "t": 124, "ev": "day", "text": "3. gün", "sub": "Bu gece güve uçuşu var.", "weather": "güneşli" },
+      { "t": [126, 132], "type": "aphid" },
+      { "t": 136, "ev": "night", "n": { "range": [16, 25] } },
+      { "t": [164, 170, 176, 182, 188], "type": "aphid", "big": [176] },
+      { "t": 192, "ev": "fore", "text": "Hasada 3 gün", "sub": "Güvenin 2. nesli bu gece uçacak. Ardından son dalga." },
+      { "t": 204, "ev": "day", "text": "Hasat öncesi", "sub": "2. nesil uçuşu ve son dalga!", "weather": "nemli", "fin": true },
+      { "t": 207, "ev": "night", "n": { "range": [6, 23] } },
+      { "t": { "from": 228, "step": 2.6, "count": 14 }, "type": "aphid", "big": { "every": 4, "offset": 3 } },
+      { "t": [230, 236, 242, 248, 254], "type": "mildew" }
+    ]
+  }
+}

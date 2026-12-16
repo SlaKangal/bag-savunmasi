@@ -1,0 +1,43 @@
+// ================= OYUN VERİSİ =================
+const CARDS = [
+  { k: 'kompost', n: 'Kompost', cost: 50, cd: 6, hp: 200, desc: 'Toprağı besler, düzenli emek üretir.' },
+  { k: 'ladybug', n: 'Uğur böceği', cost: 100, cd: 7, hp: 260, desc: 'Yaprak bitlerine uğur böceği salar. Güveye ve mantara etkisiz.' },
+  { k: 'trap', n: 'Feromon tuzağı', cost: 25, cd: 6, hp: 300, desc: 'Erkek güveleri çeker ve sayar. Uçuşun yoğunluğunu gösterir.' },
+  { k: 'bordo', n: 'Bordo bulamacı', cost: 75, cd: 8, hp: 220, desc: 'Bakırlı ilaç: önündeki 3 karede mildiyöyü yok eder.' },
+  { k: 'bt', n: 'Bt (biyolojik)', cost: 75, cd: 0, desc: 'Hazırlanması 20 sn sürer. Hazır olunca bağa dokun: yalnızca açıktaki tırtılları öldürür.' },
+  { k: 'ilac', n: 'Geniş spektrum ilaç', cost: 25, cd: 20, desc: '3×3 alandaki tüm böcekleri öldürür. Faydalı böcekler de ölür, direnç ve kalıntı artar.' },
+  { k: 'kurek', n: 'Kürek', cost: 0, cd: 0, desc: 'Bir birimi kaldırır.' }
+];
+const PEST = {
+  aphid: { hp: 95, spd: 16, dps: 18, harm: 4, n: 'Yaprak biti' },
+  moth: { hp: 30, spd: 36, dps: 0, harm: 6, n: 'Salkım güvesi' },
+  mildew: { hp: 300, spd: 12, dps: 14, harm: 10, n: 'Mildiyö' }
+};
+let S; const THR = 1.5, THRs = '1,5', BT_PREP = 20; let BT_LIFE = 15;
+function newState(level) {
+  level = level || 2;
+  S = { level, dayLabel: '', t: 0, corpses: [], rowDmg: [0, 0, 0, 0, 0], wxv: null, gt: 0, emek: 150, units: [], pests: [], shots: [], sprays: [], tokens: [], parts: [], fx: [], harvest: 100, res: 0, residue: 0, killedGood: 0, ilacUsed: 0, sel: null, cd: {}, skyT: 4, plan: [], pi: 0, banner: null, weather: 'güneşli', day: 1, state: 'play', tut: store.get('tut', 0) ? 99 : 0, caught: 0, killed: 0, paused: false, shake: 0, hover: null, endT: 0, nightOn: false, nightA: 0, nightQ: [], nightCount: 0, nightN: 0, eggs: [0, 0, 0, 0, 0], hatchAt: null, hatchF: 0, larvae: [], flights: [], btFx: 0, btUsed: 0, larvaKilled: 0, btPrep: null, btReady: false, btPrepAt: null, btLife: 0, btSpoiled: 0 };
+  CARDS.forEach(c => S.cd[c.k] = 0);
+  const LV = LEVELS[level];
+  S.avail = LV.cards === 'all' ? CARDS.map(c => c.k) : LV.cards.slice(); S.emek = LV.emek; S.skyT = LV.skyStart;
+  if (level === 1) { S.tut = 99; S.emek = window.__l1emek || LV.emek; S.l1 = { t0: 0, step: 0, firstOpen: null, btAt: null, endAt: null, prepAt: null, infoAt: null, morningAt: null, thrAt: null }; }
+  buildPlan();
+}
+function buildPlan() {
+  const LV = LEVELS[S.level], P = [];
+  const pick = n => {
+    if (typeof n === 'number') return n;
+    if (n.choice) { let r = Math.random(), o = n.choice[n.choice.length - 1]; for (const c of n.choice) { if (r < c.p) { o = c; break; } r -= c.p; } return pick(o); }
+    const [a, b] = n.range; return a + Math.floor(Math.random() * (b - a + 1));
+  };
+  const times = t => typeof t === 'number' ? [t] : Array.isArray(t) ? t : Array.from({ length: t.count }, (_, i) => t.from + i * t.step);
+  for (const e of LV.plan) {
+    if (e.ev === 'night') { const forced = S.level === 1 && window.__forceN; P.push({ t: e.t, ev: 'night', n: forced ? (e.n.choice && Math.random(), forced) : pick(e.n) }); continue; }
+    if (e.ev) { P.push({ t: e.t, ev: e.ev, text: e.text, sub: e.sub, weather: e.weather, fin: e.fin }); continue; }
+    const ts = (S.level === 1 && e.type === 'aphid' && window.__l1aphids) || times(e.t);
+    ts.forEach((t, i) => { const x = { t, type: e.type, r: e.r == null ? -1 : e.r }; if (e.fast) x.fast = true; if (e.big) x.big = Array.isArray(e.big) ? e.big.includes(t) : i % e.big.every === e.big.offset; P.push(x); });
+  }
+  P.sort((a, b) => a.t - b.t); S.plan = P;
+}
+const unitAt = (c, r) => S.units.find(u => u.c === c && u.r === r);
+

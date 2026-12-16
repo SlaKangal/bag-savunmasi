@@ -1,0 +1,52 @@
+# Bağ Savunması
+
+Kalecik'teki bir bağı zararlılardan korumaya dayanan, entegre zararlı yönetimini (IPM) oyunlaştıran şerit savunma oyunu. Tarayıcıda, telefonda ve masaüstünde çalışır.
+
+## Klasör yapısı
+
+```
+src/
+  index.template.html   HTML iskeleti (CSS ve JS yer tutucuları)
+  style.css             Arayüz stilleri (iki blok, "/* --- */" ile ayrılır)
+  data/bolumler.json    Bölümler: başlangıç emeği, açık kartlar, gökten emek aralığı, olay planı
+  js/                   Oyun kodu, ada göre sırayla birleştirilir
+    00-kurulum.js       Tuval, ölçekleme, yerel kayıt
+    10-ses.js           WebAudio ile üretilen sesler
+    20-cizim-yardimcilari.js  Birimler, zararlılar, asmalar, önbellekli çizimler
+    30-arka-plan.js     Arka plan, ışık, vinyet
+    40-oyun-verisi.js   Kartlar, zararlılar, oyun durumu, bölüm planının kurulması
+    50-guncelleme.js    Oyun döngüsü mantığı, gece uçuşu, tırtıllar, Bt, İlk Gece akışı
+    60-cizim.js         Kare çizimi, arayüz, afişler, sabah kartı
+    70-girdi.js         Dokunma, fare, klavye, yerleştirme
+    80-ogretici.js      Sezon öğreticisi
+    85-ekranlar.js      Açılış ve sonuç ekranları
+    90-dongu.js         requestAnimationFrame döngüsü, test kancası (window.__b)
+build.mjs               Hepsini dist/index.html tek dosyasında birleştirir
+dist/index.html         Oynanabilir çıktı
+tests/                  Playwright testleri
+```
+
+## Derleme
+
+```
+node build.mjs
+```
+
+Ağ ya da paket gerekmez. Çıktı tek bir HTML dosyasıdır; tarayıcıda doğrudan açılabilir.
+
+## Bölüm eklemek ya da değiştirmek
+
+`src/data/bolumler.json` içinde her bölümün `plan` listesi olayları tutar:
+
+- `{"t": 50, "ev": "fore", "text": "...", "sub": "..."}`: tahmin afişi. `ev: "day"` gün başlangıcıdır (`weather`, `fin` alır).
+- `{"t": 136, "ev": "night", "n": {"range": [16, 25]}}`: gece güve uçuşu. `n` sabit sayı, aralık ya da `{"choice": [{"p": 0.5, "range": [...]}, ...]}` olabilir.
+- `{"t": [20, 30], "type": "aphid"}`: zararlı doğuşu. `t` tek sayı, liste ya da `{"from", "step", "count"}` olabilir. `big` (liste ya da `{"every", "offset"}`), `fast`, `r` (sıra; yoksa rastgele) isteğe bağlıdır.
+
+## Testler
+
+```
+python3 tests/run_suite.py dist/index.html     # uçtan uca paket (~10 dk)
+python3 tests/esdeger.py eski.html yeni.html   # aynı tohumla iki sürümü karşılaştırır
+```
+
+Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon sonuçlarıdır; insan oyuncu testinin yerini tutmaz.
