@@ -41,6 +41,7 @@ async def main():
     async with async_playwright() as p:
         br = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         ctx = await br.new_context(viewport={'width': 1280, 'height': 720})
+        await ctx.add_init_script("try{localStorage.setItem('bag.unlockAll','true')}catch(e){}")
         pg = await ctx.new_page(); errs = []; attach(pg, errs)
 
         # 1 İlk açılış
@@ -132,7 +133,7 @@ async def main():
             await adv(pg, 120, True); await wait_end(pg)
             await pg.click('#next'); await pg.wait_for_timeout(200)
             b = await S(pg, "[S.level, S.state, Math.round(S.gt), S.emek, S.flights.length, S.units.length]")
-            rep('3d Tekrar oyna / Sezona geç', a[0] == 1 and a[1] == 'play' and a[4] == 0 and b[0] == 2 and b[1] == 'play' and b[4] == 0, f'tekrar: {a}, sezona geç: {b}')
+            rep('3d Tekrar oyna / Sonraki bölüm', a[0] == 1 and a[1] == 'play' and a[4] == 0 and b[0] == 3 and b[1] == 'play' and b[4] == 0, f'tekrar: {a}, sonraki (Yaz): {b}')
         except Exception as e: rep('3d Tekrar oyna / Sezona geç', False, 'istisna: ' + str(e)[:200])
 
         # 4 Sezon kazanma / kaybetme

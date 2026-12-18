@@ -7,8 +7,10 @@ Kalecik'teki bir bağı zararlılardan korumaya dayanan, entegre zararlı yönet
 | No | Bölüm | Süre | Öğrettiği |
 | --- | --- | --- | --- |
 | 1 | İlk gece | ~1 dk | Feromon tuzağıyla uçuşu izlemek, Bt'yi doğru zamanda kullanmak |
+| 3 | Yaz sıcağı | ~3,5 dk | Külleme ve kükürt: 32–34°C'de yanık ile külleme arasında seçim (makineye dokununca açılır/kapanır) |
 | 2 | Dört günlük sezon | ~5 dk | Yaprak biti, mildiyö, salkım güvesi; geniş spektrum ilacın bedeli |
-| 3 | Yaz sıcağı | ~3 dk | Külleme ve kükürt; 32°C üstünde kükürdü kapatmak (makineye dokununca açılır/kapanır) |
+
+Tablo, haritadaki oynanış sırasını izler (`MAP`, `src/js/85-ekranlar.js`); No sütunu bölüm verisindeki kimliktir. Her bölüm, öncekinden en az 1 yıldız alınınca açılır. Test için: açılış ekranındaki logoya 5 kez dokun, adrese `?hepsi` ekle ya da `localStorage['bag.unlockAll'] = 'true'`.
 
 Her bölüm yalnızca kendi kartlarını gösterir (`cards` alanı).
 
@@ -48,6 +50,7 @@ Ağ ya da paket gerekmez. Çıktı tek bir HTML dosyasıdır; tarayıcıda doğr
 
 `src/data/bolumler.json` içinde her bölümün `plan` listesi olayları tutar:
 
+- `{"t": 86, "ev": "temp", "temp": 33}`: gün içinde sıcaklık değişimi.
 - Gün olayı `temp` alırsa hasat panelinde sıcaklık görünür; 32°C ve üstünde kükürt yaprağı yakar, 35°C ve üstünde külleme yavaşlar.
 - `{"t": 50, "ev": "fore", "text": "...", "sub": "..."}`: tahmin afişi. `ev: "day"` gün başlangıcıdır (`weather`, `fin` alır).
 - `{"t": 136, "ev": "night", "n": {"range": [16, 25]}}`: gece güve uçuşu. `n` sabit sayı, aralık ya da `{"choice": [{"p": 0.5, "range": [...]}, ...]}` olabilir.

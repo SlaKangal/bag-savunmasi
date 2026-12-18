@@ -13,6 +13,7 @@ function update(dt) {
   while (S.pi < S.plan.length && S.plan[S.pi].t <= S.gt && S.tut >= 99) {
     const e = S.plan[S.pi++];
     if (e.ev === 'night') { startNight(e.n); continue; }
+    if (e.ev === 'temp') { const up = e.temp > S.temp; S.temp = e.temp; S.fx.push({ x: 820, y: 120, t: 1.8, text: `${up ? 'Isınıyor' : 'Serinliyor'}: ${e.temp}°C`, c: e.temp >= 32 ? '#c0571f' : '#6b7a1e' }); tone(up ? 740 : 520, 0.12, 'triangle', 0.07); continue; }
     if (e.ev) { S.banner = { text: e.text, sub: e.sub, t: 0, fore: e.ev === 'fore', icon: e.ev === 'day' ? (e.weather || 'güneşli') : /yağmur/.test(e.text) ? 'yağmurlu' : /kelebek/.test(e.text) ? 'moth' : 'grape' }; if (e.ev === 'day') { SFX.drum(); S.dayLabel = e.text; S.weather = e.weather || 'güneşli'; S.final = !!e.fin; if (e.temp != null) S.temp = e.temp; } else tone(988, 0.2, 'sine', 0.08); }
     else spawn(e.type, e.r, e);
   }
@@ -39,7 +40,7 @@ function update(dt) {
     u.t += dt; u.fire = Math.max(0, (u.fire || 0) - dt * 4); u.hurt = Math.max(0, (u.hurt || 0) - dt);
     if (u.k === 'kompost' && u.t >= u.rate) { u.t = 0; S.tokens.push({ x: u.x + (Math.random() - 0.5) * 20, y: u.y - 30, ty: u.y + 10, v: 25, life: 9 }); tone(1046, 0.08, 'sine', 0.05); }
     if (u.k === 'ladybug' && u.t >= 1.3) { const tgt = S.pests.some(p => p.r === u.r && p.type === 'aphid' && p.x > u.x - 10 && p.x < W + 10); if (tgt) { u.t = 0; u.fire = 1; S.shots.push({ x: u.x + 16, y: u.y - 20, r: u.r, ph: Math.random() * 6 }); SFX.shoot(); } }
-    if (u.k === 'kukurt' && !u.off && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'kulleme' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= 45; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 12, r: u.r, t: 0.5, sulfur: true }); SFX.spray(); if (S.temp >= 32) { const b = 0.8; S.harvest -= b; S.lossBurn = (S.lossBurn || 0) + b; S.rowDmg[u.r] += b; S.fx.push({ x: u.x, y: u.y - 46, t: 1.2, text: 'yaprak yanığı', c: '#c0571f' }); } } }
+    if (u.k === 'kukurt' && !u.off && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'kulleme' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; const p0 = tg.reduce((a, b) => (a.x < b.x ? a : b)); p0.hp -= 45; p0.hit = 0.15; S.sprays.push({ x: u.x + 30, y: u.y - 12, r: u.r, t: 0.5, sulfur: true }); SFX.spray(); if (S.temp >= 32) { const b = 0.8; S.harvest -= b; S.lossBurn = (S.lossBurn || 0) + b; S.rowDmg[u.r] += b; S.fx.push({ x: u.x, y: u.y - 46, t: 1.2, text: 'yaprak yanığı', c: '#c0571f' }); } } }
     if (u.k === 'bordo' && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'mildew' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= 42; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 9, r: u.r, t: 0.5 }); SFX.spray(); } }
   }
   // atışlar
@@ -99,10 +100,11 @@ function level1Tick() {
 }
 function level3Tick() {
   const L = S.l3 || (S.l3 = { step: 0 }), kk = S.units.filter(u => u.k === 'kukurt');
+  if (S.temp >= 32 && kk.some(u => u.off)) S.offHeat = (S.offHeat || 0) + 1 / 60;
   if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('kukurt')); showTip('Külleme ılık ve kuru havada yayılır. Kükürt makinesini küllemenin geldiği sıralara koy; önündeki 3 karede küllemeyi yok eder.', 'low'); }
   if (L.step === 1 && kk.length) { L.step = 2; S.tutPulse = null; setTimeout(() => { if (S.l3 === L && L.step === 2) hideTip(); }, 3500); }
-  if (L.step <= 2 && S.temp >= 32) { L.step = 3; showTip('35°C: kükürt yaprağı yakar. Kükürt makinelerine dokunup kapat. Külleme de bu sıcakta yavaşlar.', 'low'); }
-  if (L.step === 3 && S.temp >= 32 && kk.length && kk.every(u => u.off)) { L.step = 4; hideTip(); }
+  if (L.step <= 2 && S.temp >= 32) { L.step = 3; showTip('32°C üstünde kükürt her atışta yaprağı yakar; külleme ise ancak 35°C\'de yavaşlar. Makineye dokunarak kapatıp açabilirsin: yanığı mı, küllemenin yaklaşmasını mı göze alacaksın?', 'low'); setTimeout(() => { if (S.l3 === L && L.step === 3) hideTip(); }, 7000); }
+  if (L.step === 3 && S.temp >= 32 && kk.length && kk.some(u => u.off)) { L.step = 4; hideTip(); }
   if (L.step >= 3 && L.step < 5 && S.temp < 32) { L.step = 5; if (kk.some(u => u.off)) showTip('Hava serinledi. Kapalı kükürt makinelerine dokunup yeniden aç.', 'low'); }
   if (L.step === 5 && !kk.some(u => u.off) && tip.classList.contains('on')) { L.step = 6; hideTip(); }
 }

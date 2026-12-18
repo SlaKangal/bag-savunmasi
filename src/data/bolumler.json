@@ -270,22 +270,25 @@
         "t": 68,
         "ev": "fore",
         "text": "Tahmin: sıcak dalga",
-        "sub": "Yarın 35°C. Kükürt sıcakta yaprağı yakar."
+        "sub": "Yarın öğlen 36°C. 32°C üstünde kükürt yaprağı yakar."
       },
       {
         "t": 80,
         "ev": "day",
         "text": "2. gün",
-        "sub": "35°C! Kükürdü kapat; külleme de bu sıcakta yavaşlar.",
+        "sub": "Sabah 29°C, öğlen 36°C'ye çıkacak. Kükürdü ne zaman kapatacağına sen karar ver.",
         "weather": "sıcak",
-        "temp": 35
+        "temp": 29
       },
       {
         "t": [
-          82,
+          84,
           90,
-          98,
-          106
+          96,
+          102,
+          108,
+          114,
+          120
         ],
         "type": "kulleme"
       },
@@ -299,13 +302,13 @@
         "type": "aphid"
       },
       {
-        "t": 114,
+        "t": 124,
         "ev": "fore",
         "text": "Tahmin: serinliyor",
         "sub": "Yarın 27°C. Kükürdü yeniden aç."
       },
       {
-        "t": 122,
+        "t": 132,
         "ev": "day",
         "text": "3. gün",
         "sub": "27°C. Külleme yeniden hızlanıyor.",
@@ -315,7 +318,7 @@
       },
       {
         "t": {
-          "from": 124,
+          "from": 134,
           "step": 4,
           "count": 8
         },
@@ -323,7 +326,7 @@
       },
       {
         "t": {
-          "from": 126,
+          "from": 136,
           "step": 5,
           "count": 6
         },
@@ -332,6 +335,26 @@
           "every": 3,
           "offset": 2
         }
+      },
+      {
+        "t": 86,
+        "ev": "temp",
+        "temp": 33
+      },
+      {
+        "t": 100,
+        "ev": "temp",
+        "temp": 36
+      },
+      {
+        "t": 112,
+        "ev": "temp",
+        "temp": 33
+      },
+      {
+        "t": 126,
+        "ev": "temp",
+        "temp": 29
       }
     ]
   }

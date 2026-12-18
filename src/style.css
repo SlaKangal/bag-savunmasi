@@ -37,3 +37,16 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #rot{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#2f4a24;color:#fff6e3;padding:30px;font-size:20px}
 #rot svg{width:70px;height:70px;margin-bottom:12px}
 @media (orientation:portrait) and (max-width:700px){#rot.need{display:flex}}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;position:relative}
+.map::before{content:"";position:absolute;left:12%;right:12%;top:34px;border-top:4px dashed #d8bf8a;z-index:0}
+.lv{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px 12px;border:3px solid #c9a86a;border-radius:18px;background:#fff8e6;font:inherit;color:#3a2414;cursor:pointer;box-shadow:0 4px 0 #c9a86a;text-align:center;min-height:44px}
+.lv:not(.locked):active{transform:translateY(2px);box-shadow:0 2px 0 #c9a86a}
+.lv.locked{background:#efe6d2;border-color:#cfc2a6;box-shadow:0 4px 0 #cfc2a6;color:#8a7a62;cursor:not-allowed}
+.lvno{position:absolute;top:6px;left:10px;font-weight:800;font-size:13px;color:#a08050}
+.lvic{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #e3cf9f;display:flex;align-items:center;justify-content:center}
+.lvic svg{width:32px;height:32px}
+.lv b{font-size:17px;line-height:1.15}.lv .dur{font-size:13px;color:#8a6a40}
+.lvstars{display:flex;gap:2px}.lvstars svg{width:18px;height:18px}
+.lvdesc{font-size:13px;line-height:1.3;color:#6a5030}
+@media (max-height:500px){.lv{padding:6px 6px 8px;gap:1px}.lvic{width:36px;height:36px}.lvic svg{width:24px;height:24px}.map::before{top:26px}.lv b{font-size:15px}.lvdesc{font-size:11.5px}.lvstars svg{width:15px;height:15px}}
+
