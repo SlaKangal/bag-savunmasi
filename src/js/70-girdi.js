@@ -7,7 +7,7 @@ cv.addEventListener('pointerdown', e => {
   for (const tk of S.tokens) if (!tk.fly && Math.hypot(tk.x - p.x, tk.y - p.y) < 30) { tk.fly = true; S.emek += tk.v; S.fx.push({ x: 92, y: 66, t: 1, text: '+' + tk.v, c: '#e09a12' }); SFX.pick(); tutEvent('collect'); return; }
   // kart seç
   { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { SFX.no(); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
-  if (p.x > 900 && p.x < 958 && p.y > 2 && p.y < 52) { muted = !muted; store.set('muted', muted); return; }
+  if (p.x > 900 && p.x < 958 && p.y > 2 && p.y < 52) { pauseMenu(); return; }
   if (!S.sel) { const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u && u.k === 'kukurt') { u.off = !u.off; S.fx.push({ x: u.x, y: u.y - 50, t: 1.2, text: u.off ? 'kükürt kapandı' : 'kükürt açıldı', c: u.off ? '#7a6a52' : '#c79a00' }); tone(u.off ? 330 : 660, 0.08, 'square', 0.06); return; } }
   if (S.sel === 'bt' && p.y > Y0) { useBt(); return; }
   const cell = cellAtP(p); if (cell && S.sel) place(cell);
@@ -34,5 +34,5 @@ function spray(cell) {
   S.fx.push({ x: colX(cell.c), y: rowY(cell.r) - 40, t: 1.6, text: 'Böcekler +%30 dayanıklı' });
   tutEvent('ilac');
 }
-addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') { muted = !muted; store.set('muted', muted); } const n = +e.key; if (n >= 1 && n <= shown().length) { const c = shown()[n - 1]; if (c.k === 'bt' && !S.btReady) { prepBt(); return; } S.sel = S.sel === c.k ? null : c.k; } if (e.key === 'Escape') S.sel = null; });
+addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') { muted = !muted; store.set('muted', muted); } const n = +e.key; if (n >= 1 && n <= shown().length) { const c = shown()[n - 1]; if (c.k === 'bt' && !S.btReady) { prepBt(); return; } S.sel = S.sel === c.k ? null : c.k; } if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (S.sel && e.key === 'Escape') S.sel = null; else if ($('#ov').classList.contains('on')) { const r = $('#pResume'); if (r) r.click(); } else pauseMenu(); } });
 

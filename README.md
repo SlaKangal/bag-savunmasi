@@ -64,3 +64,10 @@ python3 tests/esdeger.py eski.html yeni.html   # aynı tohumla iki sürümü kar
 ```
 
 Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon sonuçlarıdır; insan oyuncu testinin yerini tutmaz.
+
+## Hikâye ve arayüz
+- `src/js/83-hikaye.js`: karakterler (Hasan Dede, Zeynep, Rıza), bölüm giriş/kapanış sahneleri (`STORY.in1/out1/in3/out3/in2/out2`), bölüm sonu sözü, duraklatma menüsü.
+- Sahneler bölüm başına bir kez gösterilir (`bag.hk_<anahtar>`); haritadaki "Hikâyeyi baştan göster" sıfırlar. Testlerde `bag.hkOff=true` hikâyeyi kapatır.
+- Oyun içi ipuçlarını Zeynep söyler (`showTip(metin, konum, kim)`).
+- Sağ üstteki düğme ya da P tuşu oyunu duraklatır; sekme gizlenince oyun kendiliğinden duraklar. Ses ayarı duraklatma menüsünde (M tuşu da çalışır).
+- Testler: `tests/hikaye.py` (hikâye akışı), `tests/ekran.py` (ekran görüntüleri).

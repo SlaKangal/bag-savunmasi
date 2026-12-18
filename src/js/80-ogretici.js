@@ -1,6 +1,6 @@
 // ================= ÖĞRETİCİ =================
 const tip = $('#tip');
-function showTip(text, rect) { $('#tipT').textContent = text; tip.classList.add('on'); tip.style.top = rect === 'low' ? 'auto' : '12px'; tip.style.bottom = rect === 'low' ? '14px' : 'auto'; }
+function showTip(text, rect, who) { const f = FACE[who || 'zeynep']; $('#tipF').innerHTML = f.svg; $('#tipF').style.background = f.bg; $('#tipT').textContent = text; tip.classList.add('on'); tip.style.top = rect === 'low' ? 'auto' : '12px'; tip.style.bottom = rect === 'low' ? '14px' : 'auto'; }
 function hideTip() { tip.classList.remove('on'); S.tutPulse = null; }
 $('#tipX').onclick = () => { if (S.level === 1) { hideTip(); return; } S.tut = 99; store.set('tut', 1); hideTip(); };
 function tutTick() {

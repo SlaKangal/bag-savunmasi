@@ -41,7 +41,7 @@ async def main():
     async with async_playwright() as p:
         br = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         ctx = await br.new_context(viewport={'width': 1280, 'height': 720})
-        await ctx.add_init_script("try{localStorage.setItem('bag.unlockAll','true')}catch(e){}")
+        await ctx.add_init_script("try{localStorage.setItem('bag.unlockAll','true');localStorage.setItem('bag.hkOff','true')}catch(e){}")
         pg = await ctx.new_page(); errs = []; attach(pg, errs)
 
         # 1 İlk açılış
@@ -184,9 +184,10 @@ async def main():
         # 6b muted kalıcılığı
         try:
             m0 = await pg.evaluate("()=>localStorage.getItem('bag.muted')")
-            await tap(pg, 648 + 284, 28); m1 = await pg.evaluate("()=>localStorage.getItem('bag.muted')")
+            if not await pg.is_visible('#pSound'): await tap(pg, 648 + 284, 28); await pg.wait_for_timeout(100)
+            await pg.click('#pSound'); m1 = await pg.evaluate("()=>localStorage.getItem('bag.muted')")
             await pg.reload(); await pg.wait_for_timeout(300); m2 = await pg.evaluate("()=>localStorage.getItem('bag.muted')")
-            await pg.click('#l1'); await pg.wait_for_timeout(100); await tap(pg, 648 + 284, 28)
+            await pg.click('#l1'); await pg.wait_for_timeout(100)
             rep('6b Kayıt: ses kapalı', m1 != m0 and m2 == m1, f'önce {m0}, tıklayınca {m1}, reload sonrası {m2}')
         except Exception as e: rep('6b Kayıt: ses kapalı', False, 'istisna: ' + str(e)[:200])
 

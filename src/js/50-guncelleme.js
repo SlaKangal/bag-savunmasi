@@ -75,8 +75,8 @@ function update(dt) {
   if (S.level === 1) level1Tick(); else if (S.level === 3) level3Tick(); else tutTick();
   // son
   if (S.level === 1) return;
-  if (S.harvest < 70 && S.state === 'play') { S.state = 'lose'; setTimeout(endScreen, 900); SFX.lose(); }
-  if (S.state === 'play' && S.pi >= S.plan.length && !S.pests.length && !S.larvae.length && !S.nightOn && !S.nightQ.length && S.hatchAt == null && S.tut >= 99) { S.state = 'win'; setTimeout(endScreen, 1200); SFX.win(); burst(480, 300, 60, '#ffb627'); }
+  if (S.harvest < 70 && S.state === 'play') { S.state = 'lose'; setTimeout(finishLevel, 900); SFX.lose(); }
+  if (S.state === 'play' && S.pi >= S.plan.length && !S.pests.length && !S.larvae.length && !S.nightOn && !S.nightQ.length && S.hatchAt == null && S.tut >= 99) { S.state = 'win'; setTimeout(finishLevel, 1200); SFX.win(); burst(480, 300, 60, '#ffb627'); }
 }
 function burst(x, y, n, c) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 40 + Math.random() * 140; S.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 0.5 + Math.random() * 0.5, c, s: 2 + Math.random() * 3 }); } }
 
@@ -95,7 +95,7 @@ function level1Tick() {
   if (L.step >= 3 && L.endAt == null && S.hatchAt == null && !S.larvae.some(l => l.st === 'egg' || l.st === 'open') && S.pi >= S.plan.length && !S.pests.length) L.endAt = S.gt + 4;
   if (L.endAt != null && S.gt >= L.endAt && S.state === 'play') {
     for (const l of S.larvae) if (l.st === 'in') { const rest = (20 - l.t) * 0.1; S.lossLarva = (S.lossLarva || 0) + rest; S.harvest -= rest; S.rowDmg[l.r] += rest; }
-    S.state = 'win'; hideTip(); setTimeout(endScreen, 600); SFX.win();
+    S.state = 'win'; hideTip(); setTimeout(finishLevel, 600); SFX.win();
   }
 }
 function level3Tick() {
