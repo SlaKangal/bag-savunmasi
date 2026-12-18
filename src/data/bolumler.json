@@ -224,7 +224,7 @@
   },
   "3": {
     "name": "Yaz sıcağı",
-    "emek": 225,
+    "emek": 175,
     "skyStart": 4,
     "sky": {
       "default": 10

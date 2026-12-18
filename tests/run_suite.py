@@ -3,7 +3,7 @@
 import asyncio, sys, os, json
 from playwright.async_api import async_playwright
 
-SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/bag/bag.html')
+SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'dist', 'index.html'))
 URL = 'file://' + SRC
 RES = []
 HUMAN_MS = 120
