@@ -72,6 +72,7 @@ function update(dt) {
   if (S.banner) { S.banner.t += dt; if (S.banner.t > (S.banner.dur || 4.2)) S.banner = null; }
   S.shake *= 0.88;
   // öğretici
+  thrAlert();
   if (S.level === 1) level1Tick(); else if (S.level === 3) level3Tick(); else tutTick();
   // son
   if (S.level === 1) return;
@@ -80,6 +81,16 @@ function update(dt) {
 }
 function burst(x, y, n, c) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 40 + Math.random() * 140; S.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 0.5 + Math.random() * 0.5, c, s: 2 + Math.random() * 3 }); } }
 
+// Gece tuzak sayısı eşiği geçince Zeynep uyarır: Bt'yi hemen hazırla (hazırlık 20 sn sürer).
+function thrAlert() {
+  if (!S.nightOn) { S.thrTip = false; return; }
+  if (S.thrTip && (S.btPrep != null || S.btReady)) { S.thrTip = false; hideTip(); return; }
+  if (S.thrWarned === S.flights.length || !S.avail.includes('bt') || S.btReady || S.btPrep != null || (S.level === 2 && S.tut < 99)) return;
+  const k = S.units.filter(u => u.k === 'trap').length; if (!k || S.nightCount / k < THR) return;
+  S.thrWarned = S.flights.length; S.thrTip = true; S.tutPulse = cardRect(slotOf('bt'));
+  showTip(`Eşik aşıldı: tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek güve! Tırtıllar gelecek. Bt'yi şimdi hazırla, hazırlanması ${BT_PREP} sn sürer.`, 'low');
+  tone(880, 0.12, 'square', 0.06); tone(1175, 0.16, 'square', 0.06, 0.13);
+}
 function level1Tick() {
   const L = S.l1, traps = S.units.filter(u => u.k === 'trap').length;
   if (L.infoAt == null && S.nightOn && S.nightCount > 0) L.infoAt = S.gt;
