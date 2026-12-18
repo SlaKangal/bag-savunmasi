@@ -4,6 +4,7 @@ const CARDS = [
   { k: 'ladybug', n: 'Uğur böceği', cost: 100, cd: 7, hp: 260, desc: 'Yaprak bitlerine uğur böceği salar. Güveye ve mantara etkisiz.' },
   { k: 'trap', n: 'Feromon tuzağı', cost: 25, cd: 6, hp: 300, desc: 'Erkek güveleri çeker ve sayar. Uçuşun yoğunluğunu gösterir.' },
   { k: 'bordo', n: 'Bordo bulamacı', cost: 75, cd: 8, hp: 220, desc: 'Bakırlı ilaç: önündeki 3 karede mildiyöyü yok eder.' },
+  { k: 'kukurt', n: 'Kükürt', cost: 75, cd: 8, hp: 220, desc: 'Önündeki 3 karede küllemeyi yok eder. 32°C üstünde yaprağı yakar; dokunarak kapatıp açabilirsin.' },
   { k: 'bt', n: 'Bt (biyolojik)', cost: 75, cd: 0, desc: 'Hazırlanması 20 sn sürer. Hazır olunca bağa dokun: yalnızca açıktaki tırtılları öldürür.' },
   { k: 'ilac', n: 'Geniş spektrum ilaç', cost: 25, cd: 20, desc: '3×3 alandaki tüm böcekleri öldürür. Faydalı böcekler de ölür, direnç ve kalıntı artar.' },
   { k: 'kurek', n: 'Kürek', cost: 0, cd: 0, desc: 'Bir birimi kaldırır.' }
@@ -11,8 +12,10 @@ const CARDS = [
 const PEST = {
   aphid: { hp: 95, spd: 16, dps: 18, harm: 4, n: 'Yaprak biti' },
   moth: { hp: 30, spd: 36, dps: 0, harm: 6, n: 'Salkım güvesi' },
-  mildew: { hp: 300, spd: 12, dps: 14, harm: 10, n: 'Mildiyö' }
+  mildew: { hp: 300, spd: 12, dps: 14, harm: 10, n: 'Mildiyö' },
+  kulleme: { hp: 240, spd: 13, dps: 12, harm: 8, n: 'Külleme' }
 };
+const shown = () => CARDS.filter(c => S.avail.includes(c.k)), slotOf = k => shown().findIndex(c => c.k === k);
 let S; const THR = 1.5, THRs = '1,5', BT_PREP = 20; let BT_LIFE = 15;
 function newState(level) {
   level = level || 2;
@@ -20,6 +23,7 @@ function newState(level) {
   CARDS.forEach(c => S.cd[c.k] = 0);
   const LV = LEVELS[level];
   S.avail = LV.cards === 'all' ? CARDS.map(c => c.k) : LV.cards.slice(); S.emek = LV.emek; S.skyT = LV.skyStart;
+  if (level === 3) S.tut = 99;
   if (level === 1) { S.tut = 99; S.emek = window.__l1emek || LV.emek; S.l1 = { t0: 0, step: 0, firstOpen: null, btAt: null, endAt: null, prepAt: null, infoAt: null, morningAt: null, thrAt: null }; }
   buildPlan();
 }
@@ -33,7 +37,7 @@ function buildPlan() {
   const times = t => typeof t === 'number' ? [t] : Array.isArray(t) ? t : Array.from({ length: t.count }, (_, i) => t.from + i * t.step);
   for (const e of LV.plan) {
     if (e.ev === 'night') { const forced = S.level === 1 && window.__forceN; P.push({ t: e.t, ev: 'night', n: forced ? (e.n.choice && Math.random(), forced) : pick(e.n) }); continue; }
-    if (e.ev) { P.push({ t: e.t, ev: e.ev, text: e.text, sub: e.sub, weather: e.weather, fin: e.fin }); continue; }
+    if (e.ev) { P.push({ t: e.t, ev: e.ev, text: e.text, sub: e.sub, weather: e.weather, fin: e.fin, temp: e.temp }); continue; }
     const ts = (S.level === 1 && e.type === 'aphid' && window.__l1aphids) || times(e.t);
     ts.forEach((t, i) => { const x = { t, type: e.type, r: e.r == null ? -1 : e.r }; if (e.fast) x.fast = true; if (e.big) x.big = Array.isArray(e.big) ? e.big.includes(t) : i % e.big.every === e.big.offset; P.push(x); });
   }

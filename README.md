@@ -2,6 +2,16 @@
 
 Kalecik'teki bir bağı zararlılardan korumaya dayanan, entegre zararlı yönetimini (IPM) oyunlaştıran şerit savunma oyunu. Tarayıcıda, telefonda ve masaüstünde çalışır.
 
+## Bölümler
+
+| No | Bölüm | Süre | Öğrettiği |
+| --- | --- | --- | --- |
+| 1 | İlk gece | ~1 dk | Feromon tuzağıyla uçuşu izlemek, Bt'yi doğru zamanda kullanmak |
+| 2 | Dört günlük sezon | ~5 dk | Yaprak biti, mildiyö, salkım güvesi; geniş spektrum ilacın bedeli |
+| 3 | Yaz sıcağı | ~3 dk | Külleme ve kükürt; 32°C üstünde kükürdü kapatmak (makineye dokununca açılır/kapanır) |
+
+Her bölüm yalnızca kendi kartlarını gösterir (`cards` alanı).
+
 ## Klasör yapısı
 
 ```
@@ -38,6 +48,7 @@ Ağ ya da paket gerekmez. Çıktı tek bir HTML dosyasıdır; tarayıcıda doğr
 
 `src/data/bolumler.json` içinde her bölümün `plan` listesi olayları tutar:
 
+- Gün olayı `temp` alırsa hasat panelinde sıcaklık görünür; 32°C ve üstünde kükürt yaprağı yakar, 35°C ve üstünde külleme yavaşlar.
 - `{"t": 50, "ev": "fore", "text": "...", "sub": "..."}`: tahmin afişi. `ev: "day"` gün başlangıcıdır (`weather`, `fin` alır).
 - `{"t": 136, "ev": "night", "n": {"range": [16, 25]}}`: gece güve uçuşu. `n` sabit sayı, aralık ya da `{"choice": [{"p": 0.5, "range": [...]}, ...]}` olabilir.
 - `{"t": [20, 30], "type": "aphid"}`: zararlı doğuşu. `t` tek sayı, liste ya da `{"from", "step", "count"}` olabilir. `big` (liste ya da `{"every", "offset"}`), `fast`, `r` (sıra; yoksa rastgele) isteğe bağlıdır.

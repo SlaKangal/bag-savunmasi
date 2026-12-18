@@ -13,7 +13,7 @@ function update(dt) {
   while (S.pi < S.plan.length && S.plan[S.pi].t <= S.gt && S.tut >= 99) {
     const e = S.plan[S.pi++];
     if (e.ev === 'night') { startNight(e.n); continue; }
-    if (e.ev) { S.banner = { text: e.text, sub: e.sub, t: 0, fore: e.ev === 'fore', icon: e.ev === 'day' ? (e.weather || 'güneşli') : /yağmur/.test(e.text) ? 'yağmurlu' : /kelebek/.test(e.text) ? 'moth' : 'grape' }; if (e.ev === 'day') { SFX.drum(); S.dayLabel = e.text; S.weather = e.weather || 'güneşli'; S.final = !!e.fin; } else tone(988, 0.2, 'sine', 0.08); }
+    if (e.ev) { S.banner = { text: e.text, sub: e.sub, t: 0, fore: e.ev === 'fore', icon: e.ev === 'day' ? (e.weather || 'güneşli') : /yağmur/.test(e.text) ? 'yağmurlu' : /kelebek/.test(e.text) ? 'moth' : 'grape' }; if (e.ev === 'day') { SFX.drum(); S.dayLabel = e.text; S.weather = e.weather || 'güneşli'; S.final = !!e.fin; if (e.temp != null) S.temp = e.temp; } else tone(988, 0.2, 'sine', 0.08); }
     else spawn(e.type, e.r, e);
   }
   // gece uçuşu, sabah sayımı, tırtıllar
@@ -39,6 +39,7 @@ function update(dt) {
     u.t += dt; u.fire = Math.max(0, (u.fire || 0) - dt * 4); u.hurt = Math.max(0, (u.hurt || 0) - dt);
     if (u.k === 'kompost' && u.t >= u.rate) { u.t = 0; S.tokens.push({ x: u.x + (Math.random() - 0.5) * 20, y: u.y - 30, ty: u.y + 10, v: 25, life: 9 }); tone(1046, 0.08, 'sine', 0.05); }
     if (u.k === 'ladybug' && u.t >= 1.3) { const tgt = S.pests.some(p => p.r === u.r && p.type === 'aphid' && p.x > u.x - 10 && p.x < W + 10); if (tgt) { u.t = 0; u.fire = 1; S.shots.push({ x: u.x + 16, y: u.y - 20, r: u.r, ph: Math.random() * 6 }); SFX.shoot(); } }
+    if (u.k === 'kukurt' && !u.off && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'kulleme' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= 45; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 12, r: u.r, t: 0.5, sulfur: true }); SFX.spray(); if (S.temp >= 32) { const b = 0.8; S.harvest -= b; S.lossBurn = (S.lossBurn || 0) + b; S.rowDmg[u.r] += b; S.fx.push({ x: u.x, y: u.y - 46, t: 1.2, text: 'yaprak yanığı', c: '#c0571f' }); } } }
     if (u.k === 'bordo' && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'mildew' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= 42; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 9, r: u.r, t: 0.5 }); SFX.spray(); } }
   }
   // atışlar
@@ -57,11 +58,11 @@ function update(dt) {
     } else {
       const u = S.units.find(u => u.r === p.r && u.k !== 'trap' && p.x - u.x < 34 && p.x - u.x > -6);
       if (u) { p.eat = u; u.hurt = 0.15; u.hp -= PEST[p.type].dps * dt; if (Math.random() < dt * 4) SFX.munch(); if (u.hp <= 0) { u.dead = true; burst(u.x, u.y, 14, '#8a5a34'); SFX.pop(); } }
-      else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1); }
+      else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1) * (p.type === 'kulleme' && S.temp >= 35 ? 0.35 : 1); }
     }
     if (p.x < 150 && p.night) { p.hp = 0; p.reached = true; if (!p.male) { S.eggs[p.r]++; S.larvae.push({ r: p.r, f: S.flights.length, slot: Math.floor(Math.random() * 3), ox: Math.random() * 2 - 1, oy: Math.random(), hatch: null, st: 'egg', t: 0, acc: 0, ph: Math.random() * 6 }); } }
-    else if (p.x < 150) { p.hp = 0; p.reached = true; S.lossPest = (S.lossPest || 0) + PEST[p.type].harm * (p.big ? 2 : 1); S.harvest -= PEST[p.type].harm * (p.big ? 2 : 1); S.rowDmg[p.r] += PEST[p.type].harm * (p.big ? 2 : 1); S.shake = 8; SFX.harm(); burst(110, p.y, 14, '#7b3a8a'); S.fx.push({ x: 110, y: p.y - 30, t: 1.2, text: '-' + PEST[p.type].harm * (p.big ? 2 : 1) + '% hasat' }); }
-    if (p.hp <= 0 && !p.counted) { p.counted = true; if (!p.reached && !p.caught) { S.killed++; S.corpses.push({ type: p.type, x: p.x, y: p.y, r: p.r, big: p.big, ph: p.ph, t: 0.6 }); SFX.pop(); burst(p.x, p.y, 12, p.type === 'mildew' ? '#d8dcd2' : '#8bc34a'); } }
+    else if (p.x < 150) { p.hp = 0; p.reached = true; S.lossPest = (S.lossPest || 0) + PEST[p.type].harm * (p.big ? 2 : 1); S.lossBy = S.lossBy || {}; S.lossBy[p.type] = (S.lossBy[p.type] || 0) + PEST[p.type].harm * (p.big ? 2 : 1); S.harvest -= PEST[p.type].harm * (p.big ? 2 : 1); S.rowDmg[p.r] += PEST[p.type].harm * (p.big ? 2 : 1); S.shake = 8; SFX.harm(); burst(110, p.y, 14, '#7b3a8a'); S.fx.push({ x: 110, y: p.y - 30, t: 1.2, text: '-' + PEST[p.type].harm * (p.big ? 2 : 1) + '% hasat' }); }
+    if (p.hp <= 0 && !p.counted) { p.counted = true; if (!p.reached && !p.caught) { S.killed++; S.corpses.push({ type: p.type, x: p.x, y: p.y, r: p.r, big: p.big, ph: p.ph, t: 0.6 }); SFX.pop(); burst(p.x, p.y, 12, p.type === 'mildew' || p.type === 'kulleme' ? '#e8ebe0' : '#8bc34a'); } }
   }
   S.pests = S.pests.filter(p => p.hp > 0); S.units = S.units.filter(u => !u.dead);
   for (const pa of S.parts) { pa.x += pa.vx * dt; pa.y += pa.vy * dt; pa.vy += (pa.gr || 200) * dt; pa.life -= dt; } S.parts = S.parts.filter(p => p.life > 0);
@@ -70,7 +71,7 @@ function update(dt) {
   if (S.banner) { S.banner.t += dt; if (S.banner.t > (S.banner.dur || 4.2)) S.banner = null; }
   S.shake *= 0.88;
   // öğretici
-  if (S.level === 1) level1Tick(); else tutTick();
+  if (S.level === 1) level1Tick(); else if (S.level === 3) level3Tick(); else tutTick();
   // son
   if (S.level === 1) return;
   if (S.harvest < 70 && S.state === 'play') { S.state = 'lose'; setTimeout(endScreen, 900); SFX.lose(); }
@@ -83,11 +84,11 @@ function level1Tick() {
   if (L.infoAt == null && S.nightOn && S.nightCount > 0) L.infoAt = S.gt;
   if (L.thrAt == null && S.nightOn && traps && S.nightCount / traps >= THR) L.thrAt = S.gt;
   if (L.morningAt == null && S.flights.length) L.morningAt = S.gt;
-  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(CARDS.findIndex(c => c.k === 'trap')); showTip('Bu gece salkım güvesi uçacak ve karanlıkta göremeyeceksin. Feromon tuzağı erkek güveleri sayar. Yaprak bitlerine de uğur böceği lazım: emeğini bölüştür.', 'low'); }
+  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('trap')); showTip('Bu gece salkım güvesi uçacak ve karanlıkta göremeyeceksin. Feromon tuzağı erkek güveleri sayar. Yaprak bitlerine de uğur böceği lazım: emeğini bölüştür.', 'low'); }
   if (L.step === 1 && !S.nightOn && traps >= 2) { const e = S.plan.find(e => e.ev === 'night'); if (e && e.t > S.gt + 2.5 && S.plan.indexOf(e) >= S.pi) e.t = S.gt + 2.5; }
-  if (L.step === 1 && S.nightOn) { L.step = 2; S.tutPulse = cardRect(CARDS.findIndex(c => c.k === 'bt')); showTip(traps ? 'Tuzaklar sayıyor (üstteki sayaç). Uçuş yoğunsa Bt\'yi hazırlamaya başla: hazırlanması 20 sn sürer, hazır karışım 15 sn içinde kullanılmalı.' : 'Tuzak yok: gece hiçbir şey göremiyorsun. Sabah salkımlara bakıp karar vereceksin. Bt\'nin hazırlanması 20 sn sürer.', 'low'); }
+  if (L.step === 1 && S.nightOn) { L.step = 2; S.tutPulse = cardRect(slotOf('bt')); showTip(traps ? 'Tuzaklar sayıyor (üstteki sayaç). Uçuş yoğunsa Bt\'yi hazırlamaya başla: hazırlanması 20 sn sürer, hazır karışım 15 sn içinde kullanılmalı.' : 'Tuzak yok: gece hiçbir şey göremiyorsun. Sabah salkımlara bakıp karar vereceksin. Bt\'nin hazırlanması 20 sn sürer.', 'low'); }
   if (L.step === 2 && !S.nightOn && S.flights.length && S.banner && tip.classList.contains('on')) hideTip();
-  if (L.step === 2 && !S.nightOn && S.flights.length && !S.banner) { L.step = 3; S.tutPulse = cardRect(CARDS.findIndex(c => c.k === 'bt')); showTip('Yumurtaya ilaç işlemez. Tırtıllar çıkınca hazır Bt\'yi seç ve bağa (soldaki asmalara) dokun.', 'low'); setTimeout(() => { if (S.l1 === L && L.step === 3) hideTip(); }, 6000); }
+  if (L.step === 2 && !S.nightOn && S.flights.length && !S.banner) { L.step = 3; S.tutPulse = cardRect(slotOf('bt')); showTip('Yumurtaya ilaç işlemez. Tırtıllar çıkınca hazır Bt\'yi seç ve bağa (soldaki asmalara) dokun.', 'low'); setTimeout(() => { if (S.l1 === L && L.step === 3) hideTip(); }, 6000); }
   if (L.step === 3 && L.firstOpen != null) { L.step = 4; showTip(S.btReady ? 'Şimdi! Tırtıllar açıkta. Sarı halka bitince taneye girerler.' : S.btPrep != null ? 'Tırtıllar açıkta ama Bt henüz hazır değil. Hazır olur olmaz kullan.' : 'Tırtıllar açıkta. Bt hazırlamadıysan artık geç kalabilirsin.', 'low'); }
   if (L.step === 4 && (L.btAt != null || !S.larvae.some(l => l.st === 'open'))) { L.step = 5; hideTip(); }
   if (L.step >= 3 && L.endAt == null && S.hatchAt == null && !S.larvae.some(l => l.st === 'egg' || l.st === 'open') && S.pi >= S.plan.length && !S.pests.length) L.endAt = S.gt + 4;
@@ -95,6 +96,15 @@ function level1Tick() {
     for (const l of S.larvae) if (l.st === 'in') { const rest = (20 - l.t) * 0.1; S.lossLarva = (S.lossLarva || 0) + rest; S.harvest -= rest; S.rowDmg[l.r] += rest; }
     S.state = 'win'; hideTip(); setTimeout(endScreen, 600); SFX.win();
   }
+}
+function level3Tick() {
+  const L = S.l3 || (S.l3 = { step: 0 }), kk = S.units.filter(u => u.k === 'kukurt');
+  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('kukurt')); showTip('Külleme ılık ve kuru havada yayılır. Kükürt makinesini küllemenin geldiği sıralara koy; önündeki 3 karede küllemeyi yok eder.', 'low'); }
+  if (L.step === 1 && kk.length) { L.step = 2; S.tutPulse = null; setTimeout(() => { if (S.l3 === L && L.step === 2) hideTip(); }, 3500); }
+  if (L.step <= 2 && S.temp >= 32) { L.step = 3; showTip('35°C: kükürt yaprağı yakar. Kükürt makinelerine dokunup kapat. Külleme de bu sıcakta yavaşlar.', 'low'); }
+  if (L.step === 3 && S.temp >= 32 && kk.length && kk.every(u => u.off)) { L.step = 4; hideTip(); }
+  if (L.step >= 3 && L.step < 5 && S.temp < 32) { L.step = 5; if (kk.some(u => u.off)) showTip('Hava serinledi. Kapalı kükürt makinelerine dokunup yeniden aç.', 'low'); }
+  if (L.step === 5 && !kk.some(u => u.off) && tip.classList.contains('on')) { L.step = 6; hideTip(); }
 }
 function startNight(n) {
   S.nightOn = true; S.nightN = n; S.nightCount = 0; S.eggs = [0, 0, 0, 0, 0]; S.nightQ = [];

@@ -6,8 +6,9 @@ cv.addEventListener('pointerdown', e => {
   // emek topla
   for (const tk of S.tokens) if (!tk.fly && Math.hypot(tk.x - p.x, tk.y - p.y) < 30) { tk.fly = true; S.emek += tk.v; S.fx.push({ x: 92, y: 66, t: 1, text: '+' + tk.v, c: '#e09a12' }); SFX.pick(); tutEvent('collect'); return; }
   // kart seç
-  for (let i = 0; i < CARDS.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = CARDS[i]; if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { SFX.no(); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } }
+  { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { SFX.no(); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
   if (p.x > 900 && p.x < 958 && p.y > 2 && p.y < 52) { muted = !muted; store.set('muted', muted); return; }
+  if (!S.sel) { const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u && u.k === 'kukurt') { u.off = !u.off; S.fx.push({ x: u.x, y: u.y - 50, t: 1.2, text: u.off ? 'kükürt kapandı' : 'kükürt açıldı', c: u.off ? '#7a6a52' : '#c79a00' }); tone(u.off ? 330 : 660, 0.08, 'square', 0.06); return; } }
   if (S.sel === 'bt' && p.y > Y0) { useBt(); return; }
   const cell = cellAtP(p); if (cell && S.sel) place(cell);
 });
@@ -27,11 +28,11 @@ function place(cell) {
 function spray(cell) {
   S.ilacUsed++; S.res++; S.residue += S.final ? 2 : 1; SFX.boom(); S.shake = 10;
   const x0 = X0 + (cell.c - 1) * CW, x1 = X0 + (cell.c + 2) * CW;
-  for (const p of S.pests) if (p.type !== 'mildew' && Math.abs(p.r - cell.r) <= 1 && p.x > x0 && p.x < x1) { p.hp = 0; }
+  for (const p of S.pests) if ((p.type === 'aphid' || p.type === 'moth') && Math.abs(p.r - cell.r) <= 1 && p.x > x0 && p.x < x1) { p.hp = 0; }
   for (const u of S.units) if (u.k === 'ladybug' && Math.abs(u.r - cell.r) <= 1 && Math.abs(u.c - cell.c) <= 1) { u.dead = true; S.killedGood++; S.fx.push({ x: u.x, y: u.y - 30, t: 1.4, text: 'faydalı böcek!' }); }
   for (let i = 0; i < 40; i++) S.parts.push({ x: x0 + Math.random() * CW * 3, y: Y0 + (cell.r - 1) * CH + Math.random() * CH * 3, vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 40, life: 1 + Math.random(), c: 'rgba(214,69,53,.55)', s: 4 + Math.random() * 6, gr: -10 });
   S.fx.push({ x: colX(cell.c), y: rowY(cell.r) - 40, t: 1.6, text: 'Böcekler +%30 dayanıklı' });
   tutEvent('ilac');
 }
-addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') { muted = !muted; store.set('muted', muted); } const n = +e.key; if (n >= 1 && n <= CARDS.length && S.avail.includes(CARDS[n - 1].k)) { const c = CARDS[n - 1]; if (c.k === 'bt' && !S.btReady) { prepBt(); return; } S.sel = S.sel === c.k ? null : c.k; } if (e.key === 'Escape') S.sel = null; });
+addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') { muted = !muted; store.set('muted', muted); } const n = +e.key; if (n >= 1 && n <= shown().length) { const c = shown()[n - 1]; if (c.k === 'bt' && !S.btReady) { prepBt(); return; } S.sel = S.sel === c.k ? null : c.k; } if (e.key === 'Escape') S.sel = null; });
 

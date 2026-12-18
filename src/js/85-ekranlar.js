@@ -7,12 +7,33 @@ function startScreen() {
   <p>En güçlü silah her zaman en iyi çözüm değil: geniş spektrumlu ilaç faydalı böcekleri de öldürür, zararlıların direncini artırır ve ürüne kalıntı bırakır.</p>
   <div class="facts"><div><b>Kompost</b>: emek üretir.</div><div><b>Uğur böceği</b>: yaprak bitlerini yer.</div><div><b>Feromon tuzağı</b>: erkek güveleri sayar, uçuşu izler.</div><div><b>Bordo bulamacı</b>: mildiyöye karşı bakırlı koruma.</div><div><b>Bt</b>: tırtılları seçici öldürür, ama sadece salkımın üstünde açıktayken.</div></div>
   <p style="font-size:14px;color:#7a5a3a;margin-top:12px">Prototip. Klavyede 1-7 tuşları kartları seçer.${store.get('tut', 0) ? ' <button id="tutAgain" style="font:inherit;color:#5e2463;text-decoration:underline;min-height:32px">Sezon öğreticisini tekrar oyna</button>' : ''}</p>
-  <div class="row"><button class="btn" id="l1">İlk gece · ~1 dk</button><button class="btn g" id="go">Dört günlük sezon</button></div>`);
+  <div class="row"><button class="btn" id="l1">İlk gece · ~1 dk</button><button class="btn g" id="go">Dört günlük sezon</button><button class="btn g" id="l3">Yaz sıcağı · ~3 dk</button></div>`);
   $('#l1').onclick = () => { ac(); SFX.drum(); closeOv(); newState(1); };
   $('#go').onclick = () => { ac(); SFX.drum(); closeOv(); newState(2); };
+  $('#l3').onclick = () => { ac(); SFX.drum(); closeOv(); newState(3); };
   const ta = $('#tutAgain'); if (ta) ta.onclick = () => { store.set('tut', 0); ac(); closeOv(); newState(2); };
 }
-function endScreen() { if (S.level === 1) return endScreen1(); endScreen2(); }
+function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); endScreen2(); }
+function endScreen3() {
+  const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};
+  const stars = win ? (hv >= 90 && burn < 2 ? 3 : hv >= 82 ? 2 : 1) : 0; if (stars > store.get('best3', 0)) store.set('best3', stars);
+  const r = x => Math.round(x);
+  const worst = [['burn', burn], ['kul', lb.kulleme || 0], ['aph', lb.aphid || 0]].sort((x, y) => y[1] - x[1])[0];
+  let lesson;
+  if (worst[1] < 3) lesson = burn > 0 ? `İyi sezon. Sıcakta kükürt biraz yaktı (%${r(burn)}); dalga başlar başlamaz kapatırsan o kayıp da olmaz.` : 'Kükürdü doğru zamanda açıp kapattın: ılıkta küllemeyi durdurdun, sıcakta yaprağı korudun.';
+  else if (worst[0] === 'burn') lesson = `Sıcak dalgada kükürt açık kaldı ve yaprakları yaktı: hasatın %${r(burn)}'i yanıklıktan gitti. 32°C üstünde kükürt makinelerine dokunup kapat; külleme o sıcakta zaten yavaşlar.`;
+  else if (worst[0] === 'kul') lesson = `En büyük kayıp küllemeden geldi (%${r(lb.kulleme)}). Ilık günlerde küllemenin geldiği her sıraya kükürt koy ve açık tut; sıcak dalga bitince yeniden açmayı unutma.`;
+  else lesson = `En büyük kayıp yaprak bitlerinden geldi (%${r(lb.aphid)}). Kükürt yaprak bitine işlemez; o sıralara uğur böceği koy.`;
+  overlay(`<h2>${!win ? 'Hasat kaybedildi' : stars === 3 ? 'Yazı kusursuz atlattın!' : 'Yaz atlatıldı'}</h2>
+  <p>${win ? `Bağ yazı %${hv} hasatla tamamladı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için bölüm kaybedildi.'}</p>
+  ${win ? `<div class="stars">${[1, 2, 3].map(i => STAR(i <= stars)).join('')}</div>` : ''}
+  <div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>%${r(lb.kulleme || 0)}</b><span>külleme kaybı</span></div><div><b>%${r(burn)}</b><span>kükürt yanığı</span></div><div><b>%${r(lb.aphid || 0)}</b><span>yaprak biti kaybı</span></div></div>
+  <div class="facts"><div>${lesson}</div>
+  <div><b>Gerçekte de böyle:</b> Külleme, mildiyöden farklı olarak yağmura ihtiyaç duymaz; ılık havada yayılır, çok sıcak günlerde gelişimi yavaşlar. Kükürt küllemeye karşı yaygın kullanılır, ama yaklaşık 30–32°C üstünde yapraklarda yanıklık yapabilir; bu yüzden sıcak saatlerde uygulanmaz.</div></div>
+  <div class="row"><button class="btn" id="again">Tekrar oyna</button><button class="btn g" id="menu">Bölümler</button></div>`);
+  $('#again').onclick = () => { ac(); SFX.drum(); closeOv(); newState(3); };
+  $('#menu').onclick = () => { ac(); startScreen(); };
+}
 function endScreen1() {
   const f = S.flights[0] || { k: 0, per: null, larvae: 0, bt: 0, bored: 0 }, L = S.l1, hv = Math.max(0, Math.round(S.harvest));
   const stars = hv >= 88 ? 3 : hv >= 80 ? 2 : 1; if (stars > store.get('best1', 0)) store.set('best1', stars); const fmt = x => x == null ? '–' : (x - L.t0).toFixed(0) + '. sn';

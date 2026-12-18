@@ -7,6 +7,7 @@ function weatherIcon(x, y, s, kind, t) {
   else if (kind === 'nemli') { cloud('#e6eaee'); g.strokeStyle = 'rgba(230,236,240,.9)'; g.lineWidth = s * 0.12; for (let i = 0; i < 2; i++) { g.beginPath(); g.moveTo(-s * 0.7 + i * s * 0.2, s * 0.75 + i * s * 0.22); g.lineTo(s * 0.7 + i * s * 0.2, s * 0.75 + i * s * 0.22); g.stroke(); } }
   else if (kind === 'moth') { g.scale(s / 18, s / 18); PDRAW.moth({ x: 0, y: 16, ph: 0, hit: 0, ns: 1 }, t); }
   else if (kind === 'grape') grapeIcon(0, -s * 0.35, s * 0.32);
+  else if (kind === 'sıcak') { g.rotate(t * 0.4); g.strokeStyle = '#ff7a2a'; g.lineWidth = s * 0.17; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; g.beginPath(); g.moveTo(Math.cos(a) * s * 0.6, Math.sin(a) * s * 0.6); g.lineTo(Math.cos(a) * s * 0.98, Math.sin(a) * s * 0.98); g.stroke(); } blob(0, 0, s * 0.47, s * 0.47, '#ff9a3c', '#c2410c', s * 0.08); }
   else if (kind === 'gece') { const r = s * 0.62, d = r * 0.5, Rr = Math.hypot(d, r), a = Math.atan2(r, -d); g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, true); g.arc(d, 0, Rr, a, Math.PI * 2 - a, false); g.closePath(); g.fillStyle = '#ffe9a8'; g.fill(); g.strokeStyle = '#c9a24a'; g.lineWidth = s * 0.07; g.stroke(); spark(s * 0.55, -s * 0.5, s * 0.12); spark(s * 0.75, s * 0.2, s * 0.09); }
   else if (kind === 'trap') { g.scale(s / 30, s / 30); DRAW.trap(0, -4, 0, { caught: 3, cap: 6 }); }
   g.restore();
@@ -45,7 +46,7 @@ function draw() {
   for (const c of S.corpses) if (c.type === 'moth') { const a = clamp(c.t / 0.6, 0, 1); g.save(); g.globalAlpha = a; g.translate(c.x, c.y + (1 - a) * 30); g.rotate((1 - a) * 2.5); g.translate(-c.x, -c.y); PDRAW.moth(Object.assign({}, c, { hit: 0.1 }), t); g.restore(); }
   for (const p of S.pests) if (p.type === 'moth') { if (p.night) { g.globalAlpha = nearTrap(p) ? 1 : clamp(1 - S.nightA * 0.95, 0.05, 1); PDRAW.moth(p, t); g.globalAlpha = 1; } else PDRAW.moth(p, t); }
   for (const s of S.shots) { const sy = s.y + 16 + Math.sin(s.x / 12 + s.ph) * 3; for (let k = 1; k <= 4; k++) blob(s.x - k * 7, sy + Math.sin((s.x - k * 7) / 12 + s.ph) * 3, 4.5 - k * 0.8, 4.5 - k * 0.8, `rgba(255,140,120,${0.32 / k})`); ladybS(s.x, sy, 8, t, s.ph, true, true); }
-  for (const sp of S.sprays) { const a = sp.t / 0.5, len = (1 - a) * CW * 3.3; g.save(); g.globalAlpha = a; g.fillStyle = lg(sp.x, 0, sp.x + len, 0, ['rgba(120,210,240,.55)', 'rgba(80,180,220,.15)']); g.beginPath(); g.moveTo(sp.x, sp.y - 2); g.quadraticCurveTo(sp.x + len * 0.6, sp.y - 14 - len * 0.05, sp.x + len, sp.y + 4); g.quadraticCurveTo(sp.x + len * 0.6, sp.y + 14, sp.x, sp.y + 3); g.fill(); for (let i = 0; i < 24; i++) { const d = len * (i / 24 + 0.05); blob(sp.x + d, sp.y + Math.sin(i * 7.3) * (5 + d * 0.1) + d * 0.08, 1.8 + (i % 3) * 0.8, 1.8 + (i % 3) * 0.8, i % 2 ? '#7fd4f0' : '#3fa7cf'); } g.restore(); }
+  for (const sp of S.sprays) { const a = sp.t / 0.5, len = (1 - a) * CW * 3.3; g.save(); g.globalAlpha = a; g.fillStyle = lg(sp.x, 0, sp.x + len, 0, (sp.sulfur ? ['rgba(250,228,90,.6)', 'rgba(240,200,40,.15)'] : ['rgba(120,210,240,.55)', 'rgba(80,180,220,.15)'])); g.beginPath(); g.moveTo(sp.x, sp.y - 2); g.quadraticCurveTo(sp.x + len * 0.6, sp.y - 14 - len * 0.05, sp.x + len, sp.y + 4); g.quadraticCurveTo(sp.x + len * 0.6, sp.y + 14, sp.x, sp.y + 3); g.fill(); for (let i = 0; i < 24; i++) { const d = len * (i / 24 + 0.05); blob(sp.x + d, sp.y + Math.sin(i * 7.3) * (5 + d * 0.1) + d * 0.08, 1.8 + (i % 3) * 0.8, 1.8 + (i % 3) * 0.8, sp.sulfur ? (i % 2 ? '#fff07a' : '#e8c21c') : i % 2 ? '#7fd4f0' : '#3fa7cf'); } g.restore(); }
   for (const tk of S.tokens) { const blink = tk.life < 2.5 && !tk.fly ? (Math.sin(t * 20) > 0 ? 1 : 0.35) : 1; g.globalAlpha = blink; if (!tk.fly && tk.y >= tk.ty) shadow(tk.x, tk.y + 18, 12); leafToken(tk.x, tk.y, 15, t + tk.x); g.globalAlpha = 1; }
   for (const pa of S.parts) { g.globalAlpha = clamp(pa.life * 2, 0, 1); g.fillStyle = pa.c; g.beginPath(); g.arc(pa.x, pa.y, pa.s, 0, 7); g.fill(); } g.globalAlpha = 1;
   drawEdge(t);
@@ -57,6 +58,7 @@ function draw() {
     for (const p of S.pests) if (p.night && nearTrap(p)) { const yy = p.y + Math.sin(t * 5 + p.ph) * 8 - 16; blob(p.x - 17, yy - 3, 1.7, 1.7, '#ffcf6a'); blob(p.x - 17, yy + 3, 1.7, 1.7, '#ffcf6a'); }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   }
+  if (S.weather === 'sıcak') { g.fillStyle = `rgba(255,120,30,${0.08 + 0.02 * Math.sin(t * 2)})`; g.fillRect(0, 0, W, H); }
   // hava
   if (wx > 0.01) { g.fillStyle = `rgba(30,48,80,${0.34 * wx})`; g.fillRect(0, 0, W, H); }
   const fogA = S.weather === 'nemli' && !LOWFX ? 1 : 0;
@@ -92,7 +94,8 @@ function drawLarvae(t) {
 function drawChip(t) {
   let txt = null, warn = false;
   const open = S.larvae.filter(l => l.st === 'open'), eggs = S.larvae.filter(l => l.st === 'egg').length, inn = S.larvae.filter(l => l.st === 'in').length;
-  if (S.nightOn) { const k = S.units.filter(u => u.k === 'trap').length; txt = k ? `Gece · tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek (eşik ${THRs})` : 'Gece · tuzak yok, hiçbir şey göremiyorsun'; }
+  if (S.level === 3) { const kk = S.units.filter(u => u.k === 'kukurt'), on = kk.filter(u => !u.off).length, off = kk.length - on; if (S.temp >= 32 && on) { txt = `${S.temp}°C · ${on} kükürt makinesi açık: yaprağı yakıyor, dokunup kapat`; warn = true; } else if (S.temp < 32 && off) txt = `${off} kükürt makinesi kapalı · dokunup aç`; }
+  if (!txt && S.nightOn) { const k = S.units.filter(u => u.k === 'trap').length; txt = k ? `Gece · tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek (eşik ${THRs})` : 'Gece · tuzak yok, hiçbir şey göremiyorsun'; }
   else if (S.hatchAt != null && S.eggs.some(n => n > 0)) txt = `Yumurtalar açılıyor: ~${Math.ceil(S.hatchAt - S.gt)} sn`;
   else if (open.length) { const m = Math.min(...open.map(l => 9 - l.t)); txt = `Açıkta ${open.length} tırtıl · taneye girmelerine ${Math.ceil(m)} sn` + (inn ? ` · tanede ${inn}` : ''); warn = true; }
   else if (eggs) txt = `Tırtıllar çıkıyor…` + (inn ? ` · tanede ${inn}` : '');
@@ -133,8 +136,8 @@ function woodPanel(x, y, w, h, r) {
   g.strokeStyle = 'rgba(60,35,15,.22)'; g.lineWidth = 1; for (let i = 1; i < 4; i++) { const yy = y + h * i / 4; g.beginPath(); g.moveTo(x + 8, yy); g.bezierCurveTo(x + w * 0.3, yy - 2, x + w * 0.6, yy + 2, x + w - 8, yy); g.stroke(); }
 }
 const CARD_COL = { bt: '#3d8f5f', kompost: '#6aa33a', ladybug: '#d64535', trap: '#e8742c', bordo: '#2f8fb3', ilac: '#7a2a22', kurek: '#7d7468' };
-function cardBody(i) {
-  const c = CARDS[i], r = cardRect(i), ry = r.y, cx = r.x + r.w / 2, k = g.getTransform().a;
+function cardBody(c, i) {
+  const r = cardRect(i), ry = r.y, cx = r.x + r.w / 2, k = g.getTransform().a;
   g.save(); g.shadowColor = 'rgba(20,10,0,.35)'; g.shadowBlur = 3.5 * k; g.shadowOffsetY = 1.5 * k; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.fillStyle = lg(r.x, ry, r.x, ry + r.h, ['#fff6de', '#efd7a4']); g.fill(); g.restore();
   g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = CARD_COL[c.k]; g.fillRect(r.x, ry, r.w, 7);
   g.beginPath(); g.roundRect(r.x + 5, ry + 10, r.w - 10, 51, 9); g.fillStyle = c.k === 'ilac' ? rg(cx, ry + 34, 4, 40, ['#fde3dc', '#efb7a8']) : c.k === 'kurek' ? rg(cx, ry + 34, 4, 40, ['#f1ece2', '#d8cfbf']) : rg(cx, ry + 34, 4, 40, ['#eef8d9', '#bddc97']); g.fill(); g.strokeStyle = 'rgba(110,74,38,.3)'; g.lineWidth = 1.5; g.stroke();
@@ -151,10 +154,10 @@ function cardBody(i) {
 function drawHUD(t) {
   blit(sprite('p_emek', 0, 0, 122, 106, () => woodPanel(8, 8, 104, 88, 14)), 0, 0);
   leafToken(60, 36, 17, t); g.textAlign = 'center'; g.font = '800 24px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(40,20,5,.5)'; g.fillText(S.emek, 61, 82); g.fillStyle = '#fff6e3'; g.fillText(S.emek, 60, 80); g.font = '700 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.8)'; g.fillText('EMEK', 60, 93); g.textAlign = 'left';
-  CARDS.forEach((c, i) => {
+  shown().forEach((c, i) => {
     const r = cardRect(i), sel = S.sel === c.k, afford = S.emek >= c.cost, ready = S.cd[c.k] <= 0, lift = sel ? 6 : 0, ry = r.y - lift, cx = r.x + r.w / 2;
     if (sel) { g.strokeStyle = `rgba(255,190,50,${0.35 + 0.2 * Math.sin(t * 6)})`; g.lineWidth = 9; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); }
-    blit(sprite('card' + i, r.x - 8, 0, r.w + 16, r.h + 16, () => cardBody(i)), 0, -lift);
+    blit(sprite('card_' + c.k + i, r.x - 8, 0, r.w + 16, r.h + 16, () => cardBody(c, i)), 0, -lift);
     if (!S.avail.includes(c.k)) { g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = 'rgba(60,45,30,.72)'; g.fillRect(r.x, ry, r.w, r.h); g.restore(); const lx = cx, ly = ry + 40; g.strokeStyle = '#e8d7b0'; g.lineWidth = 3.5; g.beginPath(); g.arc(lx, ly - 6, 7, Math.PI, 0); g.stroke(); g.beginPath(); g.roundRect(lx - 10, ly - 6, 20, 16, 3); g.fillStyle = '#e8d7b0'; g.fill(); blob(lx, ly + 1, 2, 2.5, '#5a4630'); return; }
     if (sel) { g.lineWidth = 3.5; g.strokeStyle = '#ffb627'; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); }
     if (c.k === 'bt') {
@@ -172,7 +175,11 @@ function drawHUD(t) {
   g.textAlign = 'left';
   blit(sprite('p_hasat', hx - 6, 0, 318, 106, () => { woodPanel(hx, hy, 304, 88, 14); grapeIcon(hx + 26, hy + 22, 5.2); g.beginPath(); g.roundRect(bx, by, bw, 17, 8.5); g.fillStyle = '#3a210e'; g.fill(); g.font = '600 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.85)'; g.fillText('%70 altı: verim kaybı', bx, hy + 76); }), 0, 0);
   const hv = clamp(S.harvest, 0, 100);
-  g.fillStyle = '#fff6e3'; g.font = '800 20px "Baloo 2",system-ui,sans-serif'; g.fillText('Hasat %' + Math.round(hv), hx + 46, hy + 30);
+  { const ht = 'Hasat %' + Math.round(hv), tt = S.temp != null ? S.temp + '°C' : ''; let fs = 20, tw = 0;
+    g.font = '800 14px "Baloo 2",system-ui,sans-serif'; tw = tt ? g.measureText(tt).width + 8 : 0;
+    do { g.font = `800 ${fs}px "Baloo 2",system-ui,sans-serif`; fs--; } while (g.measureText(ht).width + tw > 140 && fs > 13);
+    const hw = g.measureText(ht).width; g.fillStyle = '#fff6e3'; g.fillText(ht, hx + 46, hy + 30);
+    if (tt) { g.font = '800 14px "Baloo 2",system-ui,sans-serif'; g.fillStyle = S.temp >= 32 ? '#ffb08a' : '#fff0c8'; g.fillText(tt, hx + 46 + hw + 8, hy + 29); } }
   weatherIcon(hx + 204, hy + 22, 13, S.nightA > 0.5 ? 'gece' : S.weather, t);
   { const dl = S.dayLabel || 'Hazırlık'; let fs = 14; do { g.font = `700 ${fs}px "Baloo 2",system-ui,sans-serif`; fs--; } while (g.measureText(dl).width > 52 && fs > 10); g.fillStyle = 'rgba(255,246,227,.92)'; g.fillText(dl, hx + 221, hy + 28); }
   g.save(); g.translate(hx + 284, hy + 20); g.fillStyle = '#fff6e3'; g.beginPath(); g.moveTo(-8, -3); g.lineTo(-4, -3); g.lineTo(1, -7); g.lineTo(1, 7); g.lineTo(-4, 3); g.lineTo(-8, 3); g.closePath(); g.fill(); g.strokeStyle = '#fff6e3'; g.lineWidth = 1.8; g.beginPath(); if (muted) { g.moveTo(4, -4); g.lineTo(10, 4); g.moveTo(10, -4); g.lineTo(4, 4); } else { g.arc(2, 0, 5, -0.8, 0.8); g.moveTo(5.5, -6.5); g.arc(2, 0, 9, -0.8, 0.8); } g.stroke(); g.restore();

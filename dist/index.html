@@ -190,6 +190,19 @@ const STATIC = {
     const hose = () => { g.beginPath(); g.moveTo(x + 12, y + 18); g.bezierCurveTo(x + 32, y + 26, x + 32, y + 4, x + 22, y - 3); };
     hose(); g.strokeStyle = INK; g.lineWidth = 6.5; g.stroke(); hose(); g.strokeStyle = '#3b3b3b'; g.lineWidth = 3.5; g.stroke();
   },
+  kukurt() {
+    const x = 0, y = 0; shadow(x, y + 29, 30);
+    g.lineCap = 'round'; g.strokeStyle = INK; g.lineWidth = 5; g.beginPath(); g.moveTo(x - 13, y + 18); g.lineTo(x - 15, y + 28); g.moveTo(x + 11, y + 18); g.lineTo(x + 13, y + 28); g.stroke();
+    g.beginPath(); g.moveTo(x + 16, y + 2); g.lineTo(x + 34, y - 6); g.strokeStyle = INK; g.lineWidth = 6.5; g.stroke(); g.strokeStyle = '#9aa0a6'; g.lineWidth = 3.8; g.stroke();
+    g.beginPath(); g.moveTo(x + 33, y - 11); g.lineTo(x + 41, y - 8); g.lineTo(x + 38, y - 1); g.lineTo(x + 31, y - 3); g.closePath(); g.fillStyle = '#6d7277'; g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke();
+    g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - 15, y - 12); g.lineTo(x - 10, y - 30); g.lineTo(x + 8, y - 30); g.lineTo(x + 13, y - 12); g.closePath(); g.fillStyle = lg(x, y - 30, x, y - 12, ['#e8c13a', '#b58c0e']); g.fill(); g.lineWidth = 2.3; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.ellipse(x - 1, y - 30, 9, 3, 0, 0, 7); g.fillStyle = '#fff06a'; g.fill(); g.lineWidth = 1.6; g.stroke();
+    [[-4, -31], [2, -32], [-1, -29]].forEach(([a, b]) => blob(x + a, y + b, 1.6, 1.2, '#f6e04a'));
+    g.beginPath(); g.roundRect(x - 23, y - 14, 42, 34, 11); g.fillStyle = lg(x - 23, 0, x + 19, 0, ['#c99a0c', '#f7da4a', '#e6bc1c', '#b88a08']); g.fill(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke();
+    g.strokeStyle = 'rgba(120,85,0,.5)'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x - 21, y - 4); g.lineTo(x + 17, y - 4); g.moveTo(x - 21, y + 12); g.lineTo(x + 17, y + 12); g.stroke();
+    blob(x - 17, y - 2, 2.6, 8, 'rgba(255,250,220,.45)');
+    blob(x + 9, y + 4, 6.5, 6.5, '#fffbe0', INK, 1.4); g.fillStyle = '#8a6a00'; g.font = '800 10px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('S', x + 9, y + 7.5); g.textAlign = 'left';
+  },
   tank() {
     const x = 0, y = 0;
     g.beginPath(); g.roundRect(x - 22, y - 19, 38, 47, 13); g.fillStyle = lg(x - 22, 0, x + 16, 0, ['#8f4a20', '#e7a065', '#c77236', '#8f4a20']); g.fill(); g.lineWidth = 2.5; g.strokeStyle = INK; g.stroke();
@@ -223,6 +236,14 @@ const DRAW = {
     g.restore();
     for (let k = 0; k < (LOWFX ? 3 : 6); k++) { const ph = (t * 0.45 + k / 6) % 1; const px = x + 14 + ph * 66, py = y - 6 + Math.sin(ph * 8 + k) * 6 - ph * 8; blob(px, py, 1.4 + ph * 2.6, 1.4 + ph * 2.6, `rgba(240,110,170,${0.55 * (1 - ph)})`); }
     if (u && u.caught >= u.cap) { g.fillStyle = 'rgba(214,69,53,.95)'; g.beginPath(); g.roundRect(x - 22, y - 50, 44, 18, 9); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); g.fillStyle = '#fff'; g.font = '800 13px "Baloo 2",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('DOLU', x, y - 37); g.textAlign = 'left'; }
+  },
+  kukurt(x, y, t, u) {
+    const off = u && u.off, f = u && u.fire > 0 ? u.fire : 0, hot = S && S.temp >= 32;
+    blit(spr('kukurt'), x, y + f * 1.5);
+    if (off) { g.beginPath(); g.roundRect(x - 23, y - 14, 42, 34, 11); g.fillStyle = 'rgba(70,62,50,.45)'; g.fill(); g.save(); g.translate(x + 26, y - 3); g.rotate(t * 0); g.strokeStyle = INK; g.lineWidth = 1.6; blob(0, 0, 5.5, 5.5, '#d64535', INK, 1.6); g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-3.5, 0); g.lineTo(3.5, 0); g.moveTo(0, -3.5); g.lineTo(0, 3.5); g.stroke(); g.restore(); }
+    if (off) { g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x - 10, y + 3); g.quadraticCurveTo(x - 7, y + 5, x - 4, y + 3); g.moveTo(x - 2, y + 3); g.quadraticCurveTo(x + 1, y + 5, x + 4, y + 3); g.stroke(); g.fillStyle = 'rgba(80,70,60,.8)'; g.font = '800 11px system-ui,sans-serif'; g.fillText('z', x + 6, y - 18 - Math.sin(t * 2) * 2); g.font = '800 8px system-ui,sans-serif'; g.fillText('z', x + 12, y - 25 - Math.sin(t * 2 + 1) * 2); }
+    else { eyes(x - 3, y + 2, 4.2, 0.8, f > 0.3 || hot ? 'angry' : '', t, 3.1); g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); if (hot) g.arc(x - 3, y + 12, 2.4, Math.PI + 0.3, -0.3); else g.arc(x - 3, y + 7.5, 2.4, 0.3, Math.PI - 0.3); g.stroke(); }
+    if (!off && hot && S.state === 'play') { const a = 0.6 + 0.4 * Math.sin(t * 7); g.save(); g.globalAlpha = a; tri(x, y - 62, x - 12, y - 42, x + 12, y - 42); g.fillStyle = '#e0503d'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = '900 14px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('!', x, y - 45); g.textAlign = 'left'; g.restore(); }
   },
   bordo(x, y, t, u) {
     const f = u && u.fire > 0 ? u.fire : 0, ph = f * 6;
@@ -297,6 +318,20 @@ const PDRAW = {
     g.strokeStyle = INK; g.lineWidth = 1.1; g.beginPath(); g.moveTo(-11, -2); g.quadraticCurveTo(-18, -8, -21, -6 + Math.sin(t * 8) * 1.5); g.moveTo(-11, 2); g.quadraticCurveTo(-18, 7, -21, 5 + Math.cos(t * 8) * 1.5); g.stroke();
     blob(-12.2, -2.1, 1.9, 1.9, '#fff', INK, 0.8); blob(-12.2, 2.1, 1.9, 1.9, '#fff', INK, 0.8); blob(-12.8, -2, 0.9, 1, INK); blob(-12.8, 2.2, 0.9, 1, INK);
     g.restore();
+  },
+  kulleme(p, t) {
+    const x = p.x, y = p.y - 2, hot = S.temp >= 35, w = Math.sin(t * (hot ? 1.5 : 4) + p.ph);
+    shadow(x, y + 28, 28);
+    g.save(); g.translate(x, y + 4); g.rotate(w * 0.08); if (p.hit > 0) g.scale(1.08, 0.94);
+    leafF(0, 0, 27, -0.15 + w * 0.05, p.hit > 0 ? '#e8f0dc' : hot ? '#a7a256' : '#7fae4a');
+    const pw = hot ? 'rgba(235,232,210,.75)' : 'rgba(250,252,245,.9)';
+    [[-9, -12, 7], [7, -16, 6], [12, -3, 6.5], [-13, 2, 5.5], [0, -4, 8], [5, 8, 5], [-6, 10, 4.5], [16, -12, 4]].forEach(([a, b, r], i) => { blob(a, b, r, r * 0.8, pw); blob(a + r * 0.3, b - r * 0.2, r * 0.4, r * 0.3, 'rgba(255,255,255,.9)'); });
+    g.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 10; i++) { const a = i * 2.39 + t * 0.6, r = 18 + (i % 3) * 5; g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r * 0.8 - 2, 1.1, 0, 7); g.fill(); }
+    eyes(-3, -6, 5.4, -1, hot ? '' : 'angry', t, p.ph);
+    if (hot) { g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(-9, -11); g.lineTo(-4, -10); g.moveTo(3, -10); g.lineTo(8, -11); g.stroke(); blob(10, -14, 1.6, 2.4, 'rgba(120,180,230,.85)'); }
+    g.strokeStyle = '#3c5a1a'; g.lineWidth = 2.2; g.beginPath(); if (hot) g.arc(-3, 6, 3, Math.PI + 0.4, -0.4); else { g.moveTo(-9, 4); g.lineTo(-6, 2); g.lineTo(-3, 4); g.lineTo(0, 2); g.lineTo(3, 4); } g.stroke();
+    g.restore();
+    if (!hot && Math.random() < 0.06) S.parts.push({ x: x + (Math.random() - 0.5) * 36, y: y - 8, vx: (Math.random() - 0.5) * 18, vy: -12, life: 0.9, c: 'rgba(250,252,240,.9)', s: 1.8, gr: -16 });
   },
   mildew(p, t) {
     const x = p.x, y = p.y - 4, s = 1 + Math.sin(t * 2 + p.ph) * 0.05;
@@ -424,12 +459,13 @@ function buildBG() {
 buildBG();
 
 // ================= OYUN VERİSİ =================
-const LEVELS = {"1":{"name":"İlk gece","emek":150,"skyStart":6,"sky":{"default":10},"hatchDelay":8,"cards":["ladybug","trap","bt","kurek"],"plan":[{"t":0,"ev":"day","text":"İlk gece","sub":"Akşam oluyor. Bu gece salkım güvesi uçacak.","weather":"güneşli"},{"t":16,"ev":"night","n":{"choice":[{"p":0.5,"range":[20,26]},{"p":0.5,"range":[2,4]}]}},{"t":[5,28,34,40,46,52],"type":"aphid","fast":true}]},"2":{"name":"Dört günlük sezon","emek":150,"skyStart":4,"sky":{"default":12,"yağmurlu":14},"hatchDelay":12,"cards":"all","plan":[{"t":0,"ev":"day","text":"1. gün","sub":"Güneşli. Yaprak bitleri uyanıyor.","weather":"güneşli"},{"t":[20,30,38,46,52,57],"type":"aphid"},{"t":50,"ev":"fore","text":"Tahmin: yarın yağmur","sub":"Nemli havada mildiyö yayılır. Bordo bulamacı hazırla."},{"t":62,"ev":"day","text":"2. gün","sub":"Yağmurlu ve nemli.","weather":"yağmurlu"},{"t":[68,76,86,94,100,108],"type":"mildew"},{"t":[70,74,82,86,92,96,104,110],"type":"aphid"},{"t":114,"ev":"fore","text":"Tuzaklarda ilk kelebekler","sub":"Bu gece salkım güvesi uçacak. Tuzak kur; sabah sayıma bak."},{"t":124,"ev":"day","text":"3. gün","sub":"Bu gece güve uçuşu var.","weather":"güneşli"},{"t":[126,132],"type":"aphid"},{"t":136,"ev":"night","n":{"range":[16,25]}},{"t":[164,170,176,182,188],"type":"aphid","big":[176]},{"t":192,"ev":"fore","text":"Hasada 3 gün","sub":"Güvenin 2. nesli bu gece uçacak. Ardından son dalga."},{"t":204,"ev":"day","text":"Hasat öncesi","sub":"2. nesil uçuşu ve son dalga!","weather":"nemli","fin":true},{"t":207,"ev":"night","n":{"range":[6,23]}},{"t":{"from":228,"step":2.6,"count":14},"type":"aphid","big":{"every":4,"offset":3}},{"t":[230,236,242,248,254],"type":"mildew"}]}};
+const LEVELS = {"1":{"name":"İlk gece","emek":150,"skyStart":6,"sky":{"default":10},"hatchDelay":8,"cards":["ladybug","trap","bt","kurek"],"plan":[{"t":0,"ev":"day","text":"İlk gece","sub":"Akşam oluyor. Bu gece salkım güvesi uçacak.","weather":"güneşli"},{"t":16,"ev":"night","n":{"choice":[{"p":0.5,"range":[20,26]},{"p":0.5,"range":[2,4]}]}},{"t":[5,28,34,40,46,52],"type":"aphid","fast":true}]},"2":{"name":"Dört günlük sezon","emek":150,"skyStart":4,"sky":{"default":12,"yağmurlu":14},"hatchDelay":12,"cards":["kompost","ladybug","trap","bordo","bt","ilac","kurek"],"plan":[{"t":0,"ev":"day","text":"1. gün","sub":"Güneşli. Yaprak bitleri uyanıyor.","weather":"güneşli"},{"t":[20,30,38,46,52,57],"type":"aphid"},{"t":50,"ev":"fore","text":"Tahmin: yarın yağmur","sub":"Nemli havada mildiyö yayılır. Bordo bulamacı hazırla."},{"t":62,"ev":"day","text":"2. gün","sub":"Yağmurlu ve nemli.","weather":"yağmurlu"},{"t":[68,76,86,94,100,108],"type":"mildew"},{"t":[70,74,82,86,92,96,104,110],"type":"aphid"},{"t":114,"ev":"fore","text":"Tuzaklarda ilk kelebekler","sub":"Bu gece salkım güvesi uçacak. Tuzak kur; sabah sayıma bak."},{"t":124,"ev":"day","text":"3. gün","sub":"Bu gece güve uçuşu var.","weather":"güneşli"},{"t":[126,132],"type":"aphid"},{"t":136,"ev":"night","n":{"range":[16,25]}},{"t":[164,170,176,182,188],"type":"aphid","big":[176]},{"t":192,"ev":"fore","text":"Hasada 3 gün","sub":"Güvenin 2. nesli bu gece uçacak. Ardından son dalga."},{"t":204,"ev":"day","text":"Hasat öncesi","sub":"2. nesil uçuşu ve son dalga!","weather":"nemli","fin":true},{"t":207,"ev":"night","n":{"range":[6,23]}},{"t":{"from":228,"step":2.6,"count":14},"type":"aphid","big":{"every":4,"offset":3}},{"t":[230,236,242,248,254],"type":"mildew"}]},"3":{"name":"Yaz sıcağı","emek":225,"skyStart":4,"sky":{"default":10},"hatchDelay":12,"cards":["kompost","ladybug","kukurt","kurek"],"plan":[{"t":0,"ev":"day","text":"1. gün","sub":"Yaz geldi: 26°C ve kuru. Külleme ılık havayı sever.","weather":"güneşli","temp":26},{"t":[10,24,36,50,62],"type":"aphid"},{"t":[18,30,42,54,64,72],"type":"kulleme"},{"t":68,"ev":"fore","text":"Tahmin: sıcak dalga","sub":"Yarın 35°C. Kükürt sıcakta yaprağı yakar."},{"t":80,"ev":"day","text":"2. gün","sub":"35°C! Kükürdü kapat; külleme de bu sıcakta yavaşlar.","weather":"sıcak","temp":35},{"t":[82,90,98,106],"type":"kulleme"},{"t":[86,94,102,110],"type":"aphid"},{"t":114,"ev":"fore","text":"Tahmin: serinliyor","sub":"Yarın 27°C. Kükürdü yeniden aç."},{"t":122,"ev":"day","text":"3. gün","sub":"27°C. Külleme yeniden hızlanıyor.","weather":"güneşli","temp":27,"fin":true},{"t":{"from":124,"step":4,"count":8},"type":"kulleme"},{"t":{"from":126,"step":5,"count":6},"type":"aphid","big":{"every":3,"offset":2}}]}};
 const CARDS = [
   { k: 'kompost', n: 'Kompost', cost: 50, cd: 6, hp: 200, desc: 'Toprağı besler, düzenli emek üretir.' },
   { k: 'ladybug', n: 'Uğur böceği', cost: 100, cd: 7, hp: 260, desc: 'Yaprak bitlerine uğur böceği salar. Güveye ve mantara etkisiz.' },
   { k: 'trap', n: 'Feromon tuzağı', cost: 25, cd: 6, hp: 300, desc: 'Erkek güveleri çeker ve sayar. Uçuşun yoğunluğunu gösterir.' },
   { k: 'bordo', n: 'Bordo bulamacı', cost: 75, cd: 8, hp: 220, desc: 'Bakırlı ilaç: önündeki 3 karede mildiyöyü yok eder.' },
+  { k: 'kukurt', n: 'Kükürt', cost: 75, cd: 8, hp: 220, desc: 'Önündeki 3 karede küllemeyi yok eder. 32°C üstünde yaprağı yakar; dokunarak kapatıp açabilirsin.' },
   { k: 'bt', n: 'Bt (biyolojik)', cost: 75, cd: 0, desc: 'Hazırlanması 20 sn sürer. Hazır olunca bağa dokun: yalnızca açıktaki tırtılları öldürür.' },
   { k: 'ilac', n: 'Geniş spektrum ilaç', cost: 25, cd: 20, desc: '3×3 alandaki tüm böcekleri öldürür. Faydalı böcekler de ölür, direnç ve kalıntı artar.' },
   { k: 'kurek', n: 'Kürek', cost: 0, cd: 0, desc: 'Bir birimi kaldırır.' }
@@ -437,8 +473,10 @@ const CARDS = [
 const PEST = {
   aphid: { hp: 95, spd: 16, dps: 18, harm: 4, n: 'Yaprak biti' },
   moth: { hp: 30, spd: 36, dps: 0, harm: 6, n: 'Salkım güvesi' },
-  mildew: { hp: 300, spd: 12, dps: 14, harm: 10, n: 'Mildiyö' }
+  mildew: { hp: 300, spd: 12, dps: 14, harm: 10, n: 'Mildiyö' },
+  kulleme: { hp: 240, spd: 13, dps: 12, harm: 8, n: 'Külleme' }
 };
+const shown = () => CARDS.filter(c => S.avail.includes(c.k)), slotOf = k => shown().findIndex(c => c.k === k);
 let S; const THR = 1.5, THRs = '1,5', BT_PREP = 20; let BT_LIFE = 15;
 function newState(level) {
   level = level || 2;
@@ -446,6 +484,7 @@ function newState(level) {
   CARDS.forEach(c => S.cd[c.k] = 0);
   const LV = LEVELS[level];
   S.avail = LV.cards === 'all' ? CARDS.map(c => c.k) : LV.cards.slice(); S.emek = LV.emek; S.skyT = LV.skyStart;
+  if (level === 3) S.tut = 99;
   if (level === 1) { S.tut = 99; S.emek = window.__l1emek || LV.emek; S.l1 = { t0: 0, step: 0, firstOpen: null, btAt: null, endAt: null, prepAt: null, infoAt: null, morningAt: null, thrAt: null }; }
   buildPlan();
 }
@@ -459,7 +498,7 @@ function buildPlan() {
   const times = t => typeof t === 'number' ? [t] : Array.isArray(t) ? t : Array.from({ length: t.count }, (_, i) => t.from + i * t.step);
   for (const e of LV.plan) {
     if (e.ev === 'night') { const forced = S.level === 1 && window.__forceN; P.push({ t: e.t, ev: 'night', n: forced ? (e.n.choice && Math.random(), forced) : pick(e.n) }); continue; }
-    if (e.ev) { P.push({ t: e.t, ev: e.ev, text: e.text, sub: e.sub, weather: e.weather, fin: e.fin }); continue; }
+    if (e.ev) { P.push({ t: e.t, ev: e.ev, text: e.text, sub: e.sub, weather: e.weather, fin: e.fin, temp: e.temp }); continue; }
     const ts = (S.level === 1 && e.type === 'aphid' && window.__l1aphids) || times(e.t);
     ts.forEach((t, i) => { const x = { t, type: e.type, r: e.r == null ? -1 : e.r }; if (e.fast) x.fast = true; if (e.big) x.big = Array.isArray(e.big) ? e.big.includes(t) : i % e.big.every === e.big.offset; P.push(x); });
   }
@@ -482,7 +521,7 @@ function update(dt) {
   while (S.pi < S.plan.length && S.plan[S.pi].t <= S.gt && S.tut >= 99) {
     const e = S.plan[S.pi++];
     if (e.ev === 'night') { startNight(e.n); continue; }
-    if (e.ev) { S.banner = { text: e.text, sub: e.sub, t: 0, fore: e.ev === 'fore', icon: e.ev === 'day' ? (e.weather || 'güneşli') : /yağmur/.test(e.text) ? 'yağmurlu' : /kelebek/.test(e.text) ? 'moth' : 'grape' }; if (e.ev === 'day') { SFX.drum(); S.dayLabel = e.text; S.weather = e.weather || 'güneşli'; S.final = !!e.fin; } else tone(988, 0.2, 'sine', 0.08); }
+    if (e.ev) { S.banner = { text: e.text, sub: e.sub, t: 0, fore: e.ev === 'fore', icon: e.ev === 'day' ? (e.weather || 'güneşli') : /yağmur/.test(e.text) ? 'yağmurlu' : /kelebek/.test(e.text) ? 'moth' : 'grape' }; if (e.ev === 'day') { SFX.drum(); S.dayLabel = e.text; S.weather = e.weather || 'güneşli'; S.final = !!e.fin; if (e.temp != null) S.temp = e.temp; } else tone(988, 0.2, 'sine', 0.08); }
     else spawn(e.type, e.r, e);
   }
   // gece uçuşu, sabah sayımı, tırtıllar
@@ -508,6 +547,7 @@ function update(dt) {
     u.t += dt; u.fire = Math.max(0, (u.fire || 0) - dt * 4); u.hurt = Math.max(0, (u.hurt || 0) - dt);
     if (u.k === 'kompost' && u.t >= u.rate) { u.t = 0; S.tokens.push({ x: u.x + (Math.random() - 0.5) * 20, y: u.y - 30, ty: u.y + 10, v: 25, life: 9 }); tone(1046, 0.08, 'sine', 0.05); }
     if (u.k === 'ladybug' && u.t >= 1.3) { const tgt = S.pests.some(p => p.r === u.r && p.type === 'aphid' && p.x > u.x - 10 && p.x < W + 10); if (tgt) { u.t = 0; u.fire = 1; S.shots.push({ x: u.x + 16, y: u.y - 20, r: u.r, ph: Math.random() * 6 }); SFX.shoot(); } }
+    if (u.k === 'kukurt' && !u.off && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'kulleme' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= 45; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 12, r: u.r, t: 0.5, sulfur: true }); SFX.spray(); if (S.temp >= 32) { const b = 0.8; S.harvest -= b; S.lossBurn = (S.lossBurn || 0) + b; S.rowDmg[u.r] += b; S.fx.push({ x: u.x, y: u.y - 46, t: 1.2, text: 'yaprak yanığı', c: '#c0571f' }); } } }
     if (u.k === 'bordo' && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'mildew' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= 42; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 9, r: u.r, t: 0.5 }); SFX.spray(); } }
   }
   // atışlar
@@ -526,11 +566,11 @@ function update(dt) {
     } else {
       const u = S.units.find(u => u.r === p.r && u.k !== 'trap' && p.x - u.x < 34 && p.x - u.x > -6);
       if (u) { p.eat = u; u.hurt = 0.15; u.hp -= PEST[p.type].dps * dt; if (Math.random() < dt * 4) SFX.munch(); if (u.hp <= 0) { u.dead = true; burst(u.x, u.y, 14, '#8a5a34'); SFX.pop(); } }
-      else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1); }
+      else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1) * (p.type === 'kulleme' && S.temp >= 35 ? 0.35 : 1); }
     }
     if (p.x < 150 && p.night) { p.hp = 0; p.reached = true; if (!p.male) { S.eggs[p.r]++; S.larvae.push({ r: p.r, f: S.flights.length, slot: Math.floor(Math.random() * 3), ox: Math.random() * 2 - 1, oy: Math.random(), hatch: null, st: 'egg', t: 0, acc: 0, ph: Math.random() * 6 }); } }
-    else if (p.x < 150) { p.hp = 0; p.reached = true; S.lossPest = (S.lossPest || 0) + PEST[p.type].harm * (p.big ? 2 : 1); S.harvest -= PEST[p.type].harm * (p.big ? 2 : 1); S.rowDmg[p.r] += PEST[p.type].harm * (p.big ? 2 : 1); S.shake = 8; SFX.harm(); burst(110, p.y, 14, '#7b3a8a'); S.fx.push({ x: 110, y: p.y - 30, t: 1.2, text: '-' + PEST[p.type].harm * (p.big ? 2 : 1) + '% hasat' }); }
-    if (p.hp <= 0 && !p.counted) { p.counted = true; if (!p.reached && !p.caught) { S.killed++; S.corpses.push({ type: p.type, x: p.x, y: p.y, r: p.r, big: p.big, ph: p.ph, t: 0.6 }); SFX.pop(); burst(p.x, p.y, 12, p.type === 'mildew' ? '#d8dcd2' : '#8bc34a'); } }
+    else if (p.x < 150) { p.hp = 0; p.reached = true; S.lossPest = (S.lossPest || 0) + PEST[p.type].harm * (p.big ? 2 : 1); S.lossBy = S.lossBy || {}; S.lossBy[p.type] = (S.lossBy[p.type] || 0) + PEST[p.type].harm * (p.big ? 2 : 1); S.harvest -= PEST[p.type].harm * (p.big ? 2 : 1); S.rowDmg[p.r] += PEST[p.type].harm * (p.big ? 2 : 1); S.shake = 8; SFX.harm(); burst(110, p.y, 14, '#7b3a8a'); S.fx.push({ x: 110, y: p.y - 30, t: 1.2, text: '-' + PEST[p.type].harm * (p.big ? 2 : 1) + '% hasat' }); }
+    if (p.hp <= 0 && !p.counted) { p.counted = true; if (!p.reached && !p.caught) { S.killed++; S.corpses.push({ type: p.type, x: p.x, y: p.y, r: p.r, big: p.big, ph: p.ph, t: 0.6 }); SFX.pop(); burst(p.x, p.y, 12, p.type === 'mildew' || p.type === 'kulleme' ? '#e8ebe0' : '#8bc34a'); } }
   }
   S.pests = S.pests.filter(p => p.hp > 0); S.units = S.units.filter(u => !u.dead);
   for (const pa of S.parts) { pa.x += pa.vx * dt; pa.y += pa.vy * dt; pa.vy += (pa.gr || 200) * dt; pa.life -= dt; } S.parts = S.parts.filter(p => p.life > 0);
@@ -539,7 +579,7 @@ function update(dt) {
   if (S.banner) { S.banner.t += dt; if (S.banner.t > (S.banner.dur || 4.2)) S.banner = null; }
   S.shake *= 0.88;
   // öğretici
-  if (S.level === 1) level1Tick(); else tutTick();
+  if (S.level === 1) level1Tick(); else if (S.level === 3) level3Tick(); else tutTick();
   // son
   if (S.level === 1) return;
   if (S.harvest < 70 && S.state === 'play') { S.state = 'lose'; setTimeout(endScreen, 900); SFX.lose(); }
@@ -552,11 +592,11 @@ function level1Tick() {
   if (L.infoAt == null && S.nightOn && S.nightCount > 0) L.infoAt = S.gt;
   if (L.thrAt == null && S.nightOn && traps && S.nightCount / traps >= THR) L.thrAt = S.gt;
   if (L.morningAt == null && S.flights.length) L.morningAt = S.gt;
-  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(CARDS.findIndex(c => c.k === 'trap')); showTip('Bu gece salkım güvesi uçacak ve karanlıkta göremeyeceksin. Feromon tuzağı erkek güveleri sayar. Yaprak bitlerine de uğur böceği lazım: emeğini bölüştür.', 'low'); }
+  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('trap')); showTip('Bu gece salkım güvesi uçacak ve karanlıkta göremeyeceksin. Feromon tuzağı erkek güveleri sayar. Yaprak bitlerine de uğur böceği lazım: emeğini bölüştür.', 'low'); }
   if (L.step === 1 && !S.nightOn && traps >= 2) { const e = S.plan.find(e => e.ev === 'night'); if (e && e.t > S.gt + 2.5 && S.plan.indexOf(e) >= S.pi) e.t = S.gt + 2.5; }
-  if (L.step === 1 && S.nightOn) { L.step = 2; S.tutPulse = cardRect(CARDS.findIndex(c => c.k === 'bt')); showTip(traps ? 'Tuzaklar sayıyor (üstteki sayaç). Uçuş yoğunsa Bt\'yi hazırlamaya başla: hazırlanması 20 sn sürer, hazır karışım 15 sn içinde kullanılmalı.' : 'Tuzak yok: gece hiçbir şey göremiyorsun. Sabah salkımlara bakıp karar vereceksin. Bt\'nin hazırlanması 20 sn sürer.', 'low'); }
+  if (L.step === 1 && S.nightOn) { L.step = 2; S.tutPulse = cardRect(slotOf('bt')); showTip(traps ? 'Tuzaklar sayıyor (üstteki sayaç). Uçuş yoğunsa Bt\'yi hazırlamaya başla: hazırlanması 20 sn sürer, hazır karışım 15 sn içinde kullanılmalı.' : 'Tuzak yok: gece hiçbir şey göremiyorsun. Sabah salkımlara bakıp karar vereceksin. Bt\'nin hazırlanması 20 sn sürer.', 'low'); }
   if (L.step === 2 && !S.nightOn && S.flights.length && S.banner && tip.classList.contains('on')) hideTip();
-  if (L.step === 2 && !S.nightOn && S.flights.length && !S.banner) { L.step = 3; S.tutPulse = cardRect(CARDS.findIndex(c => c.k === 'bt')); showTip('Yumurtaya ilaç işlemez. Tırtıllar çıkınca hazır Bt\'yi seç ve bağa (soldaki asmalara) dokun.', 'low'); setTimeout(() => { if (S.l1 === L && L.step === 3) hideTip(); }, 6000); }
+  if (L.step === 2 && !S.nightOn && S.flights.length && !S.banner) { L.step = 3; S.tutPulse = cardRect(slotOf('bt')); showTip('Yumurtaya ilaç işlemez. Tırtıllar çıkınca hazır Bt\'yi seç ve bağa (soldaki asmalara) dokun.', 'low'); setTimeout(() => { if (S.l1 === L && L.step === 3) hideTip(); }, 6000); }
   if (L.step === 3 && L.firstOpen != null) { L.step = 4; showTip(S.btReady ? 'Şimdi! Tırtıllar açıkta. Sarı halka bitince taneye girerler.' : S.btPrep != null ? 'Tırtıllar açıkta ama Bt henüz hazır değil. Hazır olur olmaz kullan.' : 'Tırtıllar açıkta. Bt hazırlamadıysan artık geç kalabilirsin.', 'low'); }
   if (L.step === 4 && (L.btAt != null || !S.larvae.some(l => l.st === 'open'))) { L.step = 5; hideTip(); }
   if (L.step >= 3 && L.endAt == null && S.hatchAt == null && !S.larvae.some(l => l.st === 'egg' || l.st === 'open') && S.pi >= S.plan.length && !S.pests.length) L.endAt = S.gt + 4;
@@ -564,6 +604,15 @@ function level1Tick() {
     for (const l of S.larvae) if (l.st === 'in') { const rest = (20 - l.t) * 0.1; S.lossLarva = (S.lossLarva || 0) + rest; S.harvest -= rest; S.rowDmg[l.r] += rest; }
     S.state = 'win'; hideTip(); setTimeout(endScreen, 600); SFX.win();
   }
+}
+function level3Tick() {
+  const L = S.l3 || (S.l3 = { step: 0 }), kk = S.units.filter(u => u.k === 'kukurt');
+  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('kukurt')); showTip('Külleme ılık ve kuru havada yayılır. Kükürt makinesini küllemenin geldiği sıralara koy; önündeki 3 karede küllemeyi yok eder.', 'low'); }
+  if (L.step === 1 && kk.length) { L.step = 2; S.tutPulse = null; setTimeout(() => { if (S.l3 === L && L.step === 2) hideTip(); }, 3500); }
+  if (L.step <= 2 && S.temp >= 32) { L.step = 3; showTip('35°C: kükürt yaprağı yakar. Kükürt makinelerine dokunup kapat. Külleme de bu sıcakta yavaşlar.', 'low'); }
+  if (L.step === 3 && S.temp >= 32 && kk.length && kk.every(u => u.off)) { L.step = 4; hideTip(); }
+  if (L.step >= 3 && L.step < 5 && S.temp < 32) { L.step = 5; if (kk.some(u => u.off)) showTip('Hava serinledi. Kapalı kükürt makinelerine dokunup yeniden aç.', 'low'); }
+  if (L.step === 5 && !kk.some(u => u.off) && tip.classList.contains('on')) { L.step = 6; hideTip(); }
 }
 function startNight(n) {
   S.nightOn = true; S.nightN = n; S.nightCount = 0; S.eggs = [0, 0, 0, 0, 0]; S.nightQ = [];
@@ -609,6 +658,7 @@ function weatherIcon(x, y, s, kind, t) {
   else if (kind === 'nemli') { cloud('#e6eaee'); g.strokeStyle = 'rgba(230,236,240,.9)'; g.lineWidth = s * 0.12; for (let i = 0; i < 2; i++) { g.beginPath(); g.moveTo(-s * 0.7 + i * s * 0.2, s * 0.75 + i * s * 0.22); g.lineTo(s * 0.7 + i * s * 0.2, s * 0.75 + i * s * 0.22); g.stroke(); } }
   else if (kind === 'moth') { g.scale(s / 18, s / 18); PDRAW.moth({ x: 0, y: 16, ph: 0, hit: 0, ns: 1 }, t); }
   else if (kind === 'grape') grapeIcon(0, -s * 0.35, s * 0.32);
+  else if (kind === 'sıcak') { g.rotate(t * 0.4); g.strokeStyle = '#ff7a2a'; g.lineWidth = s * 0.17; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; g.beginPath(); g.moveTo(Math.cos(a) * s * 0.6, Math.sin(a) * s * 0.6); g.lineTo(Math.cos(a) * s * 0.98, Math.sin(a) * s * 0.98); g.stroke(); } blob(0, 0, s * 0.47, s * 0.47, '#ff9a3c', '#c2410c', s * 0.08); }
   else if (kind === 'gece') { const r = s * 0.62, d = r * 0.5, Rr = Math.hypot(d, r), a = Math.atan2(r, -d); g.beginPath(); g.arc(0, 0, r, -Math.PI / 2, Math.PI / 2, true); g.arc(d, 0, Rr, a, Math.PI * 2 - a, false); g.closePath(); g.fillStyle = '#ffe9a8'; g.fill(); g.strokeStyle = '#c9a24a'; g.lineWidth = s * 0.07; g.stroke(); spark(s * 0.55, -s * 0.5, s * 0.12); spark(s * 0.75, s * 0.2, s * 0.09); }
   else if (kind === 'trap') { g.scale(s / 30, s / 30); DRAW.trap(0, -4, 0, { caught: 3, cap: 6 }); }
   g.restore();
@@ -647,7 +697,7 @@ function draw() {
   for (const c of S.corpses) if (c.type === 'moth') { const a = clamp(c.t / 0.6, 0, 1); g.save(); g.globalAlpha = a; g.translate(c.x, c.y + (1 - a) * 30); g.rotate((1 - a) * 2.5); g.translate(-c.x, -c.y); PDRAW.moth(Object.assign({}, c, { hit: 0.1 }), t); g.restore(); }
   for (const p of S.pests) if (p.type === 'moth') { if (p.night) { g.globalAlpha = nearTrap(p) ? 1 : clamp(1 - S.nightA * 0.95, 0.05, 1); PDRAW.moth(p, t); g.globalAlpha = 1; } else PDRAW.moth(p, t); }
   for (const s of S.shots) { const sy = s.y + 16 + Math.sin(s.x / 12 + s.ph) * 3; for (let k = 1; k <= 4; k++) blob(s.x - k * 7, sy + Math.sin((s.x - k * 7) / 12 + s.ph) * 3, 4.5 - k * 0.8, 4.5 - k * 0.8, `rgba(255,140,120,${0.32 / k})`); ladybS(s.x, sy, 8, t, s.ph, true, true); }
-  for (const sp of S.sprays) { const a = sp.t / 0.5, len = (1 - a) * CW * 3.3; g.save(); g.globalAlpha = a; g.fillStyle = lg(sp.x, 0, sp.x + len, 0, ['rgba(120,210,240,.55)', 'rgba(80,180,220,.15)']); g.beginPath(); g.moveTo(sp.x, sp.y - 2); g.quadraticCurveTo(sp.x + len * 0.6, sp.y - 14 - len * 0.05, sp.x + len, sp.y + 4); g.quadraticCurveTo(sp.x + len * 0.6, sp.y + 14, sp.x, sp.y + 3); g.fill(); for (let i = 0; i < 24; i++) { const d = len * (i / 24 + 0.05); blob(sp.x + d, sp.y + Math.sin(i * 7.3) * (5 + d * 0.1) + d * 0.08, 1.8 + (i % 3) * 0.8, 1.8 + (i % 3) * 0.8, i % 2 ? '#7fd4f0' : '#3fa7cf'); } g.restore(); }
+  for (const sp of S.sprays) { const a = sp.t / 0.5, len = (1 - a) * CW * 3.3; g.save(); g.globalAlpha = a; g.fillStyle = lg(sp.x, 0, sp.x + len, 0, (sp.sulfur ? ['rgba(250,228,90,.6)', 'rgba(240,200,40,.15)'] : ['rgba(120,210,240,.55)', 'rgba(80,180,220,.15)'])); g.beginPath(); g.moveTo(sp.x, sp.y - 2); g.quadraticCurveTo(sp.x + len * 0.6, sp.y - 14 - len * 0.05, sp.x + len, sp.y + 4); g.quadraticCurveTo(sp.x + len * 0.6, sp.y + 14, sp.x, sp.y + 3); g.fill(); for (let i = 0; i < 24; i++) { const d = len * (i / 24 + 0.05); blob(sp.x + d, sp.y + Math.sin(i * 7.3) * (5 + d * 0.1) + d * 0.08, 1.8 + (i % 3) * 0.8, 1.8 + (i % 3) * 0.8, sp.sulfur ? (i % 2 ? '#fff07a' : '#e8c21c') : i % 2 ? '#7fd4f0' : '#3fa7cf'); } g.restore(); }
   for (const tk of S.tokens) { const blink = tk.life < 2.5 && !tk.fly ? (Math.sin(t * 20) > 0 ? 1 : 0.35) : 1; g.globalAlpha = blink; if (!tk.fly && tk.y >= tk.ty) shadow(tk.x, tk.y + 18, 12); leafToken(tk.x, tk.y, 15, t + tk.x); g.globalAlpha = 1; }
   for (const pa of S.parts) { g.globalAlpha = clamp(pa.life * 2, 0, 1); g.fillStyle = pa.c; g.beginPath(); g.arc(pa.x, pa.y, pa.s, 0, 7); g.fill(); } g.globalAlpha = 1;
   drawEdge(t);
@@ -659,6 +709,7 @@ function draw() {
     for (const p of S.pests) if (p.night && nearTrap(p)) { const yy = p.y + Math.sin(t * 5 + p.ph) * 8 - 16; blob(p.x - 17, yy - 3, 1.7, 1.7, '#ffcf6a'); blob(p.x - 17, yy + 3, 1.7, 1.7, '#ffcf6a'); }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   }
+  if (S.weather === 'sıcak') { g.fillStyle = `rgba(255,120,30,${0.08 + 0.02 * Math.sin(t * 2)})`; g.fillRect(0, 0, W, H); }
   // hava
   if (wx > 0.01) { g.fillStyle = `rgba(30,48,80,${0.34 * wx})`; g.fillRect(0, 0, W, H); }
   const fogA = S.weather === 'nemli' && !LOWFX ? 1 : 0;
@@ -694,7 +745,8 @@ function drawLarvae(t) {
 function drawChip(t) {
   let txt = null, warn = false;
   const open = S.larvae.filter(l => l.st === 'open'), eggs = S.larvae.filter(l => l.st === 'egg').length, inn = S.larvae.filter(l => l.st === 'in').length;
-  if (S.nightOn) { const k = S.units.filter(u => u.k === 'trap').length; txt = k ? `Gece · tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek (eşik ${THRs})` : 'Gece · tuzak yok, hiçbir şey göremiyorsun'; }
+  if (S.level === 3) { const kk = S.units.filter(u => u.k === 'kukurt'), on = kk.filter(u => !u.off).length, off = kk.length - on; if (S.temp >= 32 && on) { txt = `${S.temp}°C · ${on} kükürt makinesi açık: yaprağı yakıyor, dokunup kapat`; warn = true; } else if (S.temp < 32 && off) txt = `${off} kükürt makinesi kapalı · dokunup aç`; }
+  if (!txt && S.nightOn) { const k = S.units.filter(u => u.k === 'trap').length; txt = k ? `Gece · tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek (eşik ${THRs})` : 'Gece · tuzak yok, hiçbir şey göremiyorsun'; }
   else if (S.hatchAt != null && S.eggs.some(n => n > 0)) txt = `Yumurtalar açılıyor: ~${Math.ceil(S.hatchAt - S.gt)} sn`;
   else if (open.length) { const m = Math.min(...open.map(l => 9 - l.t)); txt = `Açıkta ${open.length} tırtıl · taneye girmelerine ${Math.ceil(m)} sn` + (inn ? ` · tanede ${inn}` : ''); warn = true; }
   else if (eggs) txt = `Tırtıllar çıkıyor…` + (inn ? ` · tanede ${inn}` : '');
@@ -735,8 +787,8 @@ function woodPanel(x, y, w, h, r) {
   g.strokeStyle = 'rgba(60,35,15,.22)'; g.lineWidth = 1; for (let i = 1; i < 4; i++) { const yy = y + h * i / 4; g.beginPath(); g.moveTo(x + 8, yy); g.bezierCurveTo(x + w * 0.3, yy - 2, x + w * 0.6, yy + 2, x + w - 8, yy); g.stroke(); }
 }
 const CARD_COL = { bt: '#3d8f5f', kompost: '#6aa33a', ladybug: '#d64535', trap: '#e8742c', bordo: '#2f8fb3', ilac: '#7a2a22', kurek: '#7d7468' };
-function cardBody(i) {
-  const c = CARDS[i], r = cardRect(i), ry = r.y, cx = r.x + r.w / 2, k = g.getTransform().a;
+function cardBody(c, i) {
+  const r = cardRect(i), ry = r.y, cx = r.x + r.w / 2, k = g.getTransform().a;
   g.save(); g.shadowColor = 'rgba(20,10,0,.35)'; g.shadowBlur = 3.5 * k; g.shadowOffsetY = 1.5 * k; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.fillStyle = lg(r.x, ry, r.x, ry + r.h, ['#fff6de', '#efd7a4']); g.fill(); g.restore();
   g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = CARD_COL[c.k]; g.fillRect(r.x, ry, r.w, 7);
   g.beginPath(); g.roundRect(r.x + 5, ry + 10, r.w - 10, 51, 9); g.fillStyle = c.k === 'ilac' ? rg(cx, ry + 34, 4, 40, ['#fde3dc', '#efb7a8']) : c.k === 'kurek' ? rg(cx, ry + 34, 4, 40, ['#f1ece2', '#d8cfbf']) : rg(cx, ry + 34, 4, 40, ['#eef8d9', '#bddc97']); g.fill(); g.strokeStyle = 'rgba(110,74,38,.3)'; g.lineWidth = 1.5; g.stroke();
@@ -753,10 +805,10 @@ function cardBody(i) {
 function drawHUD(t) {
   blit(sprite('p_emek', 0, 0, 122, 106, () => woodPanel(8, 8, 104, 88, 14)), 0, 0);
   leafToken(60, 36, 17, t); g.textAlign = 'center'; g.font = '800 24px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(40,20,5,.5)'; g.fillText(S.emek, 61, 82); g.fillStyle = '#fff6e3'; g.fillText(S.emek, 60, 80); g.font = '700 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.8)'; g.fillText('EMEK', 60, 93); g.textAlign = 'left';
-  CARDS.forEach((c, i) => {
+  shown().forEach((c, i) => {
     const r = cardRect(i), sel = S.sel === c.k, afford = S.emek >= c.cost, ready = S.cd[c.k] <= 0, lift = sel ? 6 : 0, ry = r.y - lift, cx = r.x + r.w / 2;
     if (sel) { g.strokeStyle = `rgba(255,190,50,${0.35 + 0.2 * Math.sin(t * 6)})`; g.lineWidth = 9; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); }
-    blit(sprite('card' + i, r.x - 8, 0, r.w + 16, r.h + 16, () => cardBody(i)), 0, -lift);
+    blit(sprite('card_' + c.k + i, r.x - 8, 0, r.w + 16, r.h + 16, () => cardBody(c, i)), 0, -lift);
     if (!S.avail.includes(c.k)) { g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = 'rgba(60,45,30,.72)'; g.fillRect(r.x, ry, r.w, r.h); g.restore(); const lx = cx, ly = ry + 40; g.strokeStyle = '#e8d7b0'; g.lineWidth = 3.5; g.beginPath(); g.arc(lx, ly - 6, 7, Math.PI, 0); g.stroke(); g.beginPath(); g.roundRect(lx - 10, ly - 6, 20, 16, 3); g.fillStyle = '#e8d7b0'; g.fill(); blob(lx, ly + 1, 2, 2.5, '#5a4630'); return; }
     if (sel) { g.lineWidth = 3.5; g.strokeStyle = '#ffb627'; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); }
     if (c.k === 'bt') {
@@ -774,7 +826,11 @@ function drawHUD(t) {
   g.textAlign = 'left';
   blit(sprite('p_hasat', hx - 6, 0, 318, 106, () => { woodPanel(hx, hy, 304, 88, 14); grapeIcon(hx + 26, hy + 22, 5.2); g.beginPath(); g.roundRect(bx, by, bw, 17, 8.5); g.fillStyle = '#3a210e'; g.fill(); g.font = '600 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.85)'; g.fillText('%70 altı: verim kaybı', bx, hy + 76); }), 0, 0);
   const hv = clamp(S.harvest, 0, 100);
-  g.fillStyle = '#fff6e3'; g.font = '800 20px "Baloo 2",system-ui,sans-serif'; g.fillText('Hasat %' + Math.round(hv), hx + 46, hy + 30);
+  { const ht = 'Hasat %' + Math.round(hv), tt = S.temp != null ? S.temp + '°C' : ''; let fs = 20, tw = 0;
+    g.font = '800 14px "Baloo 2",system-ui,sans-serif'; tw = tt ? g.measureText(tt).width + 8 : 0;
+    do { g.font = `800 ${fs}px "Baloo 2",system-ui,sans-serif`; fs--; } while (g.measureText(ht).width + tw > 140 && fs > 13);
+    const hw = g.measureText(ht).width; g.fillStyle = '#fff6e3'; g.fillText(ht, hx + 46, hy + 30);
+    if (tt) { g.font = '800 14px "Baloo 2",system-ui,sans-serif'; g.fillStyle = S.temp >= 32 ? '#ffb08a' : '#fff0c8'; g.fillText(tt, hx + 46 + hw + 8, hy + 29); } }
   weatherIcon(hx + 204, hy + 22, 13, S.nightA > 0.5 ? 'gece' : S.weather, t);
   { const dl = S.dayLabel || 'Hazırlık'; let fs = 14; do { g.font = `700 ${fs}px "Baloo 2",system-ui,sans-serif`; fs--; } while (g.measureText(dl).width > 52 && fs > 10); g.fillStyle = 'rgba(255,246,227,.92)'; g.fillText(dl, hx + 221, hy + 28); }
   g.save(); g.translate(hx + 284, hy + 20); g.fillStyle = '#fff6e3'; g.beginPath(); g.moveTo(-8, -3); g.lineTo(-4, -3); g.lineTo(1, -7); g.lineTo(1, 7); g.lineTo(-4, 3); g.lineTo(-8, 3); g.closePath(); g.fill(); g.strokeStyle = '#fff6e3'; g.lineWidth = 1.8; g.beginPath(); if (muted) { g.moveTo(4, -4); g.lineTo(10, 4); g.moveTo(10, -4); g.lineTo(4, 4); } else { g.arc(2, 0, 5, -0.8, 0.8); g.moveTo(5.5, -6.5); g.arc(2, 0, 9, -0.8, 0.8); } g.stroke(); g.restore();
@@ -821,8 +877,9 @@ cv.addEventListener('pointerdown', e => {
   // emek topla
   for (const tk of S.tokens) if (!tk.fly && Math.hypot(tk.x - p.x, tk.y - p.y) < 30) { tk.fly = true; S.emek += tk.v; S.fx.push({ x: 92, y: 66, t: 1, text: '+' + tk.v, c: '#e09a12' }); SFX.pick(); tutEvent('collect'); return; }
   // kart seç
-  for (let i = 0; i < CARDS.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = CARDS[i]; if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { SFX.no(); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } }
+  { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { SFX.no(); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
   if (p.x > 900 && p.x < 958 && p.y > 2 && p.y < 52) { muted = !muted; store.set('muted', muted); return; }
+  if (!S.sel) { const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u && u.k === 'kukurt') { u.off = !u.off; S.fx.push({ x: u.x, y: u.y - 50, t: 1.2, text: u.off ? 'kükürt kapandı' : 'kükürt açıldı', c: u.off ? '#7a6a52' : '#c79a00' }); tone(u.off ? 330 : 660, 0.08, 'square', 0.06); return; } }
   if (S.sel === 'bt' && p.y > Y0) { useBt(); return; }
   const cell = cellAtP(p); if (cell && S.sel) place(cell);
 });
@@ -842,13 +899,13 @@ function place(cell) {
 function spray(cell) {
   S.ilacUsed++; S.res++; S.residue += S.final ? 2 : 1; SFX.boom(); S.shake = 10;
   const x0 = X0 + (cell.c - 1) * CW, x1 = X0 + (cell.c + 2) * CW;
-  for (const p of S.pests) if (p.type !== 'mildew' && Math.abs(p.r - cell.r) <= 1 && p.x > x0 && p.x < x1) { p.hp = 0; }
+  for (const p of S.pests) if ((p.type === 'aphid' || p.type === 'moth') && Math.abs(p.r - cell.r) <= 1 && p.x > x0 && p.x < x1) { p.hp = 0; }
   for (const u of S.units) if (u.k === 'ladybug' && Math.abs(u.r - cell.r) <= 1 && Math.abs(u.c - cell.c) <= 1) { u.dead = true; S.killedGood++; S.fx.push({ x: u.x, y: u.y - 30, t: 1.4, text: 'faydalı böcek!' }); }
   for (let i = 0; i < 40; i++) S.parts.push({ x: x0 + Math.random() * CW * 3, y: Y0 + (cell.r - 1) * CH + Math.random() * CH * 3, vx: (Math.random() - 0.5) * 40, vy: -20 - Math.random() * 40, life: 1 + Math.random(), c: 'rgba(214,69,53,.55)', s: 4 + Math.random() * 6, gr: -10 });
   S.fx.push({ x: colX(cell.c), y: rowY(cell.r) - 40, t: 1.6, text: 'Böcekler +%30 dayanıklı' });
   tutEvent('ilac');
 }
-addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') { muted = !muted; store.set('muted', muted); } const n = +e.key; if (n >= 1 && n <= CARDS.length && S.avail.includes(CARDS[n - 1].k)) { const c = CARDS[n - 1]; if (c.k === 'bt' && !S.btReady) { prepBt(); return; } S.sel = S.sel === c.k ? null : c.k; } if (e.key === 'Escape') S.sel = null; });
+addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') { muted = !muted; store.set('muted', muted); } const n = +e.key; if (n >= 1 && n <= shown().length) { const c = shown()[n - 1]; if (c.k === 'bt' && !S.btReady) { prepBt(); return; } S.sel = S.sel === c.k ? null : c.k; } if (e.key === 'Escape') S.sel = null; });
 
 // ================= ÖĞRETİCİ =================
 const tip = $('#tip');
@@ -858,9 +915,9 @@ $('#tipX').onclick = () => { if (S.level === 1) { hideTip(); return; } S.tut = 9
 function tutTick() {
   if (S.tut >= 98) return;
   if (S.tut === 0) { S.tut = 1; S.tokens.push({ x: colX(3), y: -20, ty: rowY(2), v: 25, life: 99, sky: true }); showTip('Gökten emek yaprağı düşüyor. Ona dokunup topla.', 'low'); }
-  if (S.tut === 2) { S.tut = 3; S.tutPulse = cardRect(0); showTip('Kompost emek üretir. Kompost kartını seç, sonra en soldaki sütuna koy.', 'low'); }
-  if (S.tut === 4) { S.tut = 5; spawn('aphid', 2); S.tutPulse = cardRect(1); showTip('Bir yaprak biti geliyor (orta sıra). Uğur böceği evini o sıraya koy.', 'low'); }
-  if (S.tut === 6 && !S.pests.length) { S.tut = 7; spawn('moth', 1); S.tutPulse = cardRect(CARDS.findIndex(c => c.k === 'trap')); showTip('Salkım güvesi uçar, uğur böcekleri ona yetişemez. Feromon tuzağını güvenin sırasına (2. sıra) koy: tuzak erkek güveleri çeker.', 'low'); }
+  if (S.tut === 2) { S.tut = 3; S.tutPulse = cardRect(slotOf('kompost')); showTip('Kompost emek üretir. Kompost kartını seç, sonra en soldaki sütuna koy.', 'low'); }
+  if (S.tut === 4) { S.tut = 5; spawn('aphid', 2); S.tutPulse = cardRect(slotOf('ladybug')); showTip('Bir yaprak biti geliyor (orta sıra). Uğur böceği evini o sıraya koy.', 'low'); }
+  if (S.tut === 6 && !S.pests.length) { S.tut = 7; spawn('moth', 1); S.tutPulse = cardRect(slotOf('trap')); showTip('Salkım güvesi uçar, uğur böcekleri ona yetişemez. Feromon tuzağını güvenin sırasına (2. sıra) koy: tuzak erkek güveleri çeker.', 'low'); }
   if (S.tut === 8 && !S.pests.length) { S.tut = 98; S.tutPulse = null; showTip('Hazırsın. Dört günlük sezon başlıyor: hava durumunu izle, hasadı %70\'in üstünde tut.', 'low'); store.set('tut', 1); setTimeout(() => { hideTip(); S.tut = 99; }, 5200); }
 }
 function tutEvent(kind, k, cell) {
@@ -880,12 +937,33 @@ function startScreen() {
   <p>En güçlü silah her zaman en iyi çözüm değil: geniş spektrumlu ilaç faydalı böcekleri de öldürür, zararlıların direncini artırır ve ürüne kalıntı bırakır.</p>
   <div class="facts"><div><b>Kompost</b>: emek üretir.</div><div><b>Uğur böceği</b>: yaprak bitlerini yer.</div><div><b>Feromon tuzağı</b>: erkek güveleri sayar, uçuşu izler.</div><div><b>Bordo bulamacı</b>: mildiyöye karşı bakırlı koruma.</div><div><b>Bt</b>: tırtılları seçici öldürür, ama sadece salkımın üstünde açıktayken.</div></div>
   <p style="font-size:14px;color:#7a5a3a;margin-top:12px">Prototip. Klavyede 1-7 tuşları kartları seçer.${store.get('tut', 0) ? ' <button id="tutAgain" style="font:inherit;color:#5e2463;text-decoration:underline;min-height:32px">Sezon öğreticisini tekrar oyna</button>' : ''}</p>
-  <div class="row"><button class="btn" id="l1">İlk gece · ~1 dk</button><button class="btn g" id="go">Dört günlük sezon</button></div>`);
+  <div class="row"><button class="btn" id="l1">İlk gece · ~1 dk</button><button class="btn g" id="go">Dört günlük sezon</button><button class="btn g" id="l3">Yaz sıcağı · ~3 dk</button></div>`);
   $('#l1').onclick = () => { ac(); SFX.drum(); closeOv(); newState(1); };
   $('#go').onclick = () => { ac(); SFX.drum(); closeOv(); newState(2); };
+  $('#l3').onclick = () => { ac(); SFX.drum(); closeOv(); newState(3); };
   const ta = $('#tutAgain'); if (ta) ta.onclick = () => { store.set('tut', 0); ac(); closeOv(); newState(2); };
 }
-function endScreen() { if (S.level === 1) return endScreen1(); endScreen2(); }
+function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); endScreen2(); }
+function endScreen3() {
+  const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};
+  const stars = win ? (hv >= 90 && burn < 2 ? 3 : hv >= 82 ? 2 : 1) : 0; if (stars > store.get('best3', 0)) store.set('best3', stars);
+  const r = x => Math.round(x);
+  const worst = [['burn', burn], ['kul', lb.kulleme || 0], ['aph', lb.aphid || 0]].sort((x, y) => y[1] - x[1])[0];
+  let lesson;
+  if (worst[1] < 3) lesson = burn > 0 ? `İyi sezon. Sıcakta kükürt biraz yaktı (%${r(burn)}); dalga başlar başlamaz kapatırsan o kayıp da olmaz.` : 'Kükürdü doğru zamanda açıp kapattın: ılıkta küllemeyi durdurdun, sıcakta yaprağı korudun.';
+  else if (worst[0] === 'burn') lesson = `Sıcak dalgada kükürt açık kaldı ve yaprakları yaktı: hasatın %${r(burn)}'i yanıklıktan gitti. 32°C üstünde kükürt makinelerine dokunup kapat; külleme o sıcakta zaten yavaşlar.`;
+  else if (worst[0] === 'kul') lesson = `En büyük kayıp küllemeden geldi (%${r(lb.kulleme)}). Ilık günlerde küllemenin geldiği her sıraya kükürt koy ve açık tut; sıcak dalga bitince yeniden açmayı unutma.`;
+  else lesson = `En büyük kayıp yaprak bitlerinden geldi (%${r(lb.aphid)}). Kükürt yaprak bitine işlemez; o sıralara uğur böceği koy.`;
+  overlay(`<h2>${!win ? 'Hasat kaybedildi' : stars === 3 ? 'Yazı kusursuz atlattın!' : 'Yaz atlatıldı'}</h2>
+  <p>${win ? `Bağ yazı %${hv} hasatla tamamladı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için bölüm kaybedildi.'}</p>
+  ${win ? `<div class="stars">${[1, 2, 3].map(i => STAR(i <= stars)).join('')}</div>` : ''}
+  <div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>%${r(lb.kulleme || 0)}</b><span>külleme kaybı</span></div><div><b>%${r(burn)}</b><span>kükürt yanığı</span></div><div><b>%${r(lb.aphid || 0)}</b><span>yaprak biti kaybı</span></div></div>
+  <div class="facts"><div>${lesson}</div>
+  <div><b>Gerçekte de böyle:</b> Külleme, mildiyöden farklı olarak yağmura ihtiyaç duymaz; ılık havada yayılır, çok sıcak günlerde gelişimi yavaşlar. Kükürt küllemeye karşı yaygın kullanılır, ama yaklaşık 30–32°C üstünde yapraklarda yanıklık yapabilir; bu yüzden sıcak saatlerde uygulanmaz.</div></div>
+  <div class="row"><button class="btn" id="again">Tekrar oyna</button><button class="btn g" id="menu">Bölümler</button></div>`);
+  $('#again').onclick = () => { ac(); SFX.drum(); closeOv(); newState(3); };
+  $('#menu').onclick = () => { ac(); startScreen(); };
+}
 function endScreen1() {
   const f = S.flights[0] || { k: 0, per: null, larvae: 0, bt: 0, bored: 0 }, L = S.l1, hv = Math.max(0, Math.round(S.harvest));
   const stars = hv >= 88 ? 3 : hv >= 80 ? 2 : 1; if (stars > store.get('best1', 0)) store.set('best1', stars); const fmt = x => x == null ? '–' : (x - L.t0).toFixed(0) + '. sn';
@@ -936,7 +1014,7 @@ function endScreen2() {
 let last = performance.now(), LOWFX = false, slowT = 0;
 function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (S && !S.paused && !document.hidden && real < 0.5) { slowT = real > 0.028 ? slowT + real : Math.max(0, slowT - real * 0.5); if (slowT > 3) LOWFX = true; } if (S && !S.paused) { if (S.state === 'play') update(dt); else { S.t += dt; for (const pa of S.parts) { pa.x += pa.vx * dt; pa.y += pa.vy * dt; pa.vy += 200 * dt; pa.life -= dt; } S.parts = S.parts.filter(p => p.life > 0); } } if (S) draw(); requestAnimationFrame(loop); }
 newState(); S.paused = true; startScreen(); requestAnimationFrame(loop);
-window.__b = { LEVELS, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
+window.__b = { LEVELS, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
 }
 </script>
 </body>

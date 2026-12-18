@@ -6,9 +6,9 @@ $('#tipX').onclick = () => { if (S.level === 1) { hideTip(); return; } S.tut = 9
 function tutTick() {
   if (S.tut >= 98) return;
   if (S.tut === 0) { S.tut = 1; S.tokens.push({ x: colX(3), y: -20, ty: rowY(2), v: 25, life: 99, sky: true }); showTip('Gökten emek yaprağı düşüyor. Ona dokunup topla.', 'low'); }
-  if (S.tut === 2) { S.tut = 3; S.tutPulse = cardRect(0); showTip('Kompost emek üretir. Kompost kartını seç, sonra en soldaki sütuna koy.', 'low'); }
-  if (S.tut === 4) { S.tut = 5; spawn('aphid', 2); S.tutPulse = cardRect(1); showTip('Bir yaprak biti geliyor (orta sıra). Uğur böceği evini o sıraya koy.', 'low'); }
-  if (S.tut === 6 && !S.pests.length) { S.tut = 7; spawn('moth', 1); S.tutPulse = cardRect(CARDS.findIndex(c => c.k === 'trap')); showTip('Salkım güvesi uçar, uğur böcekleri ona yetişemez. Feromon tuzağını güvenin sırasına (2. sıra) koy: tuzak erkek güveleri çeker.', 'low'); }
+  if (S.tut === 2) { S.tut = 3; S.tutPulse = cardRect(slotOf('kompost')); showTip('Kompost emek üretir. Kompost kartını seç, sonra en soldaki sütuna koy.', 'low'); }
+  if (S.tut === 4) { S.tut = 5; spawn('aphid', 2); S.tutPulse = cardRect(slotOf('ladybug')); showTip('Bir yaprak biti geliyor (orta sıra). Uğur böceği evini o sıraya koy.', 'low'); }
+  if (S.tut === 6 && !S.pests.length) { S.tut = 7; spawn('moth', 1); S.tutPulse = cardRect(slotOf('trap')); showTip('Salkım güvesi uçar, uğur böcekleri ona yetişemez. Feromon tuzağını güvenin sırasına (2. sıra) koy: tuzak erkek güveleri çeker.', 'low'); }
   if (S.tut === 8 && !S.pests.length) { S.tut = 98; S.tutPulse = null; showTip('Hazırsın. Dört günlük sezon başlıyor: hava durumunu izle, hasadı %70\'in üstünde tut.', 'low'); store.set('tut', 1); setTimeout(() => { hideTip(); S.tut = 99; }, 5200); }
 }
 function tutEvent(kind, k, cell) {
