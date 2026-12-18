@@ -22,7 +22,7 @@ function place(cell) {
   if (card.k === 'ilac') { spray(cell); S.emek -= card.cost; S.cd.ilac = card.cd; S.sel = null; return; }
   if (unitAt(cell.c, cell.r)) { SFX.no(); return; }
   S.emek -= card.cost; S.cd[card.k] = card.cd;
-  S.units.push({ k: card.k, c: cell.c, r: cell.r, x: colX(cell.c), y: rowY(cell.r) + 4, hp: card.hp, max: card.hp, born: S.t, t: card.k === 'kompost' ? 4 : 0.6, rate: window.__kr || 18, cap: 6, caught: 0 });
+  S.units.push({ k: card.k, c: cell.c, r: cell.r, x: colX(cell.c), y: rowY(cell.r) + 4, hp: card.hp, max: card.hp, born: S.t, t: card.k === 'kompost' ? 4 : 0.6, rate: window.__kr || 11, cap: 6, caught: 0 });
   SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; tutEvent('place', card.k, cell);
 }
 function spray(cell) {
