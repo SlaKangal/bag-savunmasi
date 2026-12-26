@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Bağ Savunması</title>
 <meta name="theme-color" content="#2c4a1e">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 </head>
 <body>
 <style>
-#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #cv{display:block;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);touch-action:none}
 .ov{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(30,20,10,.55)}
 .ov.on{display:flex}
@@ -132,8 +132,13 @@ const $ = s => document.querySelector(s);
 const W = 960, H = 540, X0 = 168, Y0 = 108, CW = 84, CH = 84, COLS = 9, ROWS = 5;
 const cv = $('#cv'); let g = cv.getContext('2d');
 let SC = 1, DPR = 1, SPR = 2; const SPC = {};
+// Ölçü, olaydan değil ekrandaki gerçek kutudan alınır: iPhone dönerken 'resize' yerleşim bitmeden gelebiliyor.
+let fitKey = '';
+function boxOf() { const w = $('#wrap'), c = getComputedStyle(w), r = w.getBoundingClientRect(), n = k => parseFloat(c[k]) || 0; return { w: r.width - n('paddingLeft') - n('paddingRight'), h: r.height - n('paddingTop') - n('paddingBottom') }; }
+function refit() { const w = $('#wrap').getBoundingClientRect(), k = w.width + 'x' + w.height + '@' + devicePixelRatio; if (k !== fitKey) fit(); }
 function fit() {
-  const s = Math.min(innerWidth / W, innerHeight / H) * 0.98; SC = s; DPR = Math.min(devicePixelRatio || 1, 2.5);
+  const wr = $('#wrap').getBoundingClientRect(); fitKey = wr.width + 'x' + wr.height + '@' + devicePixelRatio;
+  const bx = boxOf(), s = Math.max(0.1, Math.min(bx.w / W, bx.h / H) * 0.98); SC = s; DPR = Math.min(devicePixelRatio || 1, 2.5);
   cv.style.width = Math.round(W * s) + 'px'; cv.style.height = Math.round(H * s) + 'px'; cv.width = Math.round(W * s * DPR); cv.height = Math.round(H * s * DPR);
   const ns = Math.min(3, Math.max(1, Math.ceil(DPR * SC * 2) / 2)); if (ns !== SPR) { SPR = ns; for (const k in SPC) delete SPC[k]; }
 }
@@ -979,13 +984,15 @@ function drawBanner(b, t) {
 // R3 hazırsa bağ 3B çizilir, 2B tuval yalnızca arayüzü gösterir. Açılmazsa (eski cihaz, dosyadan açma) oyun 2B sürer.
 let R3 = null; const want3 = () => store.get('gfx', '3b') !== '2b' && !/[?&]2b\b/.test(location.search);
 const F3 = '"Inter","SF Pro Text",system-ui,sans-serif';
+let view3 = '';
+// Her karede arayüz tuvalinin yeri 3B kamerayla karşılaştırılır; kaydıysa kamera hemen yeniden hizalanır.
+function sync3() { const r = cv.getBoundingClientRect(), w = $('#wrap').getBoundingClientRect(), k = [r.left, r.top, r.width, r.height, w.width, w.height].join(); if (k !== view3) { view3 = k; R3.resize({ left: r.left - w.left, top: r.top - w.top, width: r.width, height: r.height }, w.width, w.height); } }
 async function start3D() {
   if (!want3() || !/^https?:$/.test(location.protocol)) return;
   try {
     const m = await import(new URL('uc/sahne.js', location.href).href), c = document.createElement('canvas'); c.id = 'cv3'; $('#wrap').prepend(c);
     const r3 = m.init(c, { W, H, X0, Y0, CW, CH, ROWS, COLS, larvaPos, rowY });
-    r3.resize(cv.getBoundingClientRect()); R3 = r3; document.body.classList.add('uc'); for (const k in SPC) delete SPC[k];
-    addEventListener('resize', () => R3 && R3.resize(cv.getBoundingClientRect()));
+    R3 = r3; view3 = ''; document.body.classList.add('uc'); for (const k in SPC) delete SPC[k];
     c.addEventListener('webglcontextlost', () => { R3 = null; document.body.classList.remove('uc'); for (const k in SPC) delete SPC[k]; });
   } catch (e) { console.warn('3B açılamadı, 2B sürüyor', e); const c = $('#cv3'); if (c) c.remove(); R3 = null; }
 }
@@ -999,7 +1006,7 @@ function pick3(p) {
 function draw3D(t) {
   const wt = S.weather === 'yağmurlu' ? 1 : S.weather === 'nemli' ? 0.5 : 0; S.wxv = S.wxv == null ? wt : S.wxv + (wt - S.wxv) * 0.03;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
-  R3.render(S, t);
+  sync3(); R3.render(S, t);
   const P = (lx, ly, h) => R3.proj(R3.wx(lx), h || 0, R3.wz(ly));
   // can çubukları
   const bar = (q, f, w, c) => { g.fillStyle = 'rgba(10,12,10,.6)'; g.beginPath(); g.roundRect(q.x - w / 2, q.y, w, 5, 2.5); g.fill(); g.fillStyle = c; g.beginPath(); g.roundRect(q.x - w / 2 + 1, q.y + 1, Math.max(0, (w - 2) * f), 3, 1.5); g.fill(); };
@@ -1324,9 +1331,9 @@ function endScreen2() {
 
 // ================= DÖNGÜ =================
 let last = performance.now(), LOWFX = false, slowT = 0;
-function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (S && !S.paused && !document.hidden && real < 0.5) { slowT = real > 0.028 ? slowT + real : Math.max(0, slowT - real * 0.5); if (slowT > 3) { if (R3 && R3.lowRes()) { slowT = 0; R3.resize(cv.getBoundingClientRect()); } else LOWFX = true; } } if (S && !S.paused) { if (S.state === 'play') update(dt); else { S.t += dt; for (const pa of S.parts) { pa.x += pa.vx * dt; pa.y += pa.vy * dt; pa.vy += 200 * dt; pa.life -= dt; } S.parts = S.parts.filter(p => p.life > 0); } } if (S) draw(); requestAnimationFrame(loop); }
+function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (S && !S.paused && !document.hidden && real < 0.5) { slowT = real > 0.028 ? slowT + real : Math.max(0, slowT - real * 0.5); if (slowT > 3) { if (R3 && R3.lowRes()) { slowT = 0; view3 = ''; } else LOWFX = true; } } if (S && !S.paused) { if (S.state === 'play') update(dt); else { S.t += dt; for (const pa of S.parts) { pa.x += pa.vx * dt; pa.y += pa.vy * dt; pa.vy += 200 * dt; pa.life -= dt; } S.parts = S.parts.filter(p => p.life > 0); } } refit(); if (S) draw(); requestAnimationFrame(loop); }
 newState(); S.paused = true; startScreen(); requestAnimationFrame(loop); start3D();
-window.__b = { get R3() { return R3; }, LEVELS, finishLevel, STORY, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
+window.__b = { get R3() { return R3; }, get view3() { return view3; }, LEVELS, finishLevel, STORY, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
 // Çevrimdışı önbellek: yalnızca kendi adresinde (GitHub Pages gibi) çalışırken; Claude önizlemesinde ve dosyadan açınca kapalı.
 // Kayıt bitince haritada "İnternetsiz oynamaya hazır" yazar; yazı ancak oyun dosyası gerçekten önbellekteyse çıkar.
 if (swOk) {

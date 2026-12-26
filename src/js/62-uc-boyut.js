@@ -2,13 +2,15 @@
 // R3 hazırsa bağ 3B çizilir, 2B tuval yalnızca arayüzü gösterir. Açılmazsa (eski cihaz, dosyadan açma) oyun 2B sürer.
 let R3 = null; const want3 = () => store.get('gfx', '3b') !== '2b' && !/[?&]2b\b/.test(location.search);
 const F3 = '"Inter","SF Pro Text",system-ui,sans-serif';
+let view3 = '';
+// Her karede arayüz tuvalinin yeri 3B kamerayla karşılaştırılır; kaydıysa kamera hemen yeniden hizalanır.
+function sync3() { const r = cv.getBoundingClientRect(), w = $('#wrap').getBoundingClientRect(), k = [r.left, r.top, r.width, r.height, w.width, w.height].join(); if (k !== view3) { view3 = k; R3.resize({ left: r.left - w.left, top: r.top - w.top, width: r.width, height: r.height }, w.width, w.height); } }
 async function start3D() {
   if (!want3() || !/^https?:$/.test(location.protocol)) return;
   try {
     const m = await import(new URL('uc/sahne.js', location.href).href), c = document.createElement('canvas'); c.id = 'cv3'; $('#wrap').prepend(c);
     const r3 = m.init(c, { W, H, X0, Y0, CW, CH, ROWS, COLS, larvaPos, rowY });
-    r3.resize(cv.getBoundingClientRect()); R3 = r3; document.body.classList.add('uc'); for (const k in SPC) delete SPC[k];
-    addEventListener('resize', () => R3 && R3.resize(cv.getBoundingClientRect()));
+    R3 = r3; view3 = ''; document.body.classList.add('uc'); for (const k in SPC) delete SPC[k];
     c.addEventListener('webglcontextlost', () => { R3 = null; document.body.classList.remove('uc'); for (const k in SPC) delete SPC[k]; });
   } catch (e) { console.warn('3B açılamadı, 2B sürüyor', e); const c = $('#cv3'); if (c) c.remove(); R3 = null; }
 }
@@ -22,7 +24,7 @@ function pick3(p) {
 function draw3D(t) {
   const wt = S.weather === 'yağmurlu' ? 1 : S.weather === 'nemli' ? 0.5 : 0; S.wxv = S.wxv == null ? wt : S.wxv + (wt - S.wxv) * 0.03;
   g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
-  R3.render(S, t);
+  sync3(); R3.render(S, t);
   const P = (lx, ly, h) => R3.proj(R3.wx(lx), h || 0, R3.wz(ly));
   // can çubukları
   const bar = (q, f, w, c) => { g.fillStyle = 'rgba(10,12,10,.6)'; g.beginPath(); g.roundRect(q.x - w / 2, q.y, w, 5, 2.5); g.fill(); g.fillStyle = c; g.beginPath(); g.roundRect(q.x - w / 2 + 1, q.y + 1, Math.max(0, (w - 2) * f), 3, 1.5); g.fill(); };

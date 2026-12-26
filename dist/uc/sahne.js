@@ -199,7 +199,7 @@ export function init(canvas, C) {
   const vineP = (lx, ly, r) => [wx(lx), 0.52 + (C.rowY(r) - 2 - ly) / CH * 0.75, zRow(r) + 0.27];
   const tokP = tk => [wx(tk.x), 0.26 + Math.max(0, tk.ty - tk.y) / CH * 1.15, wz(tk.ty)];
   let pr = Math.min(devicePixelRatio || 1, 2);
-  function resize(rect) { const w = innerWidth, h = innerHeight; R.setPixelRatio(pr); R.setSize(w, h, false); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; cam.setViewOffset(rect.width, rect.height, -rect.left, -rect.top, w, h); cam.updateProjectionMatrix(); }
+  function resize(rect, w = innerWidth, h = innerHeight) { R.setPixelRatio(pr); R.setSize(w, h, false); canvas.style.width = w + 'px'; canvas.style.height = h + 'px'; cam.setViewOffset(rect.width, rect.height, -rect.left, -rect.top, w, h); cam.updateProjectionMatrix(); }
 
   // ---------- kart resimleri ----------
   function thumbs() { const out = {}, ts = new T.Scene(); ts.environment = scene.environment; ts.environmentIntensity = 0.8; const l = new T.DirectionalLight('#fff1d6', 3); l.position.set(-2, 4, 3); ts.add(l, new T.HemisphereLight('#dfeaff', '#8a6a48', 1.4)); const c = new T.PerspectiveCamera(24, 1, 0.1, 20); R.setPixelRatio(1); R.setSize(220, 220, false); R.setClearColor(0, 0); 
