@@ -1,6 +1,7 @@
 // ================= EKRANLAR =================
-const STAR = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="${on ? '#ffb627' : '#e9d7b0'}" stroke="${on ? '#b8770a' : '#cdb789'}" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
-function overlay(h) { $('#card').className = 'card'; $('#card').innerHTML = h; $('#ov').classList.add('on'); document.body.classList.add('ovon'); S.paused = true; }
+const STAR = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" class="${on ? 'yv' : 'yk'}" fill="${on ? '#ffb627' : '#e9d7b0'}" stroke="${on ? '#b8770a' : '#cdb789'}" stroke-width="1.3" stroke-linejoin="round"/>${on ? '<path d="M12 4.6l2.1 4.5-7.3 7.2.8-3-3.6-3.3 5.3-.7z" fill="#ffe08a" opacity=".75"/>' : ''}</svg>`;
+// ek: perdenin görünüm sınıfı ('hk' hikâye: alta yaslı, arka plan açık; 'hrt' harita).
+function overlay(h, ek) { $('#card').className = 'card'; $('#card').innerHTML = h; $('#card').scrollTop = 0; $('#ov').onclick = null; $('#ov').className = 'ov on ' + (ek || ''); document.body.classList.add('ovon'); S.paused = true; }
 function closeOv() { $('#ov').classList.remove('on'); document.body.classList.remove('ovon'); S.paused = false; }
 const MAP = [
   { id: 1, el: 'l1', month: 'Haziran', icon: 'gece', title: 'İlk gece', dur: '~1 dk', desc: 'Tuzakla gece uçuşunu izle, Bt\'yi tam zamanında kullan.', best: 'best1' },
@@ -17,19 +18,31 @@ function levelOpen(i) { return i === 0 || unlockAll() || store.get(MAP[i - 1].be
 const swOk = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window;
 let offState = swOk ? 'bekle' : '';
 function showOff() { const e = $('#offl'); if (e) { e.textContent = offState === 'hazir' ? '✓ İnternetsiz oynamaya hazır' : offState === 'bekle' ? 'İnternetsiz oyun için kaydediliyor…' : offState === 'hata' ? 'İnternetsiz kayıt yapılamadı' : ''; } }
+const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#cbbf9e" stroke-width="3.5" stroke-linecap="round"/><rect x="9" y="18" width="22" height="16" rx="5" fill="#cbbf9e"/><circle cx="20" cy="26" r="2.6" fill="#4a4636"/></svg>';
+// Sıradaki bölüm: yıldızı olmayan ilk açık bölüm; hepsi oynandıysa yıldızı eksik ilk bölüm.
+function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
+// Mevsim yolu: düğümler YOL noktalarında durur, son noktadan sonra patika tepelerin ardına kıvrılır (yeni bölümlere yer).
+const YOL = [[17, 46], [47, 37], [77, 46]], YOL_D = ['M-10 132C44 130 84 104 129 94', 'M129 94C200 84 280 72 357 74', 'M357 74C440 76 510 92 585 94', 'M585 94C650 96 690 82 712 66C728 56 746 52 770 50'];
+function yolCiz(acik) {
+  // telli asma sırası: direkler, yaprak kümesi, birkaç salkım
+  const sira = (x, y, n, k, c, c2) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${Array.from({ length: Math.floor(n / 2) + 1 }, (_, i) => `M${i * 24} 0v-22`).join('')}" stroke="#5f4029" stroke-width="2.6" stroke-linecap="round"/>${Array.from({ length: n * 2 + 1 }, (_, i) => `<ellipse cx="${i * 6}" cy="${-17 - (i * 5 % 4)}" rx="6.5" ry="${6 + i * 3 % 3}" fill="${i % 3 ? c : c2}"/>`).join('')}${Array.from({ length: n }, (_, i) => `<path d="M${i * 12 + 3}-12h6l-3 8z" fill="#5a3479" stroke="#5a3479" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}</g>`;
+  return `<svg class="yolsvg" viewBox="0 0 760 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mvs"><stop offset="0" stop-color="#557f3e"/><stop offset=".5" stop-color="#a08a3f"/><stop offset="1" stop-color="#8a5148"/></linearGradient><linearGradient id="gky"><stop offset="0" stop-color="#3b5583"/><stop offset=".28" stop-color="#8b86a0"/><stop offset=".5" stop-color="#f0c67c"/><stop offset=".74" stop-color="#e09a78"/><stop offset="1" stop-color="#8f648f"/></linearGradient><linearGradient id="glg" x2="0" y2="1"><stop offset="0" stop-color="#1d2a20" stop-opacity="0"/><stop offset="1" stop-color="#1d2a20" stop-opacity=".62"/></linearGradient></defs>
+    <rect width="760" height="200" fill="url(#gky)"/><path d="M0 50Q110 16 230 40T470 30T760 34V200H0z" fill="url(#mvs)" opacity=".5"/><path d="M0 74Q150 42 330 60T760 54V200H0z" fill="url(#mvs)" opacity=".75"/><path d="M0 118Q200 92 400 106T760 102V200H0z" fill="url(#mvs)"/>
+    ${sira(212, 62, 5, 0.8, '#6d9a46', '#86b058')}${sira(430, 58, 5, 0.8, '#a99a42', '#c4b257')}${sira(14, 84, 5, 0.8, '#6d9a46', '#86b058')}${sira(206, 142, 7, 1, '#78a24c', '#93bb62')}${sira(436, 142, 6, 1, '#b39a45', '#ceb65c')}${sira(664, 146, 7, 1, '#a4603f', '#bf7a50')}
+    <path d="M0 60H760V200H0z" fill="url(#glg)"/>
+    <g fill="none" stroke-linecap="round"><path d="${YOL_D.join('')}" stroke="#3a2416" stroke-opacity=".4" stroke-width="19"/><path d="${YOL_D.join('')}" stroke="#b77c4c" stroke-width="14"/><path d="${YOL_D.join('')}" stroke="#d9a878" stroke-width="3" stroke-dasharray="1 13"/>${YOL_D.map((d, i) => i < acik ? `<path d="${d}" stroke="#f0ca7c" stroke-width="6"/>` : '').join('')}</g></svg>`;
+}
 function startScreen() {
-  const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = store.get(m.best, 0);
-    return `<button class="lv${open ? '' : ' locked'}" id="${m.el}" ${open ? '' : 'disabled'} aria-label="${m.title}${open ? '' : ' (kilitli)'}">
-      <span class="lvno">${i + 1}</span><span class="lvmo">${m.month}</span><span class="lvic">${open ? MAP_ICON[m.icon] : '<svg viewBox="0 0 40 40"><path d="M13 18v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#8a7a62" stroke-width="3.5"/><rect x="9" y="18" width="22" height="17" rx="4" fill="#b5a68a"/><circle cx="20" cy="26" r="2.6" fill="#5a4a36"/></svg>'}</span>
-      <b>${m.title}</b><span class="dur">${m.dur}</span>
-      <span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>
-      <span class="lvdesc">${open ? m.desc : `Açmak için ${MAP[i - 1].title} bölümünden en az 1 yıldız al.`}</span></button>`; }).join('');
-  overlay(`<div class="hd"><h2>Bağ Savunması</h2><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg></div>
-  <p>Kalecik'te dedenin bağı. Bu yıl bağa sen bakacaksın: önce izle, sonra doğru anda doğru araçla müdahale et.</p>
-  <div class="map">${nodes}</div>
-  <div class="mapft"><span id="offl"></span><span class="tot">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / 9</span>
+  const sr = siradaki(), acik = MAP.reduce((a, m, i) => levelOpen(i) ? i + 1 : a, 0);
+  const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = store.get(m.best, 0), cur = m === sr;
+    return `<button class="lv${open ? '' : ' locked'}${cur ? ' cur' : ''}${st ? ' ok' : ''}" id="${m.el}" style="left:${YOL[i][0]}%;top:${YOL[i][1]}%" ${open ? '' : 'disabled'} aria-label="${m.month}: ${m.title}${open ? `, ${st} yıldız` : ' (kilitli)'}">
+      <span class="lvic">${open ? MAP_ICON[m.icon] : KILIT}</span><span class="lvyz"><span class="lvmo">${m.month}</span><b>${m.title}</b>
+      ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${MAP[i - 1].title}</span>`}</span></button>`; }).join('');
+  overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
+  <div class="map">${yolCiz(acik)}${nodes}</div>
+  <div class="mapft"><span id="offl"></span>
   ${store.get('hk_in1', false) ? '<button class="lnk" id="storyAgain">Hikâyeyi baştan göster</button>' : ''}
-  ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Sezon öğreticisini tekrar oyna</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`);
+  ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Sezon öğreticisini oyna</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
   showOff();
   const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5 && !unlockAll()) { store.set('unlockAll', true); SFX.drum(); startScreen(); } };
   MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id); }; });
@@ -38,18 +51,66 @@ function startScreen() {
 }
 function nextOf(id) { const i = MAP.findIndex(m => m.id === id); return MAP[i + 1] || null; }
 function endButtons(id, win) {
-  const nx = nextOf(id), canNext = nx && (win || unlockAll()) && levelOpen(MAP.indexOf(nx));
-  return `<div class="row"><button class="btn" id="again">Tekrar oyna</button>${canNext ? `<button class="btn g" id="next">Sonraki: ${nx.title}</button>` : ''}<button class="btn g" id="menu">Bölümler</button></div>`;
+  const nx = nextOf(id), canNext = nx && (win || unlockAll()) && levelOpen(MAP.indexOf(nx)), ileri = canNext && win;
+  return `<div class="row"><button class="btn${ileri ? ' g' : ''}" id="again">Tekrar oyna</button>${canNext ? `<button class="btn${ileri ? '' : ' g'}" id="next" aria-label="Sonraki: ${nx.title}">Sonraki</button>` : ''}<button class="btn g" id="menu">Bölümler</button></div>`;
+}
+// ----- Sonuç ekranı -----
+// Sepet: 74 üzüm yeri, alttan yukarı dolar; dolan tane sayısı hasat yüzdesiyle orantılıdır.
+const SEPET = (() => {
+  const P = [], sat = [[166, 62], [152, 66], [138, 71], [124, 75], [110, 79], [96, 83], [82, 86], [68, 74], [55, 55], [43, 30]];
+  sat.forEach(([y, hw], k) => { const n = [7, 7, 8, 8, 9, 9, 9, 8, 6, 3][k]; for (let i = 0; i < n; i++) { const q = (i * 7 + k * 5) % 11; P.push([120 - hw + 2 * hw * i / (n - 1) + (q - 5) * 0.5, y + (q % 4) - 1.5, (i * 3 + k) % 4]); } });
+  return P;
+})();
+function sepet(hv) {
+  const n = Math.round(SEPET.length * clamp(hv, 0, 100) / 100), yan = (y, o) => 97 - (y - 78) * 0.29 + (o || 0);
+  const orgu = (y, h, faz) => { let o = ''; const w = yan(y + h / 2, 2), m = 12, a = 2 * w / m; for (let i = 0; i < m; i++) { const d = (i + faz) % 2; o += `<rect x="${(120 - w + i * a).toFixed(1)}" y="${y + (d ? 1.5 : 0)}" width="${(a + 1.5).toFixed(1)}" height="${h - (d ? 1.5 : 0)}" rx="${h / 2.2}" fill="${d ? '#a56b3d' : '#c98f58'}"/><path d="M${(120 - w + i * a + 4).toFixed(1)} ${y + 3.5}h${(a - 7).toFixed(1)}" stroke="#f0c592" stroke-opacity="${d ? 0.25 : 0.55}" stroke-width="1.6" stroke-linecap="round"/>`; } return o; };
+  return `<svg class="sepet" viewBox="0 0 240 190" role="img" aria-label="Hasat sepeti, yüzde ${hv} dolu"><defs>${[['#b58ad6', '#7a4a9e', '#43235c'], ['#a273c6', '#68408c', '#381c50'], ['#8f7fd0', '#574a94', '#2c2358'], ['#c98cc6', '#8a4584', '#4c1f4c']].map((c, i) => `<radialGradient id="uz${i}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')}</defs>
+    <ellipse cx="120" cy="181" rx="86" ry="7" fill="#000" opacity=".28"/><path d="M30 84C30-8 210-8 210 84" fill="none" stroke="#7d4c29" stroke-width="10"/><path d="M30 84C30-8 210-8 210 84" fill="none" stroke="#c98f58" stroke-width="5" stroke-dasharray="9 6"/>
+    <path d="M24 78h192l-26 88q-3 12-16 12H66q-13 0-16-12z" fill="#33211a"/><ellipse cx="120" cy="79" rx="96" ry="11" fill="#4a3022"/>
+    ${SEPET.slice(0, n).map(([x, y, r], i) => `<g class="uzm" style="--g:${(i * 1.05 / SEPET.length).toFixed(3)}s"><circle cx="${x.toFixed(1)}" cy="${y}" r="11" fill="url(#uz${r})"/><ellipse cx="${(x - 3.6).toFixed(1)}" cy="${y - 4}" rx="2.6" ry="1.8" fill="#fff" opacity=".5"/></g>`).join('')}
+    <g stroke="#8a5830" stroke-width="5" stroke-linecap="round">${[-72, -43, -14, 14, 43, 72].map(x => `<path d="M${120 + x * 1.18} 84L${120 + x * 0.92} 172"/>`).join('')}</g>${orgu(76, 13, 0)}${orgu(107, 10, 1)}${orgu(134, 10, 0)}${orgu(160, 17, 1)}
+    <path d="M196 74c10-14 26-12 32-3-9 1-13 5-15 12-6-4-11-7-17-9z" fill="#73974a"/><path d="M199 75c9-2 16-3 26-4" stroke="#4c6a2c" stroke-width="1.6" fill="none"/></svg>`;
+}
+const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Zararlı türü sahneye çıktıysa ve hiçbiri bağa ulaşmadıysa doğru.
+const durdu = tur => S.plan.slice(0, S.pi).some(e => e.type === tur) && !((S.lossBy || {})[tur]) && !S.pests.some(p => p.type === tur);
+// Bölümün bütün sonuç ekranı. o: { id, win, hv, stars, prev, title, alt, iyi, sonra, analiz }
+function sonuc(o) {
+  const { id, win, hv, stars, prev } = o, m = MAP.find(x => x.id === id), nx = nextOf(id), yeni = Math.max(0, stars - prev), gec = win ? 0 : clamp(Math.round(100 * S.gt / Math.max(1, S.plan[S.plan.length - 1].t)), 1, 99);
+  const odul = [];
+  if (yeni) odul.push(`<span class="odl">${STAR(true)}${yeni} yeni yıldız</span>`); else if (prev) odul.push(`<span class="odl s">En iyi sonucun: ${prev} yıldız</span>`);
+  if (nx && !unlockAll() && prev < 1 && stars >= 1) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="#e6bc68" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="3" fill="#e6bc68"/></svg>Yeni bölüm: ${nx.title}</span>`);
+  if (!win) odul.push(`<span class="odl s">Bölümün %${gec} kadarını geçtin</span>`);
+  const satir = (c, ic, b, t) => `<div class="krr ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><p><b>${b}</b>${t}</p></div>`;
+  overlay(`<div class="son" id="son"><div class="sonsol">${win ? `<div class="stars" aria-label="${stars} yıldız">${[1, 2, 3].map(i => `<span class="yl">${STAR(false)}${i <= stars ? `<span class="yd" style="--y:${i}">${STAR(true)}</span>` : ''}</span>`).join('')}</div>` : ''}${sepet(hv)}<p class="hsy"><b id="sonYuzde" data-son="${hv}">%${hv}</b> hasat</p></div>
+    <div class="sonsag"><div class="sonhd"><div><h2>${o.title}</h2><p>${o.alt || `${m.month} · ${m.title}`}</p></div><button class="lnk" id="anaAc" aria-expanded="false" aria-controls="analiz">Ayrıntılı analiz</button></div>
+    ${satir('iyi', '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>', 'En iyi kararın', o.iyi)}${satir('snr', '<path d="M12 21v-9M12 13C12 8 8 6 4 6c0 5 3 7 8 7zM12 11c0-4 3-7 8-7 0 5-3 7-8 7z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>', 'Bir dahaki sefere', o.sonra)}
+    ${odul.length ? `<div class="odul">${odul.join('')}</div>` : ''}${endQuote(id, win)}${endButtons(id, win)}</div></div>
+    <div class="analiz" id="analiz" hidden><div class="anahd"><h3>Ayrıntılı analiz</h3><button class="lnk" id="anaKap">Özete dön</button></div>${o.analiz}</div>`, 'snc');
+  wireEnd(id);
+  const kok = $('#son'), an = $('#analiz'), yz = $('#sonYuzde'), zs = [];
+  const bitir = () => { zs.forEach(clearTimeout); zs.length = 0; kok.classList.add('hzl'); yz.textContent = '%' + hv; };
+  const ac_ = on => { bitir(); kok.hidden = on; an.hidden = !on; $('#anaAc').setAttribute('aria-expanded', on); $('#card').scrollTop = 0; $(on ? '#anaKap' : '#anaAc').focus({ preventScroll: true }); };
+  $('#anaAc').onclick = () => ac_(true); $('#anaKap').onclick = () => ac_(false);
+  if (azHareket()) { bitir(); return; }
+  // Ses ve sayaç: 1,2 sn dolum, ardından yıldızlar; dokununca hemen son hâline gelir.
+  const sonra = (ms, f) => zs.push(setTimeout(() => { if (kok.isConnected) f(); }, ms)), N = 24;
+  yz.textContent = '%0'; if (hv > 0 && SFX.basket) SFX.basket();
+  for (let i = 1; i <= N; i++) sonra(i * 50, () => { const k = i / N; yz.textContent = '%' + Math.round(hv * (1 - (1 - k) * (1 - k))); if (i % 4 === 0 && SFX.count) SFX.count(); });
+  for (let i = 1; i <= stars; i++) sonra(1050 + i * 260, () => { if (SFX.star) SFX.star(i - 1); });
+  sonra(2300, bitir); sonra(60, () => { $('#ov').onclick = bitir; });
 }
 function wireEnd(id) {
   $('#again').onclick = () => { ac(); SFX.drum(); closeOv(); newState(id); };
   const n = $('#next'); if (n) n.onclick = () => { ac(); SFX.drum(); startLevel(nextOf(id).id); };
   $('#menu').onclick = () => { ac(); startScreen(); };
 }
+// Yanlış yoksa verilecek makul hedef.
+const hedef = (hv, stars, esik) => stars < 3 ? `3 yıldız için hasadı en az %${esik} ile bitir.` : hv < 100 ? 'Hedefi büyüt: hasadı hiç kayıpsız bitirmeyi dene.' : 'Aynı sonucu daha az araçla almayı dene.';
 function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); endScreen2(); }
 function endScreen3() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};
-  const stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > store.get('best3', 0)) store.set('best3', stars);
+  const prev = store.get('best3', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best3', stars);
   const r = x => Math.round(x);
   const worst = [['burn', burn], ['kul', lb.kulleme || 0], ['aph', lb.aphid || 0]].sort((x, y) => y[1] - x[1])[0];
   let lesson;
@@ -58,19 +119,21 @@ function endScreen3() {
   else if (worst[0] === 'kul' && (S.offHeat || 0) > 10 && burn < 3) lesson = `Sıcakta kükürdü kapalı tuttun: yanık olmadı ama külleme serbest kaldı (%${r(lb.kulleme)} kayıp). İkisini dengelemenin yolu, külleme makineye yaklaşınca kısa süre açıp sonra yeniden kapatmak.`;
   else if (worst[0] === 'kul') lesson = `En büyük kayıp küllemeden geldi (%${r(lb.kulleme)}). Ilık günlerde küllemenin geldiği her sıraya kükürt koy ve açık tut; sıcak bitince yeniden açmayı unutma.`;
   else lesson = `En büyük kayıp yaprak bitlerinden geldi (%${r(lb.aphid)}). Kükürt yaprak bitine işlemez; o sıralara uğur böceği koy.`;
-  overlay(`<h2>${!win ? 'Hasat kaybedildi' : stars === 3 ? 'Yazı kusursuz atlattın!' : 'Yaz atlatıldı'}</h2>
-  <p>${win ? `Bağ yazı %${hv} hasatla tamamladı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için bölüm kaybedildi.'}</p>
-  ${win ? `<div class="stars">${[1, 2, 3].map(i => STAR(i <= stars)).join('')}</div>` : ''}
+  const iyi = (S.offHeat || 0) > 10 && burn < 3 ? (burn ? 'Sıcakta kükürdü kapattın; yanık kaybı çok az kaldı.' : 'Sıcakta kükürdü kapattın, tek yaprak yanmadı.')
+    : durdu('kulleme') ? 'Külleme bağa hiç ulaşamadı: kükürt doğru sıralardaydı.' : durdu('aphid') ? 'Hiçbir yaprak biti bağa ulaşamadı.'
+    : S.killed ? `${S.killed} zararlıyı bağa ulaşmadan durdurdun.` : 'Sıcağın ve küllemenin nasıl geldiğini gördün; bu da bir sayım.';
+  const sonra = worst[1] < 3 ? (burn > 0 ? 'Sıcak dalga başlar başlamaz kükürdü kapat; o küçük yanık da olmaz.' : hedef(hv, stars, 88))
+    : worst[0] === 'burn' ? '32°C\'yi geçince kükürt makinelerine dokunup kapat.'
+    : worst[0] === 'kul' ? ((S.offHeat || 0) > 10 && burn < 3 ? 'Sıcakta külleme yaklaşırsa kükürdü kısa süre aç, sonra yeniden kapat.' : 'Ilık günlerde külleme gelen her sıraya kükürt koy ve açık tut.')
+    : 'Yaprak biti gelen sıralara uğur böceği koy; kükürt bite işlemez.';
+  sonuc({ id: 3, win, hv, stars, prev, title: !win ? 'Bu kez olmadı' : stars === 3 ? 'Yazı kusursuz atlattın!' : 'Yaz atlatıldı', alt: win ? '' : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<p>${win ? `Bağ yazı %${hv} hasatla tamamladı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için bölüm kaybedildi.'}</p>
   <div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>%${r(lb.kulleme || 0)}</b><span>külleme kaybı</span></div><div><b>%${r(burn)}</b><span>kükürt yanığı</span></div><div><b>%${r(lb.aphid || 0)}</b><span>yaprak biti kaybı</span></div></div>
   <div class="facts"><div>${lesson}</div>
-  <div><b>Gerçekte de böyle:</b> Külleme, mildiyöden farklı olarak yağmura ihtiyaç duymaz; ılık havada yayılır, çok sıcak günlerde gelişimi yavaşlar. Kükürt küllemeye karşı yaygın kullanılır, ama yaklaşık 30–32°C üstünde yapraklarda yanıklık yapabilir; bu yüzden sıcak saatlerde uygulanmaz.</div></div>
-  ${endQuote(3, win)}
-  ${endButtons(3, win)}`);
-  wireEnd(3);
+  <div><b>Gerçekte de böyle:</b> Külleme, mildiyöden farklı olarak yağmura ihtiyaç duymaz; ılık havada yayılır, çok sıcak günlerde gelişimi yavaşlar. Kükürt küllemeye karşı yaygın kullanılır, ama yaklaşık 30–32°C üstünde yapraklarda yanıklık yapabilir; bu yüzden sıcak saatlerde uygulanmaz.</div></div>` });
 }
 function endScreen1() {
   const f = S.flights[0] || { k: 0, per: null, larvae: 0, bt: 0, bored: 0 }, L = S.l1, hv = Math.max(0, Math.round(S.harvest));
-  const stars = hv >= 88 ? 3 : hv >= 80 ? 2 : 1; if (stars > store.get('best1', 0)) store.set('best1', stars); const fmt = x => x == null ? '–' : (x - L.t0).toFixed(0) + '. sn';
+  const prev = store.get('best1', 0), stars = hv >= 88 ? 3 : hv >= 80 ? 2 : 1; if (stars > prev) store.set('best1', stars); const fmt = x => x == null ? '–' : (x - L.t0).toFixed(0) + '. sn';
   const heavy = f.larvae >= 4;
   const tl = [
     ['Uçuşun yoğunluğunu öğrendin', L.thrAt != null ? `${fmt(L.thrAt)} · gece, tuzak eşiği aştı` : f.k ? `${fmt(L.morningAt)} · sabah (tuzaklar gece eşiği geçmedi)` : `${fmt(L.morningAt)} · sabah, salkıma bakınca`],
@@ -86,32 +149,45 @@ function endScreen1() {
   else if (heavy) lesson = L.thrAt != null ? 'Tuzaklar yoğun uçuşu gece haber verdi; Bt tırtıllar çıktığında hazırdı.' : 'Yoğun uçuşu tahmin edip erken hazırladın ve işe yaradı. Tuzak bu tahmini bilgiye çevirir.';
   else if (L.prepAt != null) lesson = `Hafif bir uçuştu (${f.larvae} yumurta). Bt'ye harcadığın ${CARDS.find(c => c.k === 'bt').cost} emek, yaprak bitlerine karşı daha çok işe yarardı. Eşiğin anlamı bu: az zararlıya ilaç, ilacın kendisinden pahalıya gelir.`;
   else lesson = `Hafif bir uçuştu (${f.larvae} yumurta) ve Bt'ye emek harcamadın. Doğru karar: birkaç tırtılın zararı ilaçtan ucuz.`;
-  overlay(`<h2>${stars === 3 ? 'İyi bir gece!' : stars === 2 ? 'Bağ kurtuldu' : 'Zor bir gece'}</h2>
-  <div class="stars">${[1, 2, 3].map(i => STAR(i <= stars)).join('')}</div>
+  const bit = S.lossPest || 0, tir = S.lossLarva || 0, per = f.per == null ? '' : f.per.toFixed(1).replace('.', ',');
+  const iyi = f.bt > 0 && f.bored === 0 ? (L.thrAt != null ? `Uçuşu tuzakla gece sezdin, Bt'yi tam zamanında kullandın.` : `Bt'yi tam zamanında püskürttün: ${f.bt} tırtıl taneye giremedi.`)
+    : f.bt > 0 ? `Bt ile ${f.bt} tırtılı taneye girmeden durdurdun.`
+    : !heavy && L.prepAt == null ? (f.k && f.per < THR ? 'Sayım eşiğin altındaydı ve Bt\'ye emek harcamadın.' : 'Yumurta azdı ve Bt\'ye emek harcamadın.')
+    : f.k ? `Uçuşu tuzakla saydın: tuzak başına ${per} erkek güve.` : durdu('aphid') ? 'Hiçbir yaprak biti bağa ulaşamadı.'
+    : S.killed ? `${S.killed} yaprak bitini bağa ulaşmadan durdurdun.` : 'Geceyi sonuna kadar izledin; artık güvenin nasıl geldiğini biliyorsun.';
+  const sonra = bit >= 8 && bit > tir ? 'Yaprak biti gelen sıralara uğur böceği için emek ayır.'
+    : L.btAt != null && f.bt === 0 && f.larvae > 0 ? 'Bt\'yi sarı halkaları görünce püskürt; yalnızca açıktaki tırtıla işler.'
+    : S.btSpoiled && L.btAt == null ? `Bt'yi biraz daha geç hazırla: karışım ${BT_LIFE} sn içinde bozuluyor.`
+    : heavy && L.prepAt == null ? (f.k ? 'Uçuş yoğunsa Bt\'yi daha gece bitmeden hazırlamaya başla.' : 'Bir feromon tuzağı kur; yoğun uçuşta Bt\'yi gece hazırlarsın.')
+    : heavy && L.firstOpen != null && L.prepAt + BT_PREP > L.firstOpen + 4 ? (!f.k ? 'Gece başlamadan feromon tuzağı kur; yoğun uçuşu erken öğrenirsin.' : L.thrAt == null || L.prepAt - L.thrAt < 3 ? 'Tuzakları farklı sıralara dağıt; eşiği daha erken görürsün.' : 'Eşik aşılır aşılmaz Bt\'yi hazırlamaya başla.')
+    : heavy && f.bored > 0 ? (L.btAt == null ? 'Hazır Bt\'yi tırtıllar çıkınca kullanmayı unutma.' : `${f.bored} tırtıl taneye girdi; Bt'yi sarı halkalar bitmeden püskürt.`)
+    : !heavy && L.prepAt != null && f.k && L.thrAt == null ? 'Sayım eşiğin altındaysa Bt yerine uğur böceğine emek ayır.'
+    : bit >= 4 ? 'Yaprak biti gelen sıralara uğur böceği için emek ayır.'
+    : !f.k ? 'Bir de tuzak kurarak dene: uçuşun yoğunluğunu gece öğrenirsin.' : hedef(hv, stars, 88);
+  sonuc({ id: 1, win: true, hv, stars, prev, title: stars === 3 ? 'İyi bir gece!' : stars === 2 ? 'Bağ kurtuldu' : 'Zor bir gece', iyi, sonra, analiz: `
   <div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>${f.k ? f.per.toFixed(1).replace('.', ',') : '–'}</b><span>tuzak başına erkek</span></div><div><b>${f.larvae}</b><span>yumurta</span></div><div><b>${f.bt}</b><span>Bt ile tırtıl</span></div><div><b>${f.bored}</b><span>taneye giren</span></div></div>
   <div class="facts"><div>${lesson}</div>
   <div><b>Kayıplar:</b> tırtıl %${Math.round(S.lossLarva || 0)}, yaprak biti %${Math.round(S.lossPest || 0)}.${(S.lossPest || 0) >= 8 ? ' Yaprak bitlerinin geldiği sıralara uğur böceği koymak için emek ayırmak gerekiyordu.' : ''}</div>
   <div>${tl.map(([a, b]) => `<b>${a}:</b> ${b}`).join('<br>')}</div>
-  <div><b>Gerçekte de böyle:</b> Feromon tuzakları erkek güveleri sayarak uçuşu erkenden haber verir. Bt tırtıl yiyerek aldığında etki eder; yumurtaya ve taneye girmiş tırtıla ulaşamaz.</div></div>
-  ${endQuote(1, true)}
-  ${endButtons(1, true)}`);
-  wireEnd(1);
+  <div><b>Gerçekte de böyle:</b> Feromon tuzakları erkek güveleri sayarak uçuşu erkenden haber verir. Bt tırtıl yiyerek aldığında etki eder; yumurtaya ve taneye girmiş tırtıla ulaşamaz.</div></div>` });
 }
 function endScreen2() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest));
   const stars = win ? (hv >= 90 && S.ilacUsed === 0 ? 3 : hv >= 90 ? 2 : 1) : 0;
   const best = store.get('best', 0); if (stars > best) store.set('best', stars);
-  overlay(`<h2>${win ? (stars === 3 ? 'Entegre mücadele ustası!' : 'Hasat kurtarıldı') : 'Hasat kaybedildi'}</h2>
-  <p>${win ? `Bağın sezonu %${hv} hasatla kapattı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için sezon kaybedildi.'}</p>
-  ${win ? `<div class="stars">${[1, 2, 3].map(i => STAR(i <= stars)).join('')}</div>` : ''}
+  const lb = S.lossBy || {}, tam = S.flights.find(f => f.k && f.bt > 0 && !f.bored), worst = [['larva', S.lossLarva || 0], ['aphid', lb.aphid || 0], ['mildew', lb.mildew || 0], ['moth', lb.moth || 0]].sort((x, y) => y[1] - x[1])[0];
+  const iyi = win && !S.ilacUsed ? 'Sezonu geniş spektrumlu ilaca hiç başvurmadan bitirdin.' : tam ? `Uçuşu tuzakla saydın, Bt'yi tam zamanında kullandın.`
+    : durdu('mildew') ? 'Mildiyö bağa hiç ulaşamadı.' : durdu('aphid') ? 'Hiçbir yaprak biti bağa ulaşamadı.' : S.larvaKilled ? `Bt ile ${S.larvaKilled} tırtılı taneye girmeden durdurdun.`
+    : S.caught ? `Tuzakların ${S.caught} güve yakaladı.` : S.killed ? `${S.killed} zararlıyı bağa ulaşmadan durdurdun.` : 'Zararlıların hangi sırayla geldiğini gördün; bu da bir sayım.';
+  const sonra = S.ilacUsed && (hv >= 90 || worst[1] < 3) ? 'İlaca uzanmadan dene; 3. yıldız ilaçsız sezon ister.' : worst[1] < 3 ? hedef(hv, stars, 90)
+    : worst[0] === 'aphid' ? 'Yaprak biti gelen sıralara uğur böceğini daha erken koy.' : worst[0] === 'mildew' ? 'Mildiyö yağmurla gelir; yağmurdan önce sıralara bordo bulamacı koy.'
+    : worst[0] === 'moth' ? 'Gündüz güvesi için o sıraya feromon tuzağı kur; uğur böceği yetişemez.' : S.flights.some(f => f.k) ? 'Eşik aşılınca Bt\'yi hemen hazırla, tırtıllar çıkınca püskürt.' : 'Geceden önce feromon tuzağı kur; Bt\'yi ne zaman hazırlayacağını söyler.';
+  sonuc({ id: 2, win, hv, stars, prev: best, title: win ? (stars === 3 ? 'Entegre mücadele ustası!' : 'Hasat kurtarıldı') : 'Bu kez olmadı', alt: win ? '' : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<p>${win ? `Bağın sezonu %${hv} hasatla kapattı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için sezon kaybedildi.'}</p>
   <div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>${S.killed}</b><span>zararlı</span></div><div><b>${S.caught}</b><span>tuzağa düşen güve</span></div><div><b>${S.larvaKilled}</b><span>Bt ile tırtıl</span></div><div><b>${S.ilacUsed}</b><span>geniş spektrum ilaç</span></div></div>
   <div class="facts">${win && stars < 3 ? `<div>${S.ilacUsed ? `İlaç kullandığın için 3. yıldız gelmedi: <b>${S.killedGood}</b> faydalı böcek kolonisi öldü, sonradan gelen böceklerin canı <b>%${S.res * 30}</b> arttı, ürün kalıntısı <b>${S.residue}</b>.` : 'Hasat %90\'ın altında kaldı. Daha erken kompost kurmak ekonomiyi rahatlatır.'}</div>` : ''}
   ${S.flights.map((f, i) => `<div><b>${i + 1}. uçuş:</b> ${f.k ? `${f.k} tuzak, tuzak başına ${f.per.toFixed(1).replace('.', ',')} erkek kelebek (eşik ${THRs}).` : 'Tuzak yoktu, sayım yapılamadı.'} Salkımlara ${f.larvae} yumurta bırakıldı: Bt ile ölen ${f.bt}, taneye giren ${f.bored}.${f.bored > 2 && f.bored >= f.bt ? ' Bt\'yi tırtıllar çıkar çıkmaz kullan; yumurtaya ve tanedeki tırtıla işlemez.' : ''}</div>`).join('')}
   <div><b>Gerçekte de böyle:</b> Entegre Zararlı Yönetimi önce izlemeyi ve biyolojik mücadeleyi kullanır; kimyasal ilaçlama son çaredir.</div>
   <div><b>Feromon tuzakları</b> erkek güveleri çeker; bağlarda uçuşu izlemek için kullanılır. Yumurtayı dişiler bırakır, bu yüzden tuzak tek başına yumurtayı önlemez.</div>
-  <div><b>Bordo bulamacı</b> bakır ve kireçten oluşur, mildiyöye karşı koruyucu olarak kullanılır. Mildiyö nemli ve yağışlı havada yayılır.</div></div>
-  ${endQuote(2, win)}
-  ${endButtons(2, win)}`);
-  wireEnd(2);
+  <div><b>Bordo bulamacı</b> bakır ve kireçten oluşur, mildiyöye karşı koruyucu olarak kullanılır. Mildiyö nemli ve yağışlı havada yayılır.</div></div>` });
 }
 

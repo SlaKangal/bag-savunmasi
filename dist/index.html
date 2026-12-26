@@ -21,7 +21,7 @@
 html,body{height:100%;margin:0;background:#2f4a24;overflow:hidden}
 body{font:16px/1.4 "Baloo 2",system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:focus-visible{outline:3px solid #e6bc68;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -29,97 +29,110 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 <style>
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #cv{display:block;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);touch-action:none}
-.ov{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(30,20,10,.55)}
+/* Yüzey renkleri: çizgi (2B) görünüm krem, 3B görünüm koyu zeytin. Bileşenler yalnızca bu değişkenleri kullanır. */
+:root{--uzum:#68408c;--asma:#73974a;--toprak:#b77c4c;--isik:#e6bc68;--pn:#fdf5e2;--ic:#f3e6c6;--ic2:#e8d6ac;--cz:rgba(110,78,36,.24);--yz:#2b2016;--yz2:#6a563a;--bs:#5a357c;--iyi:#4c7328;--snr:#8a5524;--bos:#dccba1;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+body.uc{--pn:rgba(32,44,35,.94);--ic:rgba(255,244,216,.075);--ic2:rgba(255,244,216,.15);--cz:rgba(255,238,200,.15);--yz:#f8efda;--yz2:#cfc5a9;--bs:#f0cd86;--iyi:#a9cf7c;--snr:#eebf87;--bos:rgba(255,244,216,.17)}
+.ov{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:max(10px,var(--st)) max(12px,var(--sr)) max(10px,var(--sb)) max(12px,var(--sl));background:linear-gradient(rgba(20,28,22,.3),rgba(20,28,22,.55))}
 .ov.on{display:flex}
-.card{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--paper);border-radius:22px;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45);border:4px solid #e8c98f}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:12px}.hd h2{margin:0}.logo{width:110px;height:70px;flex:none}
-.card h2{font:800 32px/1.05 "Baloo 2",sans-serif;margin:0 0 6px;color:var(--grape)}
-.card p{margin:6px 0;font-size:17px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btn{flex:1;min-height:52px;padding:0 18px;border-radius:16px;background:var(--leaf);color:#fff;font:800 19px "Baloo 2",sans-serif;box-shadow:0 5px 0 #2f5a16}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #2f5a16}
-.btn.g{background:#f0dcb0;color:var(--ink);box-shadow:0 5px 0 #c9a96b}
-.stars{display:flex;justify-content:center;gap:8px;margin:8px 0}
-.stars svg{width:54px;height:54px}
-.facts{display:grid;gap:8px;margin-top:10px}
-.facts div{background:#fdebc7;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.35}
-.facts b{color:var(--grape)}
-.stat{display:flex;gap:8px;margin-top:8px}
-.stat div{flex:1;background:#fff;border-radius:12px;padding:8px;text-align:center;border:2px solid #f0dcb0}
-.stat b{display:block;font-size:24px;line-height:1.1}
-.stat span{font-size:13px;color:#7a5a3a}
-#tip{position:fixed;z-index:8;left:50%;transform:translateX(-50%);max-width:min(520px,92vw);background:#fff6e3;border:3px solid var(--sun);border-radius:16px;padding:10px 14px;font-size:17px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;align-items:center;gap:10px}
-#tip.on{display:flex;animation:pop .4s}
-#tip button{margin-left:auto;font-size:14px;text-decoration:underline;flex:none;min-height:36px}
-#tip{pointer-events:none}#tip button{pointer-events:auto}
-@media (max-height:500px){#tip{font-size:13px;line-height:1.3;padding:5px 10px;max-width:min(460px,62vw);border-width:2px;border-radius:12px}#tip button{min-height:32px;font-size:12px}.card{padding:12px 16px 0}.card h2{font-size:24px}.logo{width:70px;height:44px}.card p{font-size:14px;margin:3px 0}.facts{gap:5px}.facts div{font-size:13px;padding:5px 10px}.stat b{font-size:18px}.stat span{font-size:11px}.btn{min-height:44px;font-size:16px}}
-.card>.row:last-of-type{position:sticky;bottom:0;background:var(--paper);padding:8px 0 12px;margin-bottom:0}
-@keyframes pop{0%{transform:translateX(-50%) scale(.85)}60%{transform:translateX(-50%) scale(1.04)}100%{transform:translateX(-50%)}}
+.card{width:min(740px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--pn);color:var(--yz);border:1px solid var(--cz);border-radius:22px;padding:14px 16px;box-shadow:0 14px 40px rgba(8,12,8,.38);font-size:14px;line-height:1.35}
+.card h2{font:800 23px/1.12 "Baloo 2",system-ui,sans-serif;margin:0;color:var(--bs);text-wrap:balance}
+.card p{margin:0}
+.card [hidden]{display:none!important}
+.row{display:flex;gap:8px}
+.btn{flex:1;min-height:46px;padding:0 14px;border-radius:15px;background:linear-gradient(#7f54a6,var(--uzum));color:#fff;font:800 16px/1.1 "Baloo 2",system-ui,sans-serif;box-shadow:0 2px 8px rgba(20,8,34,.3),inset 0 1px rgba(255,255,255,.22);white-space:nowrap}
+.btn:active,.lv:not(.locked):active .lvic{transform:scale(.96)}
+.btn.g{background:var(--ic2);color:var(--yz);box-shadow:inset 0 0 0 1px var(--cz)}
+.lnk:focus-visible{outline-offset:-3px;border-radius:14px}
+.lnk{color:var(--bs);font-weight:700;font-size:13.5px;min-height:44px;padding:0 8px;text-decoration:underline;text-decoration-color:var(--cz);text-underline-offset:4px;white-space:nowrap}
+/* İpucu şeridi */
+#tip{position:fixed;z-index:8;left:50%;bottom:max(6px,calc(var(--sb)*.4));transform:translateX(-50%);width:max-content;max-width:min(690px,calc(100vw - var(--sl) - var(--sr) - 24px));display:none;align-items:center;gap:8px;padding:3px 4px 3px 5px;border-radius:17px;background:var(--pn);color:var(--yz);border:1px solid rgba(230,188,104,.5);box-shadow:0 3px 12px rgba(8,12,8,.32);font-size:12.5px;line-height:1.22;font-weight:600;pointer-events:none}
+body.uc #tip{background:rgba(32,44,35,.86)}
+#tip.on{display:flex;animation:ipucu .25s}
+#tip.ust{bottom:auto;top:calc(var(--st) + 20vh)}
+#tipF{flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden}#tipF svg{width:100%;height:100%;display:block}
+#tip button{pointer-events:auto;position:relative;flex:none;min-width:30px;height:26px;margin-left:auto;font-size:19px;line-height:1;color:var(--yz2)}#tip.ogr button{font-size:12.5px;font-weight:700;text-decoration:underline;padding:0 6px}
+#tip button::after{content:"";position:absolute;inset:-9px -4px -9px -10px}
+body.ovon #tip{visibility:hidden}
+@keyframes ipucu{from{opacity:0;transform:translate(-50%,8px)}}
 #rot{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#2f4a24;color:#fff6e3;padding:30px;font-size:20px}
 #rot svg{width:70px;height:70px;margin-bottom:12px}
 @media (orientation:portrait) and (max-width:700px){#rot.need{display:flex}}
-.map{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;position:relative}
-.map::before{content:"";position:absolute;left:12%;right:12%;top:34px;border-top:4px dashed #d8bf8a;z-index:0}
-.lv{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px 12px;border:3px solid #c9a86a;border-radius:18px;background:#fff8e6;font:inherit;color:#3a2414;cursor:pointer;box-shadow:0 4px 0 #c9a86a;text-align:center;min-height:44px}
-.lv:not(.locked):active{transform:translateY(2px);box-shadow:0 2px 0 #c9a86a}
-.lv.locked{background:#efe6d2;border-color:#cfc2a6;box-shadow:0 4px 0 #cfc2a6;color:#8a7a62;cursor:not-allowed}
-.lvno{position:absolute;top:6px;left:10px;font-weight:800;font-size:13px;color:#a08050}
-.lvic{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #e3cf9f;display:flex;align-items:center;justify-content:center}
+/* Harita: haziran → temmuz → eylül yolu */
+.hrt .card{width:min(780px,100%);padding:10px 12px 6px}
+.hd{display:flex;align-items:center;gap:12px;padding:0 4px 8px}.hd>div{flex:1}.hd p{font-size:13px;color:var(--yz2);margin-top:2px}.hd p b{color:var(--yz)}
+.logo{width:70px;height:46px;flex:none}
+.tot{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:16px;color:var(--yz);background:var(--ic);border-radius:14px;padding:6px 11px 6px 8px;white-space:nowrap}.tot svg{width:20px;height:20px}
+.map{position:relative;height:clamp(196px,58vh,236px);border-radius:16px;overflow:hidden;background:#31402f}
+.yolsvg{position:absolute;inset:0;width:100%;height:100%}
+/* Düğme kutusu simgeyi ve yazıyı birlikte kaplar; simgenin ortası yol noktasına oturur. */
+.lv{position:absolute;width:132px;height:140px;margin:-44px 0 0 -66px;padding:0;color:#fff7e2;text-shadow:0 1px 3px rgba(18,14,8,.85)}
+.lvic{position:absolute;left:37px;top:15px;width:58px;height:58px;border-radius:50%;background:#fbf0d4;border:4px solid var(--isik);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(12,10,4,.42)}
 .lvic svg{width:32px;height:32px}
-.lv b{font-size:17px;line-height:1.15}.lv .dur{font-size:13px;color:#8a6a40}
-.lvstars{display:flex;gap:2px}.lvstars svg{width:18px;height:18px}
-.lvdesc{font-size:13px;line-height:1.3;color:#6a5030}
-@media (max-height:500px){.lv{padding:6px 6px 8px;gap:1px}.lvic{width:36px;height:36px}.lvic svg{width:24px;height:24px}.map::before{top:26px}.lv b{font-size:15px}.lvdesc{font-size:11.5px}.lvstars svg{width:15px;height:15px}}
-
-.lvmo{position:absolute;top:6px;right:10px;font-size:12px;font-weight:700;color:#a08050}
-.mapft{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px;font-size:14px;color:#7a5a3a}
-.mapft .tot{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#5e2463;font-size:16px}.mapft .tot svg{width:20px;height:20px}
-.mapft .kb{margin-left:auto;font-size:13px;color:#9a7a52}
-.lnk{color:#5e2463;text-decoration:underline;min-height:32px;font-size:14px}
-.card.stcard{width:min(640px,100%);background:linear-gradient(#fff8e8,#fbecc9)}
-.story .sthd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.stplace{font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#8a6a40}
-.stdots{display:flex;gap:5px}.stdots i{width:8px;height:8px;border-radius:50%;background:#e3cf9f}.stdots i.on{background:var(--grape)}
-.stbody{display:flex;gap:16px;align-items:flex-start;cursor:pointer;min-height:120px}
-.stface{flex:none;width:112px;height:112px;border-radius:50%;border:4px solid #c9a86a;overflow:hidden;box-shadow:0 4px 0 #c9a86a;animation:facein .35s}
-.stface svg{width:100%;height:100%;display:block}
-.sttext{flex:1;background:#fff;border:3px solid #ecd6a6;border-radius:18px;padding:10px 14px;position:relative;animation:pop2 .3s}
-.sttext::before{content:"";position:absolute;left:-12px;top:30px;border:9px solid transparent;border-right-color:#ecd6a6}
-.sttext b{font-size:19px;color:var(--grape)}.strole{font-size:13px;color:#9a7a52}
-.sttext p{margin:4px 0 2px;font-size:18px;line-height:1.4}
-.story .row .btn.g{flex:0 0 auto}
-@keyframes facein{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
-@keyframes pop2{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
-.quote{display:flex;gap:10px;align-items:center;margin-top:10px;background:#fff;border:2px solid #ecd6a6;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.35}
-.quote b{color:var(--grape)}
-.qf{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;border:3px solid #c9a86a}.qf svg{width:100%;height:100%;display:block}
-.pmenu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.pmenu .btn{flex:none}
-@media (max-height:500px){.stface{width:76px;height:76px}.stbody{min-height:80px;gap:10px}.sttext p{font-size:15px}.sttext b{font-size:16px}.story .sthd{margin-bottom:4px}.qf{width:40px;height:40px}.quote{font-size:13px;padding:5px 10px;margin-top:6px}.mapft{margin-top:6px}.mapft .kb{display:none}}
-body.ovon #tip{visibility:hidden}
-#tipF{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid #c9a86a}#tipF svg{width:100%;height:100%;display:block}
-@media (max-height:500px){#tipF{width:30px;height:30px}}
-#offl{font-size:13px;font-weight:700;color:#3c6a1d}#offl:empty{display:none}
+.lvyz{position:absolute;top:76px;left:-14px;width:160px;display:flex;flex-direction:column;align-items:center;line-height:1.15;gap:1px}
+.lvmo{font-size:12px;font-weight:700;color:#f3dba6}.lv b{font-size:15px}
+.lvstars{display:flex;gap:1px}.lvstars svg{width:18px;height:18px}.lvkl{font-size:11.5px;color:#e6dcc4;width:140px}
+.lv.locked{cursor:default}.lv.locked .lvic{background:#47503f;border-color:#8d8b74}.lv.locked b{color:#e6dcc4}
+.lv.cur .lvyz{top:71px}.lv.cur .lvic{left:30px;top:-3px;width:72px;height:72px;border-color:#fff3d0;box-shadow:0 0 0 6px rgba(230,188,104,.45),0 6px 16px rgba(12,10,4,.45);animation:halka 2.2s ease-in-out infinite}.lv.cur .lvic svg{width:42px;height:42px}
+.lvgo{margin-top:3px;white-space:nowrap;min-height:34px;padding:0 24px;display:flex;align-items:center;border-radius:14px;background:linear-gradient(#7f54a6,var(--uzum));font:800 16px/1 "Baloo 2",system-ui,sans-serif;text-shadow:none;box-shadow:0 3px 9px rgba(20,8,34,.45),inset 0 1px rgba(255,255,255,.25)}
+.lv:focus-visible{outline:none}.lv:focus-visible .lvic{outline:3px solid #fff;outline-offset:3px}
+@keyframes halka{50%{box-shadow:0 0 0 11px rgba(230,188,104,.2),0 6px 16px rgba(12,10,4,.45)}}
+.mapft{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;min-height:36px;padding:0 4px;font-size:13px;color:var(--yz2)}
+#offl{font-weight:600;color:var(--iyi)}#offl:empty{display:none}.mapft .kb{margin-left:auto}.mapft .lnk~.kb{display:none}
+@media (pointer:coarse){.mapft .kb{display:none}}
+/* Hikâye: alta yaslı konuşma paneli */
+.ov.hk{align-items:flex-end;padding-bottom:max(8px,calc(var(--sb)*.6));background:linear-gradient(rgba(20,28,22,0) 45%,rgba(20,28,22,.55));cursor:pointer}
+.card.stcard{overflow:visible;width:min(730px,100%);padding:9px 12px 9px 8px}
+.story{display:flex;align-items:center;gap:12px;min-height:82px}
+.stface{position:relative;flex:none;width:108px;height:82px;align-self:flex-end}
+.stface::before{content:"";position:absolute;left:4px;bottom:-1px;width:100px;height:100px;border-radius:50%;background:var(--fb);box-shadow:inset 0 0 0 4px rgba(255,255,255,.28),0 4px 12px rgba(8,12,8,.35)}
+.stface svg{position:absolute;left:4px;bottom:-1px;width:100px;height:100px;border-radius:0 0 50px 50px;overflow:hidden;animation:yuz .3s}
+.sttext{flex:1}.sthd{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}.sthd b{font:800 17px/1.2 "Baloo 2",system-ui,sans-serif;color:var(--bs)}.strole,.stplace{font-size:12.5px;color:var(--yz2)}.stplace{margin-left:auto}
+.sttext p{font-size:16.5px;line-height:1.36;margin-top:3px;text-wrap:pretty;animation:yazi .25s}
+.stbtn{flex:none;display:grid;justify-items:center;width:104px}.stbtn .btn{width:100%;min-height:44px}.stbtn .lnk{min-height:32px;min-width:60px;position:relative}.stbtn .lnk::after{content:"";position:absolute;inset:-2px -20px -10px}
+.stdots{display:flex;gap:5px;margin-top:6px}.stdots i{width:6px;height:6px;border-radius:50%;background:var(--bos)}.stdots i.on{background:var(--isik)}
+.ayni .stface svg{animation:none}
+@keyframes yuz{from{transform:translateY(12px);opacity:0}}
+@keyframes yazi{from{opacity:0;transform:translateX(8px)}}
+/* Duraklatma */
+.durak{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:20px}
+.dsol{display:flex;flex-direction:column;gap:9px}.dsol p{color:var(--yz2);margin-bottom:4px}.dsol .btn{flex:none}
+.dsag{display:grid;gap:9px;align-content:center}
+.ayrs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ayr{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 12px 0 14px;border-radius:14px;background:var(--ic);font-weight:600;font-size:14.5px;text-align:left}
+.ayr i{flex:none;width:44px;height:26px;border-radius:13px;background:var(--bos);position:relative;transition:background .15s;box-shadow:inset 0 0 0 1px var(--cz)}.ayr i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fffaf0;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .15s}
+.ayr[aria-checked=true] i{background:var(--asma)}.ayr[aria-checked=true] i::after{transform:translateX(18px)}
+.ayl{display:grid;grid-template-columns:1fr;gap:3px;font-weight:600;font-size:13px;color:var(--yz2)}
+.sec{display:flex;width:100%;gap:3px;padding:3px;border-radius:14px;background:var(--ic);min-height:46px}.sec>*{flex:1;display:flex;align-items:center;justify-content:center;border-radius:11px;font-weight:700;font-size:14px;color:var(--yz2);min-height:40px;padding:0 4px}
+.sec .on,.sec [aria-checked=true]{background:var(--uzum);color:#fff;box-shadow:0 1px 4px rgba(20,8,34,.35)}
+.ayn{font-size:12.5px;color:var(--snr)}.ayn:empty{display:none}
+/* Sonuç */
+.son{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:20px;align-items:center}
+.sonsol{display:flex;flex-direction:column;align-items:center}
+.stars{display:flex;gap:4px;align-items:flex-end;height:50px;position:relative;z-index:1}.yl{position:relative;width:44px;height:44px}.yl:nth-child(2){width:50px;height:50px;margin-bottom:4px}.yl svg{width:100%;height:100%;display:block}.yd{position:absolute;inset:0;filter:drop-shadow(0 2px 5px rgba(230,160,40,.5));animation:yildiz .42s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(1.05s + var(--y)*.26s)}
+path.yk{fill:var(--bos);stroke:var(--cz)}.lv path.yk{fill:rgba(24,20,12,.45);stroke:rgba(255,244,216,.6)}
+.sepet{width:100%;height:min(188px,48vh);overflow:visible;display:block}
+.uzm{animation:uzum .42s cubic-bezier(.4,0,.8,1) both;animation-delay:var(--g)}
+.hsy{color:var(--yz2);font-weight:700;font-size:15px;line-height:1}.hsy b{font:800 32px/1 "Baloo 2",system-ui,sans-serif;color:var(--yz);font-variant-numeric:tabular-nums}
+.sonsag{display:flex;flex-direction:column;gap:8px}.sonhd{display:flex;align-items:center;justify-content:space-between;gap:8px}.sonhd p{color:var(--yz2);font-size:13px;margin-top:2px}.sonhd .lnk{margin-right:-4px}
+.krr{display:flex;gap:10px;align-items:center;background:var(--ic);border-radius:14px;padding:7px 12px 7px 10px}.krr svg{flex:none;width:24px;height:24px;color:var(--iyi)}.krr p{font-size:14.5px;line-height:1.28;text-wrap:pretty}.krr b{display:block;font-size:12.5px;line-height:1.3;color:var(--iyi)}.snr svg,.snr b{color:var(--snr)}
+.odul{display:flex;flex-wrap:wrap;gap:4px 16px}.odl{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13.5px}.odl svg{width:18px;height:18px}.odl.s{color:var(--yz2);font-weight:600}
+.quote{display:flex;align-items:center;gap:9px;color:var(--yz2);font-size:13px;line-height:1.28}.quote b{color:var(--yz)}.qf{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden}.qf svg{width:100%;height:100%;display:block}
+.sonsag .row{margin-top:2px}
+.hzl .uzm,.hzl .yd{animation:none}
+@keyframes uzum{0%{transform:translateY(-190px);opacity:0}15%{opacity:1}78%{transform:none}89%{transform:translateY(-6px)}100%{transform:none}}
+@keyframes yildiz{from{transform:scale(0) rotate(-50deg);opacity:0}}
+.anahd{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-14px;margin:-14px -16px 4px;padding:4px 10px 2px 16px;background:var(--pn);z-index:2}body.uc .anahd{background:#202c23}.anahd h3{margin:0;font:800 18px/1.2 "Baloo 2",system-ui,sans-serif;color:var(--bs)}
+.stat{display:flex;gap:6px;margin-top:8px}.stat div{flex:1;background:var(--ic);border-radius:12px;padding:7px 6px;text-align:center}.stat b{display:block;font-size:19px;line-height:1.15}.stat span{font-size:12px;line-height:1.2;display:block;color:var(--yz2)}
+.facts{margin-top:4px}.facts>div{padding:9px 2px;font-size:14px;line-height:1.4}.facts>div+div{border-top:1px solid var(--cz)}.facts b{color:var(--bs)}
+/* Dar (dikey) ve geniş ekranlar */
+@media (max-width:600px){.lv.cur.ok .lvmo{display:none}.son,.durak{grid-template-columns:1fr;gap:12px}.sepet{height:150px}.hd p{display:none}.lv{width:112px;margin-left:-56px}.lvic{left:27px}.lv.cur .lvic{left:20px}.lvyz{left:0;width:112px}.lv b{font-size:13.5px}.lvkl{width:112px}.lvgo{padding:0 14px;font-size:14px}.story{flex-wrap:wrap}.sttext{flex-basis:55%}.stbtn{width:100%;grid-template-columns:auto 1fr 150px;align-items:center;justify-items:start}.stbtn .btn{order:3}.stbtn .stdots{margin:0}.stbtn .lnk{order:-1}.stat{flex-wrap:wrap}.stat div{flex:1 0 28%}.sonhd .lnk{white-space:normal}.row .btn{padding:0 6px;font-size:14.5px}}
+@media (max-width:720px) and (max-height:500px){.son{grid-template-columns:minmax(0,196px) minmax(0,1fr);gap:14px}.durak{grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px}.quote p{font-size:12.5px}.krr{padding:5px 10px}.krr p{font-size:14px}.sonsag{gap:6px}.ayr{font-size:14px;padding:0 9px 0 11px}}
+/* Safari adres çubuğu açıkken kalan alçak ekran */
+@media (max-height:365px){.lv.cur.ok .lvmo{display:none}.card{padding:10px 14px}.anahd{top:-10px;margin:-10px -14px 2px}.hrt .card{padding:6px 12px 2px}.hd{padding-bottom:5px}.sonsag{gap:5px}.krr{padding:4px 12px 4px 10px}.btn{min-height:44px}.qf{width:30px;height:30px}.sepet{height:46vh}}
+@media (min-width:1000px) and (min-height:600px){.card{zoom:1.32}#tip{font-size:15px;padding:5px 8px;border-radius:21px;max-width:860px;bottom:10px}#tipF{width:32px;height:32px}.map{height:236px}.sepet{height:188px}}
 #cv3{position:fixed;left:0;top:0;display:block}
 body.uc{background:#1c2416}
 body.uc #cv{position:relative;border-radius:0;box-shadow:none}
-body.uc #tip{background:rgba(24,28,20,.92);color:#fff4d8;border-color:rgba(255,214,120,.55)}
-body.uc .ov{background:linear-gradient(rgba(14,18,10,.35),rgba(14,18,10,.6))}
-body.uc .card{background:rgba(26,31,21,.93);color:#f3ecd8;border:1px solid rgba(255,240,200,.28);border-radius:16px}
-body.uc .card h2,body.uc .sttext b,body.uc .quote b{color:#ffd98a}
-body.uc .stplace,body.uc .strole,body.uc .mapft,body.uc .mapft .kb,body.uc .lnk{color:#cbbf9e}
-body.uc .mapft .tot{color:#ffd98a}body.uc #offl{color:#a9d873}
-body.uc .sttext,body.uc .quote{background:rgba(255,248,228,.08);border-color:rgba(255,240,200,.25)}
-body.uc .sttext::before{border-right-color:rgba(255,240,200,.25)}
-body.uc .facts{background:rgba(255,248,228,.09);color:#e9e0c8}body.uc .facts b{color:#ffd98a}
-body.uc .stat div{background:rgba(255,248,228,.08);border-color:rgba(255,240,200,.22)}body.uc .stat span{color:#cbbf9e}
-body.uc .btn{border-radius:12px;box-shadow:none;background:#5c8f2f}body.uc .btn.g{background:rgba(255,244,214,.16);color:#fff4d8;border:1px solid rgba(255,240,200,.3)}
-body.uc .lv{background:rgba(255,248,228,.1);border:1px solid rgba(255,240,200,.35);box-shadow:none;color:#fff4d8;border-radius:14px}
-body.uc .lv.locked{background:rgba(0,0,0,.25);border-color:rgba(255,240,200,.14);box-shadow:none;color:#a89f88}
-body.uc .lvno,body.uc .lvmo,body.uc .lv .dur,body.uc .lvdesc{color:#cbbf9e}
-body.uc .facts{background:none}body.uc .facts div{background:rgba(255,248,228,.09);color:#e9e0c8}
-body.uc .map::before{display:none}
-body.uc .lvstars path[fill='#e9d7b0'],body.uc .stars path[fill='#e9d7b0']{fill:rgba(255,248,228,.14);stroke:rgba(255,240,200,.35)}
-body.uc .card .row{background:#1a1f15}body.uc .btn.g{background:#3a4031;color:#fff4d8}
 </style>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div id="tip"><span id="tipF"></span><span id="tipT"></span><button id="tipX">Geç</button></div>
@@ -149,26 +162,90 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const rowY = r => Y0 + r * CH + CH / 2, colX = c => X0 + c * CW + CW / 2;
 
 // ================= SES =================
-let AC = null, muted = store.get('muted', false);
-function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
-function tone(f, d, type, vol, when, f2) { if (muted || !ac()) return; const t = AC.currentTime + (when || 0), o = AC.createOscillator(), gg = AC.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(vol, t + 0.01); gg.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(gg).connect(AC.destination); o.start(t); o.stop(t + d + 0.05); }
-function nz(d, vol, f, type, when) { if (muted || !ac()) return; const t = AC.currentTime + (when || 0), n = Math.floor(AC.sampleRate * d), b = AC.createBuffer(1, n, AC.sampleRate), c = b.getChannelData(0); for (let i = 0; i < n; i++) c[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = AC.createBufferSource(); s.buffer = b; const fl = AC.createBiquadFilter(); fl.type = type || 'bandpass'; fl.frequency.value = f; const gg = AC.createGain(); gg.gain.value = vol; s.connect(fl).connect(gg).connect(AC.destination); s.start(t); }
+// Yol: efekt / ortam / müzik kanalları -> kompresör -> yumuşak sınırlayıcı -> çıkış. Ortam ve müzik 12-ortam.js'te.
+let AC = null, muted = store.get('muted', false), SES = null;
+function ac() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); sesYol(); } catch (e) {} }
+  if (AC && AC.state !== 'running' && AC.state !== 'closed' && !document.hidden) try { const r = AC.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} // iPhone aramadan sonra 'interrupted' da olabilir
+  return AC;
+}
+// Sesin kendi rastgeleliği: Math.random'ı tüketip oyunun (ve sabit tohumlu testlerin) akışını değiştirmesin.
+let sesT = (Date.now() % 2147483646) + 1;
+const sesR = (a = 0, b = 1) => { sesT = sesT * 16807 % 2147483647; return a + (b - a) * (sesT - 1) / 2147483646; };
+function sesYol() {
+  if (SES && SES.ctx === AC) return SES;
+  const gir = AC.createGain(), ko = AC.createDynamicsCompressor(), son = AC.createGain(), ws = AC.createWaveShaper(), kanal = v => { const k = AC.createGain(); k.gain.value = v; k.connect(gir); return k; };
+  ko.threshold.value = -14; ko.knee.value = 10; ko.ratio.value = 5; ko.attack.value = 0.004; ko.release.value = 0.2; son.gain.value = 0.55; // tarayıcının eklediği telafi kazancını geri alır
+  const eg = new Float32Array(1025); for (let i = 0; i < 1025; i++) { const x = i / 512 - 1, a = Math.abs(x); eg[i] = Math.sign(x) * (a < 0.6 ? a : 0.6 + 0.32 * Math.tanh((a - 0.6) / 0.32)); } ws.curve = eg; // çıkış hiçbir zaman 0,92'yi geçemez
+  gir.connect(ko).connect(son).connect(ws).connect(AC.destination);
+  const n = Math.floor(AC.sampleRate * 4), gur = AC.createBuffer(1, n, AC.sampleRate), c = gur.getChannelData(0); for (let i = 0; i < n; i++) c[i] = sesR(-1, 1);
+  return SES = { ctx: AC, gir, gur, efekt: kanal(1), ortam: kanal(0), muzik: kanal(0), n: 0, on: 0, son: {} };
+}
+// Eşzamanlı ses sınırı: efektler (n) ve ortam/müzik (on) ayrı sayılır. Bağlam uyurken birikip topluca patlamasın diye sınır düşer.
+const sesDolu = () => sesYol().n >= (AC.state === 'running' ? 48 : 12);
+function sesTut(src, dug, k = 'n') { const s = SES; s[k]++; src.onended = () => { s[k]--; src.disconnect(); for (const d of dug) d.disconnect(); }; }
+function tone(f, d, type, vol, when, f2) {
+  if (muted || !ac() || sesDolu()) return; const t = AC.currentTime + (when || 0), o = AC.createOscillator(), gg = AC.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  gg.gain.setValueAtTime(0.0001, t); gg.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.01, d / 3)); gg.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(gg).connect(SES.efekt); sesTut(o, [gg]); o.start(t); o.stop(t + d + 0.05);
+}
+// Gürültü: tek ortak tampondan rastgele bir parça. f2: süzgeç kayması, atk: yumuşak giriş, q: darlık
+function nz(d, vol, f, type, when, f2, atk, q) {
+  if (muted || !ac() || sesDolu()) return; const t = AC.currentTime + (when || 0), s = AC.createBufferSource(), fl = AC.createBiquadFilter(), gg = AC.createGain();
+  s.buffer = SES.gur; s.loop = true; fl.type = type || 'bandpass'; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + d); if (q) fl.Q.value = q;
+  if (atk) { gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(vol, t + atk); } else gg.gain.setValueAtTime(vol, t); gg.gain.linearRampToValueAtTime(0, t + d);
+  s.connect(fl).connect(gg).connect(SES.efekt); sesTut(s, [fl, gg]); s.start(t, sesR(0, 3.5)); s.stop(t + d + 0.02);
+}
+// Çekme tel (Karplus-Strong): her perde bir kez hesaplanıp saklanır. Müzik ve sonuç ezgileri aynı sazı kullanır.
+const TEL = {};
+function telTampon(f) {
+  const k = Math.round(f); if (TEL[k]) return TEL[k];
+  const sr = 22050, N = Math.round(sr / f + 0.5), n = Math.floor(sr * clamp(500 / f, 1, 2.4)), b = AC.createBuffer(1, n, sr), c = b.getChannelData(0), h = new Float32Array(N), kay = Math.max(1, Math.round(N * 0.17)), g0 = Math.pow(0.001, 1 / (f * 2.4));
+  let p = 0, tepe = 0; for (let i = 0; i < N; i++) { p += (sesR(-1, 1) - p) * 0.55; h[i] = p; } const ham = h.slice(); for (let i = 0; i < N; i++) h[i] = ham[i] - ham[(i + kay) % N]; // tezene yeri
+  const ort = h.reduce((a, x) => a + x, 0) / N; for (let i = 0; i < N; i++) h[i] -= ort;
+  for (let i = 0, j = 0; i < n; i++) { const q = (j + 1) % N, v = h[j]; h[j] = g0 * (0.5 * v + 0.5 * h[q]); j = q; c[i] = v * Math.min(1, (n - i) / (sr * 0.25), i / 20); tepe = Math.max(tepe, Math.abs(c[i])); }
+  for (let i = 0; i < n; i++) c[i] /= tepe || 1;
+  return TEL[k] = { b, r: f * (N - 0.5) / sr };
+}
+function telCal(f, vol, t, yol, k) { // çift tel: ikincisi biraz geç ve çok az tiz
+  const tb = telTampon(f), gg = AC.createGain(); gg.gain.value = vol; gg.connect(yol);
+  [[0, 0.9992], [0.011, 1.0012]].forEach(([g1, r], i) => { const s = AC.createBufferSource(); s.buffer = tb.b; s.playbackRate.value = tb.r * r; s.connect(gg); sesTut(s, i ? [gg] : [], k); s.start(t + g1); });
+}
+const tel = (f, vol, when) => { if (muted || !ac() || sesDolu()) return; telCal(f, vol, AC.currentTime + (when || 0), SES.efekt, 'n'); };
+// Sık çalan efektler: aynı ses ms içinde yinelenmez, kalabalıkta önemli seslere yer bırakır.
+const sik = (ad, ms) => { if (muted || !ac()) return false; const s = sesYol(), t = performance.now(); if (s.n > 26 || t - (s.son[ad] || -1e9) < ms) return false; s.son[ad] = t; return true; };
+let topT = -1e9, topN = 0; // art arda toplamada perde yükselir
 const SFX = {
-  pick() { tone(880, 0.07, 'triangle', 0.12); tone(1320, 0.12, 'triangle', 0.1, 0.06); },
-  plant() { tone(160, 0.15, 'sine', 0.3, 0, 80); nz(0.12, 0.25, 500, 'lowpass'); tone(660, 0.1, 'triangle', 0.08, 0.08); },
-  shoot() { tone(900, 0.08, 'triangle', 0.05, 0, 600); },
-  hit() { tone(300, 0.06, 'square', 0.04, 0, 200); },
-  pop() { tone(500, 0.12, 'sine', 0.12, 0, 1200); nz(0.08, 0.15, 2500); },
-  munch() { nz(0.06, 0.12, 900); },
-  spray() { nz(0.35, 0.18, 4200, 'highpass'); },
-  trap() { tone(1200, 0.05, 'sine', 0.08); tone(700, 0.1, 'sine', 0.06, 0.04); },
-  boom() { nz(0.7, 0.5, 600, 'lowpass'); tone(90, 0.5, 'sine', 0.35, 0, 40); },
-  drum() { [0, 0.22, 0.33, 0.55].forEach((w, i) => { tone(i % 2 ? 180 : 95, 0.18, 'sine', 0.35, w, 60); nz(0.08, 0.25, i % 2 ? 2500 : 400, 'bandpass', w); }); tone(660, 0.5, 'sawtooth', 0.04, 0.7, 700); },
-  harm() { tone(220, 0.25, 'sawtooth', 0.08, 0, 140); },
-  win() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, 0.3, 'triangle', 0.13, i * 0.11)); },
-  lose() { [392, 349, 311, 262].forEach((f, i) => tone(f, 0.45, 'triangle', 0.12, i * 0.25)); },
-  no() { tone(200, 0.12, 'square', 0.06); }
+  pick() { const t = performance.now(); topN = t - topT < 1100 ? Math.min(topN + 1, 5) : 0; topT = t; const f = 784 * [1, 1.122, 1.26, 1.498, 1.682, 2][topN]; tone(f, 0.09, 'triangle', 0.12); tone(f * 1.5, 0.2, 'triangle', 0.1, 0.06); tone(f * 3, 0.14, 'sine', 0.025, 0.07); },
+  plant() { tone(170, 0.16, 'sine', 0.3, 0, 75); nz(0.06, 0.5, 780, 'bandpass', 0, 520, 0, 5); nz(0.16, 0.22, 900, 'lowpass', 0.03, 350); nz(0.14, 0.05, 3200, 'bandpass', 0.1, 4600, 0.05); tone(392, 0.09, 'triangle', 0.08, 0.02, 330); },
+  shoot() { if (sik('shoot', 60)) tone(sesR(820, 940), 0.08, 'triangle', 0.045, 0, 560); },
+  hit() { if (!sik('hit', 45)) return; tone(sesR(480, 560), 0.06, 'triangle', 0.07, 0, 240); nz(0.035, 0.08, 1900, 'bandpass', 0, 1200, 0, 2); },
+  pop() { if (!sik('pop', 50)) return; tone(sesR(430, 520), 0.12, 'sine', 0.12, 0, 1150); nz(0.07, 0.1, 2300); },
+  munch() { if (!sik('munch', 110)) return; const f = sesR(850, 1250); nz(0.05, 0.13, f, 'bandpass', 0, f * 0.6, 0.008, 1.5); nz(0.06, 0.09, f * 0.8, 'bandpass', 0.075, f * 0.5, 0.01, 1.5); },
+  spray() { if (!sik('spray', 80)) return; nz(0.42, 0.13, 3200, 'highpass', 0, 5600, 0.05); nz(0.34, 0.07, 1700, 'bandpass', 0.02, 2600, 0.06); },
+  trap() { if (!sik('trap', 50)) return; tone(1050, 0.05, 'sine', 0.08, 0, 820); tone(620, 0.11, 'sine', 0.08, 0.045, 480); nz(0.05, 0.1, 1400, 'bandpass', 0.04, 700, 0, 3); },
+  boom() { nz(0.7, 0.5, 700, 'lowpass', 0, 160); tone(90, 0.5, 'sine', 0.35, 0, 40); nz(0.5, 0.05, 2600, 'bandpass', 0.08, 900, 0.1); },
+  drum() { [0, 0.22, 0.33, 0.55].forEach((w, i) => { tone(i % 2 ? 190 : 100, 0.2, 'sine', 0.34, w, 58); nz(i % 2 ? 0.05 : 0.09, 0.22, i % 2 ? 2300 : 420, 'bandpass', w); }); tel(440, 0.12, 0.7); },
+  harm() { tone(233, 0.26, 'triangle', 0.14, 0, 147); tone(247, 0.24, 'triangle', 0.08, 0.02, 156); nz(0.14, 0.14, 420, 'lowpass', 0, 180); },
+  win() { [440, 494, 587, 659, 587, 740, 880].forEach((f, i) => { const w = [0, 0.13, 0.26, 0.42, 0.62, 0.76, 0.92][i]; tel(f, 0.19, w); tone(f * 2, 0.35, 'triangle', 0.045, w); }); [440, 659].forEach(f => tone(f, 1.1, 'triangle', 0.06, 0.94)); tone(110, 0.3, 'sine', 0.25, 0.92, 70); },
+  lose() { [440, 392, 349, 294].forEach((f, i) => { tel(f, 0.18, i * 0.3); tone(f / 2, 0.5, 'triangle', 0.07, i * 0.3); }); tone(147, 1.1, 'triangle', 0.08, 1.2, 140); },
+  no() { tone(196, 0.09, 'triangle', 0.13, 0, 165); tone(165, 0.12, 'triangle', 0.12, 0.09, 139); },
+  // yeni sesler
+  star(i) { const f = [659, 880, 1175][clamp(i | 0, 0, 2)]; tone(f, 0.5, 'triangle', 0.13); tone(f * 2, 0.4, 'sine', 0.05, 0.03); tone(f * 3.01, 0.22, 'sine', 0.025, 0.04); nz(0.12, 0.03, 6000, 'highpass', 0, 0, 0.02); if (i >= 2) [1319, 1760].forEach((q, j) => tone(q, 0.4, 'sine', 0.05, 0.12 + j * 0.09)); },
+  basket() { [0, 0.06, 0.1, 0.17, 0.21].forEach((w, i) => { const f = sesR(300, 420) - i * 12; tone(f, 0.07, 'sine', 0.14 - i * 0.018, w, f * 0.55); nz(0.03, 0.09, 1100, 'bandpass', w, 700, 0, 3); }); nz(0.12, 0.05, 2100, 'bandpass', 0.24, 1500, 0.03, 6); },
+  dawn() { [294, 440, 494, 659].forEach((f, i) => tel(f, 0.13, i * 0.24)); tone(440, 1.4, 'sine', 0.04, 0.5); [0, 0.13, 0.24].forEach((w, i) => tone(2700 + i * 260, 0.08, 'sine', 0.03, 1.15 + w, 3300 - i * 200)); },
+  dusk() { [659, 523, 494, 440].forEach((f, i) => tel(f / 2, 0.14, i * 0.32)); tone(220, 1.6, 'sine', 0.06, 0.6, 208); },
+  ready() { [0, 0.07, 0.13].forEach((w, i) => tone(380 + i * 90, 0.06, 'sine', 0.08, w, 760 + i * 120)); tone(988, 0.16, 'triangle', 0.1, 0.24); tone(1319, 0.34, 'triangle', 0.1, 0.36); },
+  count() { tone(1400, 0.03, 'triangle', 0.045, 0, 1100); },
+  warn() { [0, 0.16, 0.42, 0.58].forEach((w, i) => tone(i % 2 ? 1047 : 784, 0.13, 'triangle', 0.12, w)); }
 };
+// Ses ayarları: 'efekt' eski `muted` değişkeninin tersidir (başka kod onu doğrudan okuyup yazar); diğer ikisi ayrı saklanır.
+const sesKapali = { ortam: !!store.get('ortamOff', false), muzik: !!store.get('muzikOff', false) };
+function sesAyar(k) { return k === 'efekt' ? !muted : k in sesKapali && !sesKapali[k]; }
+function sesKur(k, on) {
+  if (k === 'efekt') { muted = !on; store.set('muted', muted); } else if (k in sesKapali) { sesKapali[k] = !on; store.set(k + 'Off', !on); if (!on && SES) { const p = SES[k].gain, t = SES.ctx.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(0, t, 0.04); if (ORT) ORT.son[k] = 0; } }
+}
 
 // Titreşim (Android tarayıcılar; iPhone Safari desteklemez). Duraklatma menüsünden kapatılabilir.
 let haptic = store.get('haptic', true);
@@ -182,6 +259,102 @@ function goFull() {
   if (!touchDev || standalone || window.top !== window || document.fullscreenElement || !document.fullscreenEnabled) return;
   try { document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); } catch (e) {}
 }
+// ================= ORTAM SESİ VE MÜZİK =================
+// ortamTick(dt) her karede çağrılır. Ses bağlamını kendisi asla açmaz: ilk dokunuştan sonra ac() açınca başlar.
+let ORT = null, ortB = 0; const ORT_SINIR = 22; // aynı anda en çok bu kadar kısa ortam/müzik sesi
+const hz = n => 440 * Math.pow(2, n / 12); // la'dan yarım ses uzaklığı
+function ortamKur() {
+  const s = sesYol(), hat = (yol, v) => { const k = AC.createGain(); k.gain.value = v; k.connect(yol); return k; };
+  const suz = (tip, f, q, yol) => { const b = AC.createBiquadFilter(); b.type = tip; b.frequency.value = f; b.Q.value = q; b.connect(yol); return b; };
+  const akis = (hiz, bas, ...yol) => { const k = AC.createBufferSource(); k.buffer = s.gur; k.loop = true; k.playbackRate.value = hiz; yol.forEach(y => k.connect(y)); k.start(0, bas); };
+  const osc = (tip, f, yol) => { const o = AC.createOscillator(); o.type = tip; o.frequency.value = f; o.connect(yol); o.start(); };
+  const yan = (p, yol) => { if (!AC.createStereoPanner) return yol; const k = AC.createStereoPanner(); k.pan.value = p; k.connect(yol); return k; };
+  const o = { ctx: AC, w: null, son: {}, sira: { kus: 0, b0: 0, b1: 0, b2: 0, kanat: 0, damla: 0, nota: AC.currentTime + 2 }, ezgi: [], per: 7 };
+  // sürekli yataklar: hepsi aynı gürültü tamponunu farklı hızlarda döndürür, tekrar kulağa gelmez
+  o.ruzgar = hat(s.ortam, 0); o.ruzgarF = suz('bandpass', 420, 0.5, suz('lowpass', 1100, 0.3, o.ruzgar)); akis(0.61, 0, o.ruzgarF); akis(0.83, 1.7, o.ruzgarF);
+  o.yagmur = hat(s.ortam, 0); const y2 = suz('lowpass', 5200, 0.3, o.yagmur), y1 = suz('highpass', 900, 0.3, y2); akis(1, 2.3, y1);
+  o.cicada = hat(s.ortam, 0); const tit = hat(o.cicada, 0.5), l = hat(tit.gain, 0.5); osc('sine', 27, l); akis(0.93, 0.9, suz('bandpass', 4700, 9, tit));
+  o.gerilim = hat(s.ortam, 0); const gs = suz('lowpass', 420, 0.4, o.gerilim); osc('triangle', 110, gs); osc('triangle', 110.7, gs); osc('triangle', 164.8, gs); osc('sine', 233.1, hat(gs, 0.25));
+  o.yer = [-0.55, 0.05, 0.6].map(p => yan(p, s.ortam));
+  // saz: hafif gövde tınısı ve kısa yankı
+  o.saz = AC.createBiquadFilter(); o.saz.type = 'peaking'; o.saz.frequency.value = 620; o.saz.Q.value = 0.9; o.saz.gain.value = 4; o.saz.connect(s.muzik);
+  const ge = AC.createDelay(1), don = hat(ge, 0.28); ge.delayTime.value = 0.31; o.saz.connect(ge); const gs2 = suz('lowpass', 1800, 0.3, don); ge.connect(gs2); ge.connect(hat(s.muzik, 0.22));
+  return ORT = o;
+}
+const ortYer = () => SES.on < ORT_SINIR;
+// Değer ancak kayda değer değişince yazılır; otomasyon listesi şişmez.
+function ortYaz(ad, p, v, tc) { const e = ORT.son[ad]; if (e != null && Math.abs(e - v) < 0.004 * Math.max(Math.abs(e), 0.01)) return; ORT.son[ad] = v; p.setTargetAtTime(v, AC.currentTime, tc); }
+// Tek osilatörlü ötüş. nota: [başlangıç, süre, f1, f2, ses]
+function otus(nota, tip, yol) {
+  if (!ortYer()) return; const t = AC.currentTime + 0.03, o = AC.createOscillator(), a = AC.createGain(); o.type = tip; a.gain.setValueAtTime(0, t); let son = 0;
+  for (const [b, d, f1, f2, v] of nota) { o.frequency.setValueAtTime(f1, t + b); o.frequency.linearRampToValueAtTime(f2, t + b + d); a.gain.setValueAtTime(0, t + b); a.gain.linearRampToValueAtTime(v, t + b + d * 0.3); a.gain.linearRampToValueAtTime(0, t + b + d); son = b + d; }
+  o.connect(a).connect(yol); sesTut(o, [a], 'on'); o.start(t); o.stop(t + son + 0.02);
+}
+function kus(v) {
+  const tur = Math.floor(sesR(0, 5)), f = sesR(2300, 3400), n = [];
+  if (tur === 0) for (let i = 0, k = Math.floor(sesR(2, 5)); i < k; i++) n.push([i * 0.19, 0.11, f * 1.15, f * 0.9, v]); // inen ıslık
+  else if (tur === 1) for (let i = 0, k = Math.floor(sesR(6, 11)); i < k; i++) n.push([i * 0.062, 0.045, f, f * 1.12, v * (0.5 + i / k / 2)]); // tril
+  else if (tur === 2) for (let i = 0, k = Math.floor(sesR(3, 6)); i < k; i++) n.push([i * 0.24, 0.1, f * (i % 2 ? 1.2 : 1), f * (i % 2 ? 1.12 : 1.06), v]); // iki sesli
+  else if (tur === 3) n.push([0, 0.22, f * 0.8, f * 0.86, v * 0.8], [0.3, 0.09, f * 1.1, f * 1.3, v], [0.42, 0.16, f * 1.25, f * 0.85, v]); // cümle
+  else for (let i = 0, t = 0; i < 6; i++) { const d = sesR(0.05, 0.12), q = f * sesR(0.8, 1.25); n.push([t, d, q, q * sesR(0.85, 1.2), v * sesR(0.5, 1)]); t += d + sesR(0.02, 0.07); } // cıvıltı
+  otus(n, 'sine', ORT.yer[Math.floor(sesR(0, 3))]);
+}
+function bocek(i, v) { const f = [4150, 4480, 3850][i], k = [4, 3, 5][i], n = []; for (let j = 0; j < k; j++) n.push([j * 0.036, 0.024, f, f * 0.985, v * (0.6 + 0.4 * j / k)]); otus(n, 'sine', ORT.yer[[0, 2, 1][i]]); }
+function kanat(v) { // gece güvesi: alçak, titrek kanat sesi
+  if (!ortYer()) return; const t = AC.currentTime + 0.03, s = AC.createBufferSource(), fl = AC.createBiquadFilter(), a = AC.createGain(), k = Math.floor(sesR(8, 15)), ad = sesR(0.034, 0.044);
+  s.buffer = SES.gur; s.loop = true; fl.type = 'bandpass'; fl.frequency.value = sesR(650, 1000); fl.Q.value = 1.1; a.gain.setValueAtTime(0, t);
+  for (let i = 0; i < k; i++) { a.gain.linearRampToValueAtTime(v * Math.sin(Math.PI * (i + 0.7) / k), t + (i + 0.35) * ad); a.gain.linearRampToValueAtTime(0, t + (i + 0.95) * ad); }
+  s.connect(fl).connect(a).connect(ORT.yer[Math.floor(sesR(0, 3))]); sesTut(s, [fl, a], 'on'); s.start(t, sesR(0, 3)); s.stop(t + k * ad + 0.03);
+}
+// Müzik: özgün, kuralla üretilir. Gündüz Hüseyni'ye (la si do re mi fa# sol), gece Uşşak'a (la si do re mi fa sol) 12 eşit sesle yaklaşır.
+// Seyir: güçlü (5. derece) çevresinde açılır, gezinir, la'da karar verir. Usul ağır aksak: 2+2+3.
+const DIZI = { gun: [0, 2, 3, 5, 7, 9, 10], gece: [0, 2, 3, 5, 7, 8, 10] };
+const GIRIS = [[4, 5, 4], [4, 3, 4, 6], [2, 4, 5], [4, 6, 5, 4]], GEZI = [[3, 4, 2], [5, 4, 3], [2, 3, 1], [3, 2, 3, 4]], KARAR = [[2, 1, 0], [1, 2, 0], [3, 1, 0], [2, 1, -1, 0]];
+function cumle(gece) {
+  const sec = a => a[Math.floor(sesR(0, a.length))], dz = gece ? DIZI.gece : DIZI.gun, der = [...sec(GIRIS), ...(sesR() < (gece ? 0.35 : 0.7) ? sec(GEZI) : []), ...sec(KARAR)], br = gece ? 0.36 : 0.27, us = [2, 2, 3], q = []; let t = 0;
+  const f = d => hz(dz[(d + 7) % 7] + (d < 0 ? -12 : 0) - 12);
+  q.push([0, hz(gece ? -24 : -17), 0.5]); // dem teli
+  der.forEach((d, i) => { const son = i === der.length - 1; if (!son && sesR() < 0.18) q.push([t - 0.07, f(d + 1), 0.35]); q.push([Math.max(0, t + sesR(-0.012, 0.012)), f(d), son ? 0.85 : sesR(0.6, 0.95)]); t += br * us[i % 3] * (sesR() < 0.15 ? 2 : 1); });
+  q.push([t - br, hz(-24), 0.45]); q.forEach(n => { n[0] = Math.max(0, n[0]); }); q.sort((a, b) => a[0] - b[0]);
+  return { q, sure: t };
+}
+function muzikTick(t, gece) {
+  const o = ORT; if (!o.ezgi.length) { if (t < o.sira.nota) return; const c = cumle(gece > 0.5); o.ezgi = c.q.map(([b, f, v]) => [t + 0.15 + b, f, v]); o.sira.nota = t + c.sure + (gece > 0.5 ? sesR(9, 17) : sesR(6, 13)); }
+  while (o.ezgi.length && o.ezgi[0][0] < t + 0.2) { const [b, f, v] = o.ezgi.shift(); if (b > t - 0.3 && ortYer()) telCal(f, v * 0.1, Math.max(t, b), o.saz, 'on'); } // geç kalan nota atlanır
+}
+const telSira = [440, 494, 587, 659, 740, 880, 392, 349, 294, 330, 262, 247, 220, 165, 110]; // teller karede bir tane önceden hesaplanır: kazanma ezgisinde takılma olmasın
+function ortamTick(dt) {
+  if (!AC || AC.state !== 'running' || !S) return;
+  if (telSira.length) telTampon(telSira.shift());
+  if (!ORT || ORT.ctx !== AC) { if (!sesAyar('ortam') && !sesAyar('muzik')) return; ortamKur(); }
+  ortB += dt; if (ortB < 0.08 && ORT.w) return; const d = Math.min(ortB, 0.5), o = ORT, t = AC.currentTime, n = o.sira; ortB = 0;
+  // hedef ağırlıklar: oyun durumundan oku, kendi içinde ~1,5 sn'de yumuşat
+  const gece = clamp(S.nightA || 0, 0, 1), aks = clamp(S.dusk || 0, 0, 1) * (1 - gece), wx = S.wxv == null ? (S.weather === 'yağmurlu' ? 1 : 0) : S.wxv, h = { gece, aks, yag: clamp((wx - 0.5) * 2, 0, 1), sicak: S.weather === 'sıcak' || S.temp >= 32 ? 1 : 0 };
+  if (!o.w) o.w = h; else for (const k in h) o.w[k] += (h[k] - o.w[k]) * (1 - Math.exp(-d / 1.5)); const w = o.w, gun = 1 - w.gece, kuru = 1 - w.yag;
+  const kis = S.paused || document.body.classList.contains('ovon'), gizli = document.hidden, ses = (k, v) => gizli || !sesAyar(k) ? 0 : v;
+  const oA = ses('ortam', kis ? 0.25 : 1), mA = ses('muzik', kis ? 0.4 : 1); ortYaz('ortam', SES.ortam.gain, oA, oA ? 0.35 : 0.05); ortYaz('muzik', SES.muzik.gain, mA, mA ? 0.35 : 0.05);
+  if (gizli) return;
+  if (oA) {
+    const es = 0.65 + 0.25 * Math.sin(t * 0.23) + 0.15 * Math.sin(t * 0.61 + 1) + 0.08 * Math.sin(t * 1.37 + 2); // esinti
+    ortYaz('rz', o.ruzgar.gain, es * (0.09 * gun * (1 - 0.45 * w.aks) + 0.05 * w.gece + 0.02 * w.yag), 0.3); ortYaz('rf', o.ruzgarF.frequency, 300 + 230 * es - 90 * w.gece, 0.3);
+    ortYaz('yg', o.yagmur.gain, 0.042 * w.yag, 0.3); ortYaz('cc', o.cicada.gain, 0.09 * w.sicak * gun * kuru * (1 - 0.6 * w.aks) * clamp(0.6 + 0.6 * Math.sin(t * 0.31), 0, 1), 0.4);
+    ortYaz('gr', o.gerilim.gain, 0.007 * w.gece * (0.8 + 0.2 * Math.sin(t * 0.4)), 0.6);
+    if (t >= n.kus) { const cok = gun * (1 - 0.75 * w.aks) * (1 - 0.8 * w.yag) * (1 - 0.4 * w.sicak); if (n.kus && cok > 0.1 && sesR() < cok) kus(sesR(0.012, 0.03)); n.kus = t + sesR(1.6, 6); }
+    const cir = Math.max(w.gece, w.aks * 0.4) * (1 - 0.75 * w.yag);
+    for (let i = 0; i < 3; i++) if (t >= n['b' + i]) { if (cir > 0.08) bocek(i, 0.02 * cir * [1, 0.75, 0.5][i]); n['b' + i] = t + [0.62, 0.83, 1.9][i] * sesR(0.94, 1.08) + (sesR() < 0.07 ? sesR(1.5, 4) : 0); }
+    if (t >= n.kanat) { const k = S.pests.filter(p => p.type === 'moth' && p.night).length; if (k) kanat(0.05 + 0.006 * Math.min(k, 5)); n.kanat = t + (k ? sesR(0.7, 2) / Math.sqrt(Math.min(k, 4)) : 0.5); }
+    if (t >= n.damla) { if (w.yag > 0.2) { const f = sesR(900, 2100); otus([[0, 0.035, f, f * 1.35, 0.016 * w.yag]], 'sine', o.yer[Math.floor(sesR(0, 3))]); } n.damla = t + sesR(0.12, 0.6); }
+  }
+  if (mA && S.state !== 'win' && S.state !== 'lose') muzikTick(t, w.gece); else o.ezgi = [];
+}
+// Gizlenince kare döngüsü durur; sesi burada kısıp bağlamı uyuturuz (pil). Dönüşte ilk dokunuştaki ac() da uyandırır.
+document.addEventListener('visibilitychange', () => {
+  if (!AC || !SES || SES.ctx !== AC) return;
+  if (!document.hidden) { ac(); return; }
+  for (const k of ['ortam', 'muzik']) { SES[k].gain.cancelScheduledValues(AC.currentTime); SES[k].gain.setTargetAtTime(0, AC.currentTime, 0.03); if (ORT) ORT.son[k] = 0; }
+  setTimeout(() => { if (document.hidden && AC && AC.state === 'running') try { const r = AC.suspend(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }, 250);
+});
+window.__ses = { ortamTick, sesAyar, sesKur, SFX, get AC() { return AC; }, set AC(v) { AC = v; }, get SES() { return SES; } }; // test kancası
 // ================= ÇİZİM YARDIMCILARI =================
 // ================= ÇİZİM YARDIMCILARI =================
 const INK = '#3a2414';
@@ -689,7 +862,7 @@ function thrAlert() {
   if (S.thrWarned === S.flights.length || !S.avail.includes('bt') || S.btReady || S.btPrep != null || (S.level === 2 && S.tut < 99)) return;
   const k = S.units.filter(u => u.k === 'trap').length; if (!k || S.nightCount / k < THR) return;
   S.thrWarned = S.flights.length; S.thrTip = true; S.tutPulse = cardRect(slotOf('bt'));
-  showTip(`Eşik aşıldı: tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek güve! Tırtıllar gelecek. Bt'yi şimdi hazırla, hazırlanması ${BT_PREP} sn sürer.`, 'low');
+  showTip(`Eşik aşıldı: tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek güve. Bt'yi şimdi hazırla, ${BT_PREP} sn sürer!`, 'low');
   tone(880, 0.12, 'square', 0.06); tone(1175, 0.16, 'square', 0.06, 0.13);
 }
 function level1Tick() {
@@ -697,12 +870,12 @@ function level1Tick() {
   if (L.infoAt == null && S.nightOn && S.nightCount > 0) L.infoAt = S.gt;
   if (L.thrAt == null && S.nightOn && traps && S.nightCount / traps >= THR) L.thrAt = S.gt;
   if (L.morningAt == null && S.flights.length) L.morningAt = S.gt;
-  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('trap')); showTip('Bu gece salkım güvesi uçacak ve karanlıkta göremeyeceksin. Feromon tuzağı erkek güveleri sayar. Yaprak bitlerine de uğur böceği lazım: emeğini bölüştür.', 'low'); }
+  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('trap')); showTip('Hava kararmadan bir feromon tuzağı kur: gece uçan güveleri o sayacak.', 'low'); }
   if (L.step === 1 && !S.nightOn && traps >= 2) { const e = S.plan.find(e => e.ev === 'night'); if (e && e.t > S.gt + 2.5 && S.plan.indexOf(e) >= S.pi) e.t = S.gt + 2.5; }
-  if (L.step === 1 && S.nightOn) { L.step = 2; S.tutPulse = cardRect(slotOf('bt')); showTip(traps ? 'Tuzaklar sayıyor (üstteki sayaç). Uçuş yoğunsa Bt\'yi hazırlamaya başla: hazırlanması 20 sn sürer, hazır karışım 15 sn içinde kullanılmalı.' : 'Tuzak yok: gece hiçbir şey göremiyorsun. Sabah salkımlara bakıp karar vereceksin. Bt\'nin hazırlanması 20 sn sürer.', 'low'); }
+  if (L.step === 1 && S.nightOn) { L.step = 2; S.tutPulse = cardRect(slotOf('bt')); showTip(traps ? 'Tuzaklar sayıyor. Sayı eşiği geçerse Bt\'yi hemen hazırla (20 sn sürer).' : 'Tuzak yok, gece kaç güve uçtuğunu bilemezsin. Kararı sabaha kaldı.', 'low'); }
   if (L.step === 2 && !S.nightOn && S.flights.length && S.banner && tip.classList.contains('on')) hideTip();
-  if (L.step === 2 && !S.nightOn && S.flights.length && !S.banner) { L.step = 3; S.tutPulse = cardRect(slotOf('bt')); showTip('Yumurtaya ilaç işlemez. Tırtıllar çıkınca hazır Bt\'yi seç ve bağa (soldaki asmalara) dokun.', 'low'); setTimeout(() => { if (S.l1 === L && L.step === 3) hideTip(); }, 6000); }
-  if (L.step === 3 && L.firstOpen != null) { L.step = 4; showTip(S.btReady ? 'Şimdi! Tırtıllar açıkta. Sarı halka bitince taneye girerler.' : S.btPrep != null ? 'Tırtıllar açıkta ama Bt henüz hazır değil. Hazır olur olmaz kullan.' : 'Tırtıllar açıkta. Bt hazırlamadıysan artık geç kalabilirsin.', 'low'); }
+  if (L.step === 2 && !S.nightOn && S.flights.length && !S.banner) { L.step = 3; S.tutPulse = cardRect(slotOf('bt')); showTip('Bt yumurtaya işlemez. Tırtıllar çıkınca Bt\'yi seç, bağa dokun.', 'low'); setTimeout(() => { if (S.l1 === L && L.step === 3) hideTip(); }, 6000); }
+  if (L.step === 3 && L.firstOpen != null) { L.step = 4; showTip(S.btReady ? 'Şimdi! Bt\'yi seç ve bağa dokun. Halka bitince taneye girerler.' : S.btPrep != null ? 'Tırtıllar açıkta. Bt hazır olur olmaz bağa uygula.' : S.larvae.length < 4 ? 'Yalnızca birkaç tırtıl var. Bt\'ye emek harcamamak da doğru bir karar.' : 'Tırtıllar açıkta ama Bt hazırlanmadı. Taneye girmek üzereler.', 'low'); }
   if (L.step === 4 && (L.btAt != null || !S.larvae.some(l => l.st === 'open'))) { L.step = 5; hideTip(); }
   if (L.step >= 3 && L.endAt == null && S.hatchAt == null && !S.larvae.some(l => l.st === 'egg' || l.st === 'open') && S.pi >= S.plan.length && !S.pests.length) L.endAt = S.gt + 4;
   if (L.endAt != null && S.gt >= L.endAt && S.state === 'play') {
@@ -713,9 +886,9 @@ function level1Tick() {
 function level3Tick() {
   const L = S.l3 || (S.l3 = { step: 0 }), kk = S.units.filter(u => u.k === 'kukurt');
   if (S.temp >= 32 && kk.some(u => u.off)) S.offHeat = (S.offHeat || 0) + 1 / 60;
-  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('kukurt')); showTip('Külleme ılık ve kuru havada yayılır. Kükürt makinesini küllemenin geldiği sıralara koy; önündeki 3 karede küllemeyi yok eder.', 'low'); }
+  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('kukurt')); showTip('Külleme gelen sıraya kükürt koy: önündeki 3 kareyi temizler.', 'low'); }
   if (L.step === 1 && kk.length) { L.step = 2; S.tutPulse = null; setTimeout(() => { if (S.l3 === L && L.step === 2) hideTip(); }, 3500); }
-  if (L.step <= 2 && S.temp >= 32) { L.step = 3; showTip('32°C üstünde kükürt her atışta yaprağı yakar; külleme ise ancak 35°C\'de yavaşlar. Makineye dokunarak kapatıp açabilirsin: yanığı mı, küllemenin yaklaşmasını mı göze alacaksın?', 'low'); setTimeout(() => { if (S.l3 === L && L.step === 3) hideTip(); }, 7000); }
+  if (L.step <= 2 && S.temp >= 32) { L.step = 3; showTip('32°C üstünde kükürt yaprağı yakar. Makineye dokunup kapat, gerekince aç.', 'low'); setTimeout(() => { if (S.l3 === L && L.step === 3) hideTip(); }, 7000); }
   if (L.step === 3 && S.temp >= 32 && kk.length && kk.some(u => u.off)) { L.step = 4; hideTip(); }
   if (L.step >= 3 && L.step < 5 && S.temp < 32) { L.step = 5; if (kk.some(u => u.off)) showTip('Hava serinledi. Kapalı kükürt makinelerine dokunup yeniden aç.', 'low'); }
   if (L.step === 5 && !kk.some(u => u.off) && tip.classList.contains('on')) { L.step = 6; hideTip(); }
@@ -1112,127 +1285,132 @@ function spray(cell) {
 addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') { muted = !muted; store.set('muted', muted); } const n = +e.key; if (n >= 1 && n <= shown().length) { const c = shown()[n - 1]; if (c.k === 'bt' && !S.btReady) { prepBt(); return; } S.sel = S.sel === c.k ? null : c.k; } if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (S.sel && e.key === 'Escape') S.sel = null; else if ($('#ov').classList.contains('on')) { const r = $('#pResume'); if (r) r.click(); } else pauseMenu(); } });
 
 // ================= ÖĞRETİCİ =================
+// Tek satırlık ipucu şeridi: en altta, son sıranın toprağının altında durur; dokunuşlar altındaki bağa geçer.
 const tip = $('#tip');
-function showTip(text, rect, who) { const f = FACE[who || 'zeynep']; $('#tipF').innerHTML = f.svg; $('#tipF').style.background = f.bg; $('#tipT').textContent = text; tip.classList.add('on'); tip.style.top = rect === 'low' ? 'auto' : '12px'; tip.style.bottom = rect === 'low' ? '14px' : 'auto'; }
+function showTip(text, rect, who) {
+  const f = FACE[who || 'zeynep'], ogr = S.tut < 99, x = $('#tipX');
+  $('#tipF').innerHTML = f.svg; $('#tipF').style.background = f.bg; $('#tipT').textContent = text;
+  x.textContent = ogr ? 'Geç' : '×'; x.setAttribute('aria-label', ogr ? 'Öğreticiyi geç' : 'İpucunu kapat'); tip.classList.toggle('ogr', ogr);
+  tip.classList.toggle('ust', rect !== 'low'); tip.classList.add('on');
+}
 function hideTip() { tip.classList.remove('on'); S.tutPulse = null; }
-$('#tipX').onclick = () => { if (S.level === 1) { hideTip(); return; } S.tut = 99; store.set('tut', 1); hideTip(); };
+// Yalnızca sezon öğreticisi sürerken öğreticiyi bitirir; öteki ipuçlarında sadece şeridi kapatır.
+$('#tipX').onclick = () => { if (S.tut < 99) { S.tut = 99; store.set('tut', 1); } hideTip(); };
 function tutTick() {
   if (S.tut >= 98) return;
-  if (S.tut === 0) { S.tut = 1; S.tokens.push({ x: colX(3), y: -20, ty: rowY(2), v: 25, life: 99, sky: true }); showTip('Gökten emek yaprağı düşüyor. Ona dokunup topla.', 'low'); }
-  if (S.tut === 2) { S.tut = 3; S.tutPulse = cardRect(slotOf('kompost')); showTip('Kompost emek üretir. Kompost kartını seç, sonra en soldaki sütuna koy.', 'low'); }
-  if (S.tut === 4) { S.tut = 5; spawn('aphid', 2); S.tutPulse = cardRect(slotOf('ladybug')); showTip('Bir yaprak biti geliyor (orta sıra). Uğur böceği evini o sıraya koy.', 'low'); }
-  if (S.tut === 6 && !S.pests.length) { S.tut = 7; spawn('moth', 1); S.tutPulse = cardRect(slotOf('trap')); showTip('Salkım güvesi uçar, uğur böcekleri ona yetişemez. Feromon tuzağını güvenin sırasına (2. sıra) koy: tuzak erkek güveleri çeker.', 'low'); }
-  if (S.tut === 8 && !S.pests.length) { S.tut = 98; S.tutPulse = null; showTip('Hazırsın. Dört günlük sezon başlıyor: hava durumunu izle, hasadı %70\'in üstünde tut.', 'low'); store.set('tut', 1); setTimeout(() => { hideTip(); S.tut = 99; }, 5200); }
+  if (S.tut === 0) { S.tut = 1; S.tokens.push({ x: colX(3), y: -20, ty: rowY(2), v: 25, life: 99, sky: true }); showTip('Emek yaprağı düşüyor: dokun, topla.', 'low'); }
+  if (S.tut === 2) { S.tut = 3; S.tutPulse = cardRect(slotOf('kompost')); showTip('Kompost emek üretir. Kartı seç, en soldaki sütuna koy.', 'low'); }
+  if (S.tut === 4) { S.tut = 5; spawn('aphid', 2); S.tutPulse = cardRect(slotOf('ladybug')); showTip('Orta sıraya yaprak biti geliyor. Uğur böceği evini o sıraya koy.', 'low'); }
+  if (S.tut === 6 && !S.pests.length) { S.tut = 7; spawn('moth', 1); S.tutPulse = cardRect(slotOf('trap')); showTip('Uğur böceği uçan güveye yetişemez. 2. sıraya feromon tuzağı koy, güveyi çeksin.', 'low'); }
+  if (S.tut === 8 && !S.pests.length) { S.tut = 98; S.tutPulse = null; showTip('Hazırsın! Havayı izle, hasadı %70\'in üstünde tut.', 'low'); store.set('tut', 1); setTimeout(() => { hideTip(); S.tut = 99; }, 5200); }
 }
 function tutEvent(kind, k, cell) {
   if (S.tut >= 98) return;
   if (kind === 'collect' && S.tut === 1) { S.tut = 2; S.emek = Math.max(S.emek, 175); }
   if (kind === 'place' && k === 'kompost' && (S.tut === 2 || S.tut === 3)) { S.tut = 4; S.tutPulse = null; }
-  if (kind === 'place' && k === 'ladybug' && S.tut === 5) { S.tut = 6; hideTip(); S.emek = Math.max(S.emek, 60); if (cell.r !== 2) showTip('Uğur böceği yalnızca kendi sırasına atar; bu biti kaçırabilirsin. Sonraki sefere dikkat!', 'low'); }
+  if (kind === 'place' && k === 'ladybug' && S.tut === 5) { S.tut = 6; hideTip(); S.emek = Math.max(S.emek, 60); if (cell.r !== 2) showTip('Uğur böceği yalnızca kendi sırasını korur; bu bit kaçabilir.', 'low'); }
   if (kind === 'place' && k === 'trap' && S.tut === 7) { S.tut = 8; hideTip(); }
 }
 
 // ================= HİKÂYE =================
 // Karakterler: Hasan Dede (bağın sahibi), Zeynep (ilçe tarımdan ziraat mühendisi), Rıza (her şeye ilaç basan komşu).
+// Portreler: ışık sol üstten; gölgeler yarı saydam katman (degrade kimliği yok, aynı yüz sayfada birkaç yerde durabilir).
+const GOZ = (x1, x2, y, c) => `<g fill="#fffdf6"><ellipse cx="${x1}" cy="${y}" rx="3.7" ry="3.9"/><ellipse cx="${x2}" cy="${y}" rx="3.7" ry="3.9"/></g><g fill="${c}"><circle cx="${x1 + 0.4}" cy="${y + 0.3}" r="2.7"/><circle cx="${x2 + 0.4}" cy="${y + 0.3}" r="2.7"/></g><g fill="#fff"><circle cx="${x1 - 0.5}" cy="${y - 0.8}" r="1"/><circle cx="${x2 - 0.5}" cy="${y - 0.8}" r="1"/></g>`;
 const FACE = {
-  dede: { name: 'Hasan Dede', role: 'bağın sahibi', bg: '#f3dcae', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
-    <path d="M14 100c2-20 16-30 36-30s34 10 36 30z" fill="#6d5a3e"/><path d="M38 72l12 16 12-16" fill="#e9e1cf"/><path d="M30 76l-4 24M70 76l4 24" stroke="#4f412c" stroke-width="3"/>
-    <rect x="42" y="58" width="16" height="14" fill="#d9a477"/>
-    <ellipse cx="50" cy="46" rx="21" ry="23" fill="#e8b48a"/><ellipse cx="29" cy="48" rx="4" ry="6" fill="#dca27a"/><ellipse cx="71" cy="48" rx="4" ry="6" fill="#dca27a"/>
-    <path d="M26 34c0-14 11-20 24-20s25 6 25 20c-8-3-16-4-25-4s-17 1-24 4z" fill="#5b5048"/><path d="M24 35c8-4 18-5 27-5s20 1 28 6c-2 2-6 2-8 1-6-2-13-3-20-3s-15 1-21 3c-3 1-5 0-6-2z" fill="#463c35"/>
-    <path d="M36 40q5-3 9 0M55 40q5-3 9 0" stroke="#f4f1ea" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <circle cx="41" cy="46" r="2.4" fill="#3a2414"/><circle cx="59" cy="46" r="2.4" fill="#3a2414"/>
-    <path d="M34 50q3 2 5 0M61 50q3 2 5 0M38 31q12-2 24 0" stroke="#c98d64" stroke-width="1.3" fill="none"/>
-    <path d="M50 48q-3 6 0 8" stroke="#c98d64" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M33 60c4-6 11-6 17-3 6-3 13-3 17 3-5 4-11 2-17 0-6 2-12 4-17 0z" fill="#f4f1ea" stroke="#d8d2c4" stroke-width="1"/>
-    <path d="M45 64q5 3 10 0" stroke="#a4664a" stroke-width="1.6" fill="none"/></svg>` },
-  zeynep: { name: 'Zeynep', role: 'ziraat mühendisi', bg: '#d8ecc4', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
-    <path d="M28 34c-6 16-6 34 2 44h40c8-10 8-28 2-44z" fill="#4a2c1c"/>
-    <path d="M14 100c2-20 16-30 36-30s34 10 36 30z" fill="#f4efe2"/><path d="M22 100c1-16 8-24 18-27l10 12 10-12c10 3 17 11 18 27z" fill="#4f8a2b"/>
-    <circle cx="66" cy="86" r="4.5" fill="#ffd34d" stroke="#b8770a" stroke-width="1.2"/><path d="M64 86q2-4 4 0q-2 3-4 0" fill="#4f8a2b"/>
-    <rect x="43" y="58" width="14" height="14" fill="#c98f63"/>
-    <ellipse cx="50" cy="46" rx="20" ry="22" fill="#dfa679"/>
-    <path d="M29 46c-2-20 10-28 22-28s22 8 20 28c-4-10-10-15-20-16-6 6-14 10-22 16z" fill="#4a2c1c"/>
-    <circle cx="50" cy="16" r="9" fill="#4a2c1c"/><path d="M43 19q7 3 14 0" stroke="#ffb627" stroke-width="2.4" fill="none"/>
-    <circle cx="42" cy="47" r="2.4" fill="#2a1a10"/><circle cx="58" cy="47" r="2.4" fill="#2a1a10"/>
-    <path d="M37 41q5-3 9-1M54 40q5-2 9 1" stroke="#3a2414" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <circle cx="37" cy="54" r="3.4" fill="#f09a8a" opacity=".5"/><circle cx="63" cy="54" r="3.4" fill="#f09a8a" opacity=".5"/>
-    <path d="M50 49q-2 5 1 6" stroke="#b47a52" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M43 59q7 5 14 0" stroke="#8c3b2e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>` },
-  riza: { name: 'Rıza', role: 'komşu bağcı', bg: '#f6cdb8', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
-    <rect x="68" y="62" width="22" height="34" rx="7" fill="#c8402f" stroke="#7a2418" stroke-width="2"/><path d="M79 62V52q0-6 6-6" stroke="#555" stroke-width="3" fill="none"/>
-    <path d="M12 100c2-20 16-30 36-30s34 10 36 30z" fill="#2f6f9e"/><path d="M28 74l10 26M66 74l-6 26" stroke="#1d4a6a" stroke-width="5"/>
-    <rect x="41" y="58" width="14" height="14" fill="#c2875c"/>
-    <ellipse cx="48" cy="46" rx="21" ry="22" fill="#d99a6c"/>
-    <path d="M26 36c0-12 10-18 22-18s23 6 23 18z" fill="#f08a24"/><path d="M58 33c10 0 20 2 24 6-6 2-16 1-24-1z" fill="#d9701a"/><path d="M27 36h44" stroke="#c45f10" stroke-width="2"/>
-    <rect x="31" y="40" width="14" height="9" rx="3" fill="#2a2a2a"/><rect x="51" y="40" width="14" height="9" rx="3" fill="#2a2a2a"/><path d="M45 44h6" stroke="#2a2a2a" stroke-width="2"/><path d="M34 42l4 0" stroke="#888" stroke-width="1.4"/>
-    <path d="M48 50q-3 5 0 7" stroke="#a96c44" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <path d="M35 60c5-5 9-3 13-1 4-2 8-4 13 1-4 3-9 2-13 0-4 2-9 3-13 0z" fill="#2a1a12"/><path d="M41 65q7 4 14 0" stroke="#7a3a24" stroke-width="2" fill="none" stroke-linecap="round"/></svg>` }
+  dede: { name: 'Hasan Dede', role: 'bağın sahibi', bg: '#e6bc68', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M10 102c1-20 14-30 27-32h26c13 2 26 12 27 32z" fill="#efe4cb"/><path d="M10 102c1-20 13-29 25-32l9 32zM90 102c-1-20-13-29-25-32l-9 32z" fill="#6f5636"/><path d="M90 102c-1-20-13-29-25-32l-3 11c12 4 17 12 18 21z" fill="#4d3a22" opacity=".55"/>
+    <path d="M41 60h18v13c-4 6-14 6-18 0z" fill="#cf9468"/><path d="M41 64c6 5 12 5 18 0v5c-6 5-12 5-18 0z" fill="#8f5a38" opacity=".45"/>
+    <ellipse cx="28.5" cy="47" rx="4.5" ry="6.5" fill="#d99b6e"/><ellipse cx="71.5" cy="47" rx="4.5" ry="6.5" fill="#c98a5e"/>
+    <path d="M29 40c0-14 9-21 21-21s21 7 21 21c0 17-8 29-21 29S29 57 29 40z" fill="#e9b387"/><path d="M71 40c0 17-8 29-21 29-3 0-6-1-8-2 16-2 23-13 22-36z" fill="#b8744a" opacity=".28"/>
+    <path d="M30 47c-2 14 6 25 20 25s22-11 20-25c-2 6-4 8-7 9-8-3-18-3-26 0-3-1-5-3-7-9z" fill="#f3eee2"/><path d="M70 47c1 14-6 25-20 25-3 0-5 0-7-1 14-2 20-9 20-15 3-1 5-3 7-9z" fill="#b9ad97" opacity=".4"/>
+    <path d="M22 35c-1-16 11-24 28-24s29 8 28 24c-9-5-18-6-28-6s-19 1-28 6z" fill="#6a5b4c"/><path d="M78 35c1-16-9-22-20-24 6 5 9 11 9 19 4 1 8 3 11 5z" fill="#3a2f26" opacity=".4"/><path d="M19 37c7-7 19-9 31-9s24 2 31 9c-3 3-7 3-10 1-6-3-13-4-21-4s-15 1-21 4c-3 2-7 2-10-1z" fill="#4c4036"/><path d="M29 17c5-3 11-4 17-4" stroke="#9a8873" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".7"/>
+    <path d="M35 41q5-4 10-1M55 40q5-3 10 1" stroke="#f8f4ea" stroke-width="3.2" fill="none" stroke-linecap="round"/>${GOZ(41, 59, 46.5, '#4a3018')}
+    <path d="M33 50q2 2 4 2M67 50q-2 2-4 2" stroke="#b97c53" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="35" cy="54" r="3.6" fill="#e07f62" opacity=".35"/><circle cx="65" cy="54" r="3.6" fill="#e07f62" opacity=".35"/>
+    <path d="M49 47c-3 5-4 8-1 9.500q2 1 5 0c2-1 1-5-1-9.500z" fill="#d6956a"/><path d="M45 64q5 4 10 0z" fill="#8c4030"/><path d="M50 57c-4-2-12-1-16 5 5 3 11 3 16 0 5 3 11 3 16 0-4-6-12-7-16-5z" fill="#fffaf0"/><path d="M50 62c5 3 11 3 16 0l-3-3c-4 2-9 2-13 1z" fill="#b9ad97" opacity=".45"/></svg>` },
+  zeynep: { name: 'Zeynep', role: 'ziraat mühendisi', bg: '#a9c983', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M27 42c-7 16-6 30 0 40h46c6-10 7-24 0-40z" fill="#3f2719"/><circle cx="50" cy="13.5" r="10" fill="#4a2e1d"/><path d="M43 11q4-5 9-4" stroke="#80573a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M12 102c1-20 13-29 26-32h24c13 3 25 12 26 32z" fill="#f4ecd8"/><path d="M12 102c1-20 11-28 22-31l12 31zM88 102c-1-20-11-28-22-31l-12 31z" fill="#5d8a3c"/><path d="M88 102c-1-20-11-28-22-31l-2 7c9 5 13 13 13 24z" fill="#33561d" opacity=".55"/>
+    <path d="M65 89c1-6 6-8 10-8 0 6-4 10-10 8z" fill="#e6bc68"/>
+    <path d="M42 58h16v14c-4 6-12 6-16 0z" fill="#c78a5f"/><path d="M42 64c5 5 11 5 16 0v5c-5 4-11 4-16 0z" fill="#8a5030" opacity=".45"/>
+    <path d="M30 40c0-13 8-20 20-20s20 7 20 20c0 16-8 28-20 28S30 56 30 40z" fill="#e6ad80"/><path d="M70 40c0 16-8 28-20 28-3 0-5-1-7-2 15-2 21-14 20-35z" fill="#b06a42" opacity=".26"/>
+    <path d="M27 48c-3-22 8-32 23-32s26 10 23 32c-3-3-5-8-6-14-9 1-18-1-24-6-3 9-8 16-16 20z" fill="#4a2e1d"/><path d="M73 48c2-17-4-27-14-31 5 6 8 12 8 17 1 6 3 11 6 14z" fill="#24140b" opacity=".4"/><path d="M34 26c4-5 9-7 14-7" stroke="#80573a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M29 30c7-9 14-12 21-12s14 3 21 12l-2 4c-6-8-12-11-19-11s-13 3-19 11z" fill="#8258a6"/><path d="M71 30c-4-5-8-8-12-10l1 5c4 2 6 5 9 9z" fill="#4c2d69" opacity=".6"/>
+    <path d="M37 41q5-3.5 9-1M54 40q5-2.5 9 1" stroke="#3f2719" stroke-width="2" fill="none" stroke-linecap="round"/>${GOZ(42, 58, 46.5, '#3a2110')}<path d="M37.5 44.500q4-3.5 8.5-.5M54 44q4.5-3 8.5.5" stroke="#2a170c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="37" cy="53.5" r="3.8" fill="#e8785f" opacity=".38"/><circle cx="63" cy="53.5" r="3.8" fill="#e8785f" opacity=".38"/><path d="M49.5 49q-2 4 1 5" stroke="#b97650" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M43 58q7 2 14 0-2 6-7 6t-7-6z" fill="#8f3a34"/><path d="M44.5 58.500q5.5 1.5 11 0l-.8 1.800q-4.7 1-9.4 0z" fill="#fff8ee"/></svg>` },
+  riza: { name: 'Rıza', role: 'komşu bağcı', bg: '#d99a6c', svg: `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <rect x="71" y="60" width="21" height="36" rx="8" fill="#b8432f"/><path d="M84 60q8 1 8 8v20q0 8-8 8z" fill="#6f2014" opacity=".45"/><path d="M80 60V50q0-7 7-7" stroke="#4a4f4a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M9 102c1-20 14-30 27-32h26c13 2 25 12 26 32z" fill="#3f6f94"/><path d="M88 102c-1-20-13-30-26-32l-3 8c11 4 16 12 16 24z" fill="#1d3f59" opacity=".5"/><path d="M36 70l13 13 13-13 4 5-14 16h-6L32 75z" fill="#2f587a"/><path d="M26 74l7 28M70 74l-5 28" stroke="#6a4a2c" stroke-width="5.5"/>
+    <path d="M40 60h18v13c-4 6-14 6-18 0z" fill="#b97b50"/><path d="M40 64c6 5 12 5 18 0v5c-6 5-12 5-18 0z" fill="#7a4526" opacity=".45"/>
+    <ellipse cx="27.5" cy="47" rx="4.2" ry="6" fill="#c98a5c"/><ellipse cx="70.5" cy="47" rx="4.2" ry="6" fill="#b87a4e"/>
+    <path d="M28 40c0-13 9-20 21-20s21 7 21 20c0 17-8 29-21 29S28 57 28 40z" fill="#d99b6b"/><path d="M70 40c0 17-8 29-21 29-3 0-5-1-7-2 15-2 22-14 21-36z" fill="#99582f" opacity=".3"/>
+    <path d="M32 55c1 9 8 14 17 14s16-5 17-14c-4 6-9 8-17 8s-13-2-17-8z" fill="#4a3324" opacity=".28"/>
+    <path d="M25 36c-1-16 9-24 24-24s25 8 24 24c-15-4-33-4-48 0z" fill="#d9802f"/><path d="M73 36c1-14-6-21-16-23 5 5 7 12 7 21z" fill="#8a4510" opacity=".4"/><path d="M26 33c14-5 32-5 46 0 7 1 13 3 15 7-6 2-13 1-18-1-13-3-29-3-43 0z" fill="#b8611c"/><path d="M33 19c4-3 8-4 13-4" stroke="#f6b878" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M34 42.500q5-3 10-.5M54 42q5-2.5 10 .5" stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/>${GOZ(40, 58, 47.5, '#33200f')}
+    <circle cx="34" cy="55" r="3.8" fill="#d9654a" opacity=".32"/><circle cx="64" cy="55" r="3.8" fill="#d9654a" opacity=".32"/><path d="M48 48c-3 5-4 8-1 9.500q2 1 5 0c2-1 1-5-1-9.500z" fill="#c58252"/>
+    <path d="M42 63q7 6 14 0-7 1.5-14 0z" fill="#fff6ea"/><path d="M49 58.500c-4-2-10-1-15 4 5 2 10 2 15 .5 5 1.5 10 1.5 15-.5-5-5-11-6-15-4z" fill="#2c1b11"/></svg>` }
 };
-// Sahneler. Her satır: [konuşan, metin]. Metin bir işlev olabilir (bölüm sonucuna göre değişir).
+// Sahneler. Her satır: [konuşan, metin]. Metin bir işlev olabilir (bölüm sonucuna göre değişir). Satır başına en çok iki kısa cümle.
 const STORY = {
   in1: { place: 'Haziran · Kalecik', lines: [
-    ['dede', 'Geldin mi evlat? Ankara\'dan bu bağa döneceğin günü de görürmüşüm.'],
-    ['dede', 'Dizlerim eskisi gibi tutmuyor. Bu yıl bağa sen bakacaksın. Bakamazsak... satarız artık.'],
-    ['zeynep', 'Merhaba, ben Zeynep, ilçe tarımdan geliyorum. Bu gece salkım güvesi uçacak.'],
-    ['zeynep', 'Hemen ilaç basmayalım, önce sayalım. Feromon tuzağı erkek güveleri yakalar; sayı eşiği geçerse Bt\'yi hazırla.'],
-    ['dede', 'Ben takvime bakıp basardım ilacı. Hadi bakalım, bir de senin usulünü görelim.']
+    ['dede', 'Hoş geldin evlat! Bağ da yoruldu, ben de. Satmayalım diyorsan gel, birlikte canlandıralım.'],
+    ['zeynep', 'Merhaba, ben Zeynep. Bu gece salkım güvesi uçacak; ilaca koşmadan önce tuzakla sayalım.'],
+    ['dede', 'Ben takvime bakar, ilacı basardım. Hadi, bir de senin usulünü görelim.']
   ] },
   out1: { place: 'Sabah', lines: [
-    ['dede', 'Bütün gece uyumadın ha? Salkımlar yerinde, eline sağlık.'],
-    ['zeynep', 'Takvim böceğe ne zaman geleceğini sormaz, sayım söyler. Temmuzda yine uğrarım; sıcaklar başlayınca külleme gelir.']
+    ['dede', 'Bütün gece uyumadın ha? Eline sağlık evlat.'],
+    ['zeynep', 'Güve takvime bakmaz, onu sayım söyler. Temmuzda yine uğrarım; sıcakla birlikte külleme gelir.']
   ] },
   in3: { place: 'Temmuz · öğle sıcağı', lines: [
-    ['riza', 'Hayırlı işler! Ben Rıza, yan bağ benim. Ben kükürdü her hafta basarım, öğlen sıcağında bile. Bağ dediğin bembeyaz olacak!'],
-    ['zeynep', 'Kükürt küllemeye iyi gelir Rıza Abi, ama 32 derecenin üstünde yaprağı yakar.'],
-    ['zeynep', 'Hava ısınınca kükürt makinesine dokun, kapansın. Serinleyince yeniden aç. Yaprak bitine de uğur böceği.'],
+    ['riza', 'Hayırlı işler, ben yan bağdan Rıza! Ben kükürdü her hafta basarım, öğlen sıcağında bile.'],
+    ['zeynep', 'Kükürt küllemeyi durdurur Rıza Abi, ama 32 derecenin üstünde yaprağı yakar.'],
+    ['zeynep', 'Hava ısınınca kükürt makinesine dokunup kapat, serinleyince aç. Yaprak bitine de uğur böceği.'],
     ['dede', 'Rıza\'nın bağı geçen yaz kavrulmuştu, haberin olsun.']
   ] },
   out3: { place: 'Temmuz sonu', lines: [
-    ['riza', 'Yahu benim yapraklar yine kavruldu, seninkiler yemyeşil. Bu işin sırrı ne?'],
-    ['zeynep', 'Sır yok: sıcakta kapattık, serinde açtık. Eylülde hasat var; asıl sınav orada.']
+    ['riza', 'Yahu benim yapraklar yine kavruldu, seninkiler ayakta. Bu işin sırrı ne?'],
+    ['zeynep', 'Sır yok: sıcağı ve küllemeyi birlikte izledik. Asıl sınav eylülde, hasatta.']
   ] },
-  in2: { place: 'Eylül · hasattan önceki dört gün', lines: [
+  in2: { place: 'Eylül · hasada dört gün', lines: [
     ['dede', 'Kalecik Karası olgunlaşıyor. Dört gün dayanırsak hasat bizim.'],
     ['zeynep', 'Gündüz yaprak biti, yağmurdan sonra mildiyö, gece güve. Bu kez hepsi birden gelecek.'],
     ['riza', 'Benden söylemesi: geniş spektrumlu ilaç her şeyi öldürür!'],
-    ['zeynep', 'Uğur böceklerini de öldürür, böcekler de zamanla dirençli olur. Son çare olsun.']
+    ['zeynep', 'Uğur böceğini de öldürür, zararlı da zamanla direnç kazanır. O son çare olsun.']
   ] },
   out2: { place: 'Hasat', lines: [
     ['dede', () => S.ilacUsed ? 'Hasat geldi ya, ona şükür. Seneye o ilacı da bırakırız inşallah.' : 'Elli yıldır bu bağdayım, ilk kez ilaç kokusu olmadan hasat ediyoruz.'],
-    ['zeynep', 'Sayım kayıtlarını kooperatife getir. Seneye komşulara da anlatalım.'],
+    ['zeynep', 'Kayıtlarını kooperatife getir, seneye komşulara da anlatalım.'],
     ['riza', 'Seneye benim bağa da bir tuzak kursak mı... Sadece bakmak için ama!'],
     ['dede', 'Bağ artık senin evlat. Satmıyoruz.']
   ] }
 };
 // Bölüm sonu ekranında görünen kısa söz (her oynayışta)
 function endQuote(level, win) {
-  const q = !win ? ['dede', 'Olsun evlat. Bağ bir yere kaçmıyor; bir daha deneriz.']
-    : level === 1 ? ['zeynep', S.flights[0] && S.flights[0].bored > 2 ? 'Taneye giren tırtıla artık bir şey işlemez. Sayım daha erken haber verebilirdi.' : 'Tuzak sayısı ile salkım kontrolü birlikte en iyi kararı verir.']
-    : level === 3 ? ['riza', (S.lossBurn || 0) > 5 ? 'Bak, senin yapraklar da biraz kavruldu. Demek ki öğlen kükürdü bana özgü değilmiş!' : 'Kükürdü kapatmak da varmış. Hiç aklıma gelmemişti.']
-    : ['dede', S.ilacUsed ? 'İlaç işi çözdü ama uğur böcekleri de gitti. Seneye onlar olmadan zor.' : 'Böcekler, tuzaklar, sayım... Senin usulün tuttu.'];
+  const q = !win ? ['dede', 'Olsun evlat. Bağ bir yere kaçmıyor, yine deneriz.']
+    : level === 1 ? ['zeynep', S.flights[0] && S.flights[0].bored > 2 ? 'Taneye giren tırtıla artık bir şey işlemez.' : 'Tuzak sayımı ile salkım kontrolü en iyi ikilidir.']
+    : level === 3 ? ['riza', (S.lossBurn || 0) > 5 ? 'Bak, senin yapraklar da kavruldu. Demek bir ben değilmişim!' : S.offHeat ? 'Kükürdü kapatmak da varmış, hiç aklıma gelmemişti.' : 'Bu sıcakta bağı ayakta tuttun ya, helal olsun.']
+    : ['dede', S.killedGood ? 'İlaç işi çözdü ama uğur böcekleri de gitti.' : S.ilacUsed ? 'Hasat tamam. Seneye o ilacı da bırakırız.' : 'İlaçsız da oluyormuş evlat. Usulün tuttu.'];
   const f = FACE[q[0]];
-  return `<div class="quote"><span class="qf" style="background:${f.bg}">${f.svg}</span><div><b>${f.name}</b><br>${q[1]}</div></div>`;
+  return `<div class="quote"><span class="qf" style="background:${f.bg}">${f.svg}</span><p><b>${f.name}:</b> ${q[1]}</p></div>`;
 }
 const storyOff = () => store.get('hkOff', false);
 function seen(key) { return store.get('hk_' + key, false); }
+// Konuşma, ekranın altına yaslanan ince bir panelde akar; bağ arkada görünür kalır. Ekranın herhangi bir yerine dokunmak ilerletir.
 function playStory(key, done) {
   const sc = STORY[key]; if (!sc || storyOff() || seen(key)) { done(); return; }
-  let i = 0;
+  let i = 0, t0 = 0;
   const show = () => {
-    const [who, txt] = sc.lines[i], f = FACE[who], text = typeof txt === 'function' ? txt() : txt;
-    overlay(`<div class="story">
-      <div class="sthd"><span class="stplace">${sc.place}</span><span class="stdots">${sc.lines.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span></div>
-      <div class="stbody"><span class="stface" style="background:${f.bg}">${f.svg}</span>
-        <div class="sttext"><b>${f.name}</b> <span class="strole">${f.role}</span><p>${text}</p></div></div>
-      <div class="row"><button class="btn g" id="stSkip">Geç</button><button class="btn" id="stNext">${i < sc.lines.length - 1 ? 'Devam' : 'Başla'}</button></div></div>`);
-    $('#card').classList.add('stcard');
+    const [who, txt] = sc.lines[i], f = FACE[who], text = typeof txt === 'function' ? txt() : txt, son = i === sc.lines.length - 1;
+    overlay(`<div class="story${i && sc.lines[i - 1][0] === who ? ' ayni' : ''}"><span class="stface" style="--fb:${f.bg}">${f.svg}</span>
+      <div class="sttext"><div class="sthd"><b>${f.name}</b><span class="strole">${f.role}</span><span class="stplace">${sc.place}</span></div><p aria-live="polite">${text}</p></div>
+      <div class="stbtn"><button class="btn" id="stNext">${son ? (key[0] === 'i' ? 'Başla' : 'Bitir') : 'Devam'}</button><span class="stdots">${sc.lines.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span><button class="lnk" id="stSkip">Geç</button></div></div>`, 'hk');
+    $('#card').classList.add('stcard'); t0 = performance.now();
     const next = () => { tone(520 + i * 40, 0.05, 'triangle', 0.05); if (++i < sc.lines.length) show(); else finish(); };
     $('#stNext').onclick = e => { e.stopPropagation(); next(); };
     $('#stSkip').onclick = e => { e.stopPropagation(); finish(); };
-    $('#card').querySelector('.stbody').onclick = next;
+    $('#ov').onclick = () => { if (performance.now() - t0 > 250) next(); }; // 250 ms: sahneyi açan ya da çift dokunuş satır atlatmasın
     setTimeout(() => { const b = $('#stNext'); if (b) b.focus({ preventScroll: true }); }, 0);
   };
-  const finish = () => { store.set('hk_' + key, true); $('#card').classList.remove('stcard'); done(); };
+  const finish = () => { store.set('hk_' + key, true); $('#ov').onclick = null; $('#card').classList.remove('stcard'); done(); };
   show();
 }
 function startLevel(id) { goFull(); newState(id); S.paused = true; playStory('in' + id, () => { closeOv(); }); }
@@ -1240,24 +1418,48 @@ function finishLevel() { if (S.state === 'win') playStory('out' + S.level, () =>
 function resetStory() { for (const k in STORY) store.set('hk_' + k, false); }
 
 // ================= DURAKLATMA =================
+// Ayar işlevleri (sesAyar/sesKur, kaliteAyar/kaliteKur, gorunumKur) yoksa: efekt sesi eski `muted` ile çalışır, karşılığı olmayan satır gösterilmez.
+const sesVar = () => typeof sesAyar === 'function' && typeof sesKur === 'function';
+const sesOku = k => sesVar() ? !!sesAyar(k) : !muted;
+function sesYaz(k, on) { if (sesVar()) sesKur(k, on); else { muted = !on; store.set('muted', muted); } }
+const KALITE = [['oto', 'Otomatik'], ['dusuk', 'Düşük'], ['orta', 'Orta'], ['yuksek', 'Yüksek']];
 function pauseMenu() {
   if (!S || S.state !== 'play' || $('#ov').classList.contains('on')) return;
-  const lv = MAP.find(m => m.id === S.level);
-  overlay(`<h2>Duraklatıldı</h2><p>${lv ? lv.title : ''} · Hasat %${Math.round(S.harvest)}</p>
-  <div class="pmenu"><button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button>
-  <button class="btn g" id="pSound">Ses: ${muted ? 'kapalı' : 'açık'}</button>${canBuzz ? `<button class="btn g" id="pBuzz">Titreşim: ${haptic ? 'açık' : 'kapalı'}</button>` : ''}<button class="btn g" id="pGfx">Görüntü: ${want3() ? '3B' : 'çizgi'}</button><button class="btn g" id="pMenu">Bölümler</button></div>`);
+  const lv = MAP.find(m => m.id === S.level), kal = typeof kaliteAyar === 'function' && typeof kaliteKur === 'function';
+  const anahtar = (id, ad) => `<button class="ayr" id="${id}" role="switch"><span>${ad}</span><i></i></button>`;
+  overlay(`<div class="durak"><div class="dsol"><h2>Duraklatıldı</h2><p>${lv ? lv.title : ''} · Hasat %${Math.max(0, Math.round(S.harvest))}</p>
+    <button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button><button class="btn g" id="pMenu">Bölümler</button></div>
+  <div class="dsag"><div class="ayrs">${anahtar('pSound', 'Ses efektleri')}${sesVar() ? anahtar('pOrtam', 'Ortam sesi') + anahtar('pMuzik', 'Müzik') : ''}${canBuzz ? anahtar('pBuzz', 'Titreşim') : ''}</div>
+    ${kal ? `<div class="ayl"><span id="pKalAd">Grafik kalitesi</span><div class="sec" id="pKalite" role="radiogroup" aria-labelledby="pKalAd">${KALITE.map(([q, ad]) => `<button role="radio" data-q="${q}">${ad}</button>`).join('')}</div></div>` : ''}
+    <div class="ayl"><span>Görünüm</span><button class="sec" id="pGfx"><span data-g="3b">3B</span><span data-g="2b">Çizgi</span></button></div><p class="ayn" id="pNot" role="status"></p></div></div>`);
+  const kart = $('#pResume').closest('.durak'); let bekle = false;
+  const isle = () => { // düğmeler her zaman gerçekte çalışan durumu gösterir
+    const an = (id, on) => { const b = $('#' + id); if (b) b.setAttribute('aria-checked', !!on); };
+    an('pSound', sesOku('efekt')); an('pBuzz', haptic); if (sesVar()) { an('pOrtam', sesOku('ortam')); an('pMuzik', sesOku('muzik')); }
+    if (kal) { const q = kaliteAyar(); document.querySelectorAll('#pKalite button').forEach(b => b.setAttribute('aria-checked', b.dataset.q === q)); }
+    const uc = !!R3; document.querySelectorAll('#pGfx span').forEach(x => x.classList.toggle('on', (x.dataset.g === '3b') === uc)); $('#pGfx').setAttribute('aria-label', 'Görünüm: ' + (uc ? '3B' : 'Çizgi') + '. Değiştirmek için dokun.');
+    $('#pNot').textContent = bekle ? 'Görünüm değiştiriliyor…' : want3() && !uc ? '3B seçili ama şu an açılamadı; oyun çizgi görünümle sürüyor.' : '';
+  };
+  const cevir = (id, f) => { const b = $('#' + id); if (b) b.onclick = () => { ac(); f(b.getAttribute('aria-checked') !== 'true'); isle(); }; };
+  cevir('pSound', on => { sesYaz('efekt', on); if (on) tone(660, 0.08, 'triangle', 0.08); }); cevir('pOrtam', on => sesYaz('ortam', on)); cevir('pMuzik', on => sesYaz('muzik', on));
+  cevir('pBuzz', on => { haptic = on; store.set('haptic', on); buzz(20); });
+  if (kal) document.querySelectorAll('#pKalite button').forEach(b => b.onclick = () => { kaliteKur(b.dataset.q); isle(); });
+  $('#pGfx').onclick = async () => {
+    if (bekle) return; const yeni = R3 ? '2b' : '3b';
+    if (typeof gorunumKur !== 'function') { store.set('gfx', yeni); location.reload(); return; }
+    bekle = true; isle(); try { await gorunumKur(yeni); } catch (e) { console.warn('görünüm değişmedi', e); } bekle = false; if (kart.isConnected) isle();
+  };
+  isle(); const iv = setInterval(() => { if (!kart.isConnected || !$('#ov').classList.contains('on')) clearInterval(iv); else isle(); }, 500);
   $('#pResume').onclick = () => { ac(); closeOv(); };
   $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); closeOv(); newState(S.level); };
-  $('#pSound').onclick = () => { muted = !muted; store.set('muted', muted); $('#pSound').textContent = 'Ses: ' + (muted ? 'kapalı' : 'açık'); };
-  const pb = $('#pBuzz'); if (pb) pb.onclick = () => { haptic = !haptic; store.set('haptic', haptic); buzz(20); pb.textContent = 'Titreşim: ' + (haptic ? 'açık' : 'kapalı'); };
-  $('#pGfx').onclick = () => { store.set('gfx', want3() ? '2b' : '3b'); location.reload(); };
   $('#pMenu').onclick = () => { ac(); hideTip(); S.state = 'menu'; startScreen(); };
-  setTimeout(() => $('#pResume').focus({ preventScroll: true }), 0);
+  setTimeout(() => { const b = $('#pResume'); if (b) b.focus({ preventScroll: true }); }, 0);
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseMenu(); });
 // ================= EKRANLAR =================
-const STAR = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="${on ? '#ffb627' : '#e9d7b0'}" stroke="${on ? '#b8770a' : '#cdb789'}" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
-function overlay(h) { $('#card').className = 'card'; $('#card').innerHTML = h; $('#ov').classList.add('on'); document.body.classList.add('ovon'); S.paused = true; }
+const STAR = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" class="${on ? 'yv' : 'yk'}" fill="${on ? '#ffb627' : '#e9d7b0'}" stroke="${on ? '#b8770a' : '#cdb789'}" stroke-width="1.3" stroke-linejoin="round"/>${on ? '<path d="M12 4.6l2.1 4.5-7.3 7.2.8-3-3.6-3.3 5.3-.7z" fill="#ffe08a" opacity=".75"/>' : ''}</svg>`;
+// ek: perdenin görünüm sınıfı ('hk' hikâye: alta yaslı, arka plan açık; 'hrt' harita).
+function overlay(h, ek) { $('#card').className = 'card'; $('#card').innerHTML = h; $('#card').scrollTop = 0; $('#ov').onclick = null; $('#ov').className = 'ov on ' + (ek || ''); document.body.classList.add('ovon'); S.paused = true; }
 function closeOv() { $('#ov').classList.remove('on'); document.body.classList.remove('ovon'); S.paused = false; }
 const MAP = [
   { id: 1, el: 'l1', month: 'Haziran', icon: 'gece', title: 'İlk gece', dur: '~1 dk', desc: 'Tuzakla gece uçuşunu izle, Bt\'yi tam zamanında kullan.', best: 'best1' },
@@ -1274,19 +1476,31 @@ function levelOpen(i) { return i === 0 || unlockAll() || store.get(MAP[i - 1].be
 const swOk = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window;
 let offState = swOk ? 'bekle' : '';
 function showOff() { const e = $('#offl'); if (e) { e.textContent = offState === 'hazir' ? '✓ İnternetsiz oynamaya hazır' : offState === 'bekle' ? 'İnternetsiz oyun için kaydediliyor…' : offState === 'hata' ? 'İnternetsiz kayıt yapılamadı' : ''; } }
+const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#cbbf9e" stroke-width="3.5" stroke-linecap="round"/><rect x="9" y="18" width="22" height="16" rx="5" fill="#cbbf9e"/><circle cx="20" cy="26" r="2.6" fill="#4a4636"/></svg>';
+// Sıradaki bölüm: yıldızı olmayan ilk açık bölüm; hepsi oynandıysa yıldızı eksik ilk bölüm.
+function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
+// Mevsim yolu: düğümler YOL noktalarında durur, son noktadan sonra patika tepelerin ardına kıvrılır (yeni bölümlere yer).
+const YOL = [[17, 46], [47, 37], [77, 46]], YOL_D = ['M-10 132C44 130 84 104 129 94', 'M129 94C200 84 280 72 357 74', 'M357 74C440 76 510 92 585 94', 'M585 94C650 96 690 82 712 66C728 56 746 52 770 50'];
+function yolCiz(acik) {
+  // telli asma sırası: direkler, yaprak kümesi, birkaç salkım
+  const sira = (x, y, n, k, c, c2) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${Array.from({ length: Math.floor(n / 2) + 1 }, (_, i) => `M${i * 24} 0v-22`).join('')}" stroke="#5f4029" stroke-width="2.6" stroke-linecap="round"/>${Array.from({ length: n * 2 + 1 }, (_, i) => `<ellipse cx="${i * 6}" cy="${-17 - (i * 5 % 4)}" rx="6.5" ry="${6 + i * 3 % 3}" fill="${i % 3 ? c : c2}"/>`).join('')}${Array.from({ length: n }, (_, i) => `<path d="M${i * 12 + 3}-12h6l-3 8z" fill="#5a3479" stroke="#5a3479" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}</g>`;
+  return `<svg class="yolsvg" viewBox="0 0 760 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mvs"><stop offset="0" stop-color="#557f3e"/><stop offset=".5" stop-color="#a08a3f"/><stop offset="1" stop-color="#8a5148"/></linearGradient><linearGradient id="gky"><stop offset="0" stop-color="#3b5583"/><stop offset=".28" stop-color="#8b86a0"/><stop offset=".5" stop-color="#f0c67c"/><stop offset=".74" stop-color="#e09a78"/><stop offset="1" stop-color="#8f648f"/></linearGradient><linearGradient id="glg" x2="0" y2="1"><stop offset="0" stop-color="#1d2a20" stop-opacity="0"/><stop offset="1" stop-color="#1d2a20" stop-opacity=".62"/></linearGradient></defs>
+    <rect width="760" height="200" fill="url(#gky)"/><path d="M0 50Q110 16 230 40T470 30T760 34V200H0z" fill="url(#mvs)" opacity=".5"/><path d="M0 74Q150 42 330 60T760 54V200H0z" fill="url(#mvs)" opacity=".75"/><path d="M0 118Q200 92 400 106T760 102V200H0z" fill="url(#mvs)"/>
+    ${sira(212, 62, 5, 0.8, '#6d9a46', '#86b058')}${sira(430, 58, 5, 0.8, '#a99a42', '#c4b257')}${sira(14, 84, 5, 0.8, '#6d9a46', '#86b058')}${sira(206, 142, 7, 1, '#78a24c', '#93bb62')}${sira(436, 142, 6, 1, '#b39a45', '#ceb65c')}${sira(664, 146, 7, 1, '#a4603f', '#bf7a50')}
+    <path d="M0 60H760V200H0z" fill="url(#glg)"/>
+    <g fill="none" stroke-linecap="round"><path d="${YOL_D.join('')}" stroke="#3a2416" stroke-opacity=".4" stroke-width="19"/><path d="${YOL_D.join('')}" stroke="#b77c4c" stroke-width="14"/><path d="${YOL_D.join('')}" stroke="#d9a878" stroke-width="3" stroke-dasharray="1 13"/>${YOL_D.map((d, i) => i < acik ? `<path d="${d}" stroke="#f0ca7c" stroke-width="6"/>` : '').join('')}</g></svg>`;
+}
 function startScreen() {
-  const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = store.get(m.best, 0);
-    return `<button class="lv${open ? '' : ' locked'}" id="${m.el}" ${open ? '' : 'disabled'} aria-label="${m.title}${open ? '' : ' (kilitli)'}">
-      <span class="lvno">${i + 1}</span><span class="lvmo">${m.month}</span><span class="lvic">${open ? MAP_ICON[m.icon] : '<svg viewBox="0 0 40 40"><path d="M13 18v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#8a7a62" stroke-width="3.5"/><rect x="9" y="18" width="22" height="17" rx="4" fill="#b5a68a"/><circle cx="20" cy="26" r="2.6" fill="#5a4a36"/></svg>'}</span>
-      <b>${m.title}</b><span class="dur">${m.dur}</span>
-      <span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>
-      <span class="lvdesc">${open ? m.desc : `Açmak için ${MAP[i - 1].title} bölümünden en az 1 yıldız al.`}</span></button>`; }).join('');
-  overlay(`<div class="hd"><h2>Bağ Savunması</h2><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg></div>
-  <p>Kalecik'te dedenin bağı. Bu yıl bağa sen bakacaksın: önce izle, sonra doğru anda doğru araçla müdahale et.</p>
-  <div class="map">${nodes}</div>
-  <div class="mapft"><span id="offl"></span><span class="tot">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / 9</span>
+  const sr = siradaki(), acik = MAP.reduce((a, m, i) => levelOpen(i) ? i + 1 : a, 0);
+  const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = store.get(m.best, 0), cur = m === sr;
+    return `<button class="lv${open ? '' : ' locked'}${cur ? ' cur' : ''}${st ? ' ok' : ''}" id="${m.el}" style="left:${YOL[i][0]}%;top:${YOL[i][1]}%" ${open ? '' : 'disabled'} aria-label="${m.month}: ${m.title}${open ? `, ${st} yıldız` : ' (kilitli)'}">
+      <span class="lvic">${open ? MAP_ICON[m.icon] : KILIT}</span><span class="lvyz"><span class="lvmo">${m.month}</span><b>${m.title}</b>
+      ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${MAP[i - 1].title}</span>`}</span></button>`; }).join('');
+  overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
+  <div class="map">${yolCiz(acik)}${nodes}</div>
+  <div class="mapft"><span id="offl"></span>
   ${store.get('hk_in1', false) ? '<button class="lnk" id="storyAgain">Hikâyeyi baştan göster</button>' : ''}
-  ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Sezon öğreticisini tekrar oyna</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`);
+  ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Sezon öğreticisini oyna</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
   showOff();
   const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5 && !unlockAll()) { store.set('unlockAll', true); SFX.drum(); startScreen(); } };
   MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id); }; });
@@ -1295,18 +1509,66 @@ function startScreen() {
 }
 function nextOf(id) { const i = MAP.findIndex(m => m.id === id); return MAP[i + 1] || null; }
 function endButtons(id, win) {
-  const nx = nextOf(id), canNext = nx && (win || unlockAll()) && levelOpen(MAP.indexOf(nx));
-  return `<div class="row"><button class="btn" id="again">Tekrar oyna</button>${canNext ? `<button class="btn g" id="next">Sonraki: ${nx.title}</button>` : ''}<button class="btn g" id="menu">Bölümler</button></div>`;
+  const nx = nextOf(id), canNext = nx && (win || unlockAll()) && levelOpen(MAP.indexOf(nx)), ileri = canNext && win;
+  return `<div class="row"><button class="btn${ileri ? ' g' : ''}" id="again">Tekrar oyna</button>${canNext ? `<button class="btn${ileri ? '' : ' g'}" id="next" aria-label="Sonraki: ${nx.title}">Sonraki</button>` : ''}<button class="btn g" id="menu">Bölümler</button></div>`;
+}
+// ----- Sonuç ekranı -----
+// Sepet: 74 üzüm yeri, alttan yukarı dolar; dolan tane sayısı hasat yüzdesiyle orantılıdır.
+const SEPET = (() => {
+  const P = [], sat = [[166, 62], [152, 66], [138, 71], [124, 75], [110, 79], [96, 83], [82, 86], [68, 74], [55, 55], [43, 30]];
+  sat.forEach(([y, hw], k) => { const n = [7, 7, 8, 8, 9, 9, 9, 8, 6, 3][k]; for (let i = 0; i < n; i++) { const q = (i * 7 + k * 5) % 11; P.push([120 - hw + 2 * hw * i / (n - 1) + (q - 5) * 0.5, y + (q % 4) - 1.5, (i * 3 + k) % 4]); } });
+  return P;
+})();
+function sepet(hv) {
+  const n = Math.round(SEPET.length * clamp(hv, 0, 100) / 100), yan = (y, o) => 97 - (y - 78) * 0.29 + (o || 0);
+  const orgu = (y, h, faz) => { let o = ''; const w = yan(y + h / 2, 2), m = 12, a = 2 * w / m; for (let i = 0; i < m; i++) { const d = (i + faz) % 2; o += `<rect x="${(120 - w + i * a).toFixed(1)}" y="${y + (d ? 1.5 : 0)}" width="${(a + 1.5).toFixed(1)}" height="${h - (d ? 1.5 : 0)}" rx="${h / 2.2}" fill="${d ? '#a56b3d' : '#c98f58'}"/><path d="M${(120 - w + i * a + 4).toFixed(1)} ${y + 3.5}h${(a - 7).toFixed(1)}" stroke="#f0c592" stroke-opacity="${d ? 0.25 : 0.55}" stroke-width="1.6" stroke-linecap="round"/>`; } return o; };
+  return `<svg class="sepet" viewBox="0 0 240 190" role="img" aria-label="Hasat sepeti, yüzde ${hv} dolu"><defs>${[['#b58ad6', '#7a4a9e', '#43235c'], ['#a273c6', '#68408c', '#381c50'], ['#8f7fd0', '#574a94', '#2c2358'], ['#c98cc6', '#8a4584', '#4c1f4c']].map((c, i) => `<radialGradient id="uz${i}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')}</defs>
+    <ellipse cx="120" cy="181" rx="86" ry="7" fill="#000" opacity=".28"/><path d="M30 84C30-8 210-8 210 84" fill="none" stroke="#7d4c29" stroke-width="10"/><path d="M30 84C30-8 210-8 210 84" fill="none" stroke="#c98f58" stroke-width="5" stroke-dasharray="9 6"/>
+    <path d="M24 78h192l-26 88q-3 12-16 12H66q-13 0-16-12z" fill="#33211a"/><ellipse cx="120" cy="79" rx="96" ry="11" fill="#4a3022"/>
+    ${SEPET.slice(0, n).map(([x, y, r], i) => `<g class="uzm" style="--g:${(i * 1.05 / SEPET.length).toFixed(3)}s"><circle cx="${x.toFixed(1)}" cy="${y}" r="11" fill="url(#uz${r})"/><ellipse cx="${(x - 3.6).toFixed(1)}" cy="${y - 4}" rx="2.6" ry="1.8" fill="#fff" opacity=".5"/></g>`).join('')}
+    <g stroke="#8a5830" stroke-width="5" stroke-linecap="round">${[-72, -43, -14, 14, 43, 72].map(x => `<path d="M${120 + x * 1.18} 84L${120 + x * 0.92} 172"/>`).join('')}</g>${orgu(76, 13, 0)}${orgu(107, 10, 1)}${orgu(134, 10, 0)}${orgu(160, 17, 1)}
+    <path d="M196 74c10-14 26-12 32-3-9 1-13 5-15 12-6-4-11-7-17-9z" fill="#73974a"/><path d="M199 75c9-2 16-3 26-4" stroke="#4c6a2c" stroke-width="1.6" fill="none"/></svg>`;
+}
+const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Zararlı türü sahneye çıktıysa ve hiçbiri bağa ulaşmadıysa doğru.
+const durdu = tur => S.plan.slice(0, S.pi).some(e => e.type === tur) && !((S.lossBy || {})[tur]) && !S.pests.some(p => p.type === tur);
+// Bölümün bütün sonuç ekranı. o: { id, win, hv, stars, prev, title, alt, iyi, sonra, analiz }
+function sonuc(o) {
+  const { id, win, hv, stars, prev } = o, m = MAP.find(x => x.id === id), nx = nextOf(id), yeni = Math.max(0, stars - prev), gec = win ? 0 : clamp(Math.round(100 * S.gt / Math.max(1, S.plan[S.plan.length - 1].t)), 1, 99);
+  const odul = [];
+  if (yeni) odul.push(`<span class="odl">${STAR(true)}${yeni} yeni yıldız</span>`); else if (prev) odul.push(`<span class="odl s">En iyi sonucun: ${prev} yıldız</span>`);
+  if (nx && !unlockAll() && prev < 1 && stars >= 1) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="#e6bc68" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="3" fill="#e6bc68"/></svg>Yeni bölüm: ${nx.title}</span>`);
+  if (!win) odul.push(`<span class="odl s">Bölümün %${gec} kadarını geçtin</span>`);
+  const satir = (c, ic, b, t) => `<div class="krr ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><p><b>${b}</b>${t}</p></div>`;
+  overlay(`<div class="son" id="son"><div class="sonsol">${win ? `<div class="stars" aria-label="${stars} yıldız">${[1, 2, 3].map(i => `<span class="yl">${STAR(false)}${i <= stars ? `<span class="yd" style="--y:${i}">${STAR(true)}</span>` : ''}</span>`).join('')}</div>` : ''}${sepet(hv)}<p class="hsy"><b id="sonYuzde" data-son="${hv}">%${hv}</b> hasat</p></div>
+    <div class="sonsag"><div class="sonhd"><div><h2>${o.title}</h2><p>${o.alt || `${m.month} · ${m.title}`}</p></div><button class="lnk" id="anaAc" aria-expanded="false" aria-controls="analiz">Ayrıntılı analiz</button></div>
+    ${satir('iyi', '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>', 'En iyi kararın', o.iyi)}${satir('snr', '<path d="M12 21v-9M12 13C12 8 8 6 4 6c0 5 3 7 8 7zM12 11c0-4 3-7 8-7 0 5-3 7-8 7z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>', 'Bir dahaki sefere', o.sonra)}
+    ${odul.length ? `<div class="odul">${odul.join('')}</div>` : ''}${endQuote(id, win)}${endButtons(id, win)}</div></div>
+    <div class="analiz" id="analiz" hidden><div class="anahd"><h3>Ayrıntılı analiz</h3><button class="lnk" id="anaKap">Özete dön</button></div>${o.analiz}</div>`, 'snc');
+  wireEnd(id);
+  const kok = $('#son'), an = $('#analiz'), yz = $('#sonYuzde'), zs = [];
+  const bitir = () => { zs.forEach(clearTimeout); zs.length = 0; kok.classList.add('hzl'); yz.textContent = '%' + hv; };
+  const ac_ = on => { bitir(); kok.hidden = on; an.hidden = !on; $('#anaAc').setAttribute('aria-expanded', on); $('#card').scrollTop = 0; $(on ? '#anaKap' : '#anaAc').focus({ preventScroll: true }); };
+  $('#anaAc').onclick = () => ac_(true); $('#anaKap').onclick = () => ac_(false);
+  if (azHareket()) { bitir(); return; }
+  // Ses ve sayaç: 1,2 sn dolum, ardından yıldızlar; dokununca hemen son hâline gelir.
+  const sonra = (ms, f) => zs.push(setTimeout(() => { if (kok.isConnected) f(); }, ms)), N = 24;
+  yz.textContent = '%0'; if (hv > 0 && SFX.basket) SFX.basket();
+  for (let i = 1; i <= N; i++) sonra(i * 50, () => { const k = i / N; yz.textContent = '%' + Math.round(hv * (1 - (1 - k) * (1 - k))); if (i % 4 === 0 && SFX.count) SFX.count(); });
+  for (let i = 1; i <= stars; i++) sonra(1050 + i * 260, () => { if (SFX.star) SFX.star(i - 1); });
+  sonra(2300, bitir); sonra(60, () => { $('#ov').onclick = bitir; });
 }
 function wireEnd(id) {
   $('#again').onclick = () => { ac(); SFX.drum(); closeOv(); newState(id); };
   const n = $('#next'); if (n) n.onclick = () => { ac(); SFX.drum(); startLevel(nextOf(id).id); };
   $('#menu').onclick = () => { ac(); startScreen(); };
 }
+// Yanlış yoksa verilecek makul hedef.
+const hedef = (hv, stars, esik) => stars < 3 ? `3 yıldız için hasadı en az %${esik} ile bitir.` : hv < 100 ? 'Hedefi büyüt: hasadı hiç kayıpsız bitirmeyi dene.' : 'Aynı sonucu daha az araçla almayı dene.';
 function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); endScreen2(); }
 function endScreen3() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};
-  const stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > store.get('best3', 0)) store.set('best3', stars);
+  const prev = store.get('best3', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best3', stars);
   const r = x => Math.round(x);
   const worst = [['burn', burn], ['kul', lb.kulleme || 0], ['aph', lb.aphid || 0]].sort((x, y) => y[1] - x[1])[0];
   let lesson;
@@ -1315,19 +1577,21 @@ function endScreen3() {
   else if (worst[0] === 'kul' && (S.offHeat || 0) > 10 && burn < 3) lesson = `Sıcakta kükürdü kapalı tuttun: yanık olmadı ama külleme serbest kaldı (%${r(lb.kulleme)} kayıp). İkisini dengelemenin yolu, külleme makineye yaklaşınca kısa süre açıp sonra yeniden kapatmak.`;
   else if (worst[0] === 'kul') lesson = `En büyük kayıp küllemeden geldi (%${r(lb.kulleme)}). Ilık günlerde küllemenin geldiği her sıraya kükürt koy ve açık tut; sıcak bitince yeniden açmayı unutma.`;
   else lesson = `En büyük kayıp yaprak bitlerinden geldi (%${r(lb.aphid)}). Kükürt yaprak bitine işlemez; o sıralara uğur böceği koy.`;
-  overlay(`<h2>${!win ? 'Hasat kaybedildi' : stars === 3 ? 'Yazı kusursuz atlattın!' : 'Yaz atlatıldı'}</h2>
-  <p>${win ? `Bağ yazı %${hv} hasatla tamamladı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için bölüm kaybedildi.'}</p>
-  ${win ? `<div class="stars">${[1, 2, 3].map(i => STAR(i <= stars)).join('')}</div>` : ''}
+  const iyi = (S.offHeat || 0) > 10 && burn < 3 ? (burn ? 'Sıcakta kükürdü kapattın; yanık kaybı çok az kaldı.' : 'Sıcakta kükürdü kapattın, tek yaprak yanmadı.')
+    : durdu('kulleme') ? 'Külleme bağa hiç ulaşamadı: kükürt doğru sıralardaydı.' : durdu('aphid') ? 'Hiçbir yaprak biti bağa ulaşamadı.'
+    : S.killed ? `${S.killed} zararlıyı bağa ulaşmadan durdurdun.` : 'Sıcağın ve küllemenin nasıl geldiğini gördün; bu da bir sayım.';
+  const sonra = worst[1] < 3 ? (burn > 0 ? 'Sıcak dalga başlar başlamaz kükürdü kapat; o küçük yanık da olmaz.' : hedef(hv, stars, 88))
+    : worst[0] === 'burn' ? '32°C\'yi geçince kükürt makinelerine dokunup kapat.'
+    : worst[0] === 'kul' ? ((S.offHeat || 0) > 10 && burn < 3 ? 'Sıcakta külleme yaklaşırsa kükürdü kısa süre aç, sonra yeniden kapat.' : 'Ilık günlerde külleme gelen her sıraya kükürt koy ve açık tut.')
+    : 'Yaprak biti gelen sıralara uğur böceği koy; kükürt bite işlemez.';
+  sonuc({ id: 3, win, hv, stars, prev, title: !win ? 'Bu kez olmadı' : stars === 3 ? 'Yazı kusursuz atlattın!' : 'Yaz atlatıldı', alt: win ? '' : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<p>${win ? `Bağ yazı %${hv} hasatla tamamladı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için bölüm kaybedildi.'}</p>
   <div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>%${r(lb.kulleme || 0)}</b><span>külleme kaybı</span></div><div><b>%${r(burn)}</b><span>kükürt yanığı</span></div><div><b>%${r(lb.aphid || 0)}</b><span>yaprak biti kaybı</span></div></div>
   <div class="facts"><div>${lesson}</div>
-  <div><b>Gerçekte de böyle:</b> Külleme, mildiyöden farklı olarak yağmura ihtiyaç duymaz; ılık havada yayılır, çok sıcak günlerde gelişimi yavaşlar. Kükürt küllemeye karşı yaygın kullanılır, ama yaklaşık 30–32°C üstünde yapraklarda yanıklık yapabilir; bu yüzden sıcak saatlerde uygulanmaz.</div></div>
-  ${endQuote(3, win)}
-  ${endButtons(3, win)}`);
-  wireEnd(3);
+  <div><b>Gerçekte de böyle:</b> Külleme, mildiyöden farklı olarak yağmura ihtiyaç duymaz; ılık havada yayılır, çok sıcak günlerde gelişimi yavaşlar. Kükürt küllemeye karşı yaygın kullanılır, ama yaklaşık 30–32°C üstünde yapraklarda yanıklık yapabilir; bu yüzden sıcak saatlerde uygulanmaz.</div></div>` });
 }
 function endScreen1() {
   const f = S.flights[0] || { k: 0, per: null, larvae: 0, bt: 0, bored: 0 }, L = S.l1, hv = Math.max(0, Math.round(S.harvest));
-  const stars = hv >= 88 ? 3 : hv >= 80 ? 2 : 1; if (stars > store.get('best1', 0)) store.set('best1', stars); const fmt = x => x == null ? '–' : (x - L.t0).toFixed(0) + '. sn';
+  const prev = store.get('best1', 0), stars = hv >= 88 ? 3 : hv >= 80 ? 2 : 1; if (stars > prev) store.set('best1', stars); const fmt = x => x == null ? '–' : (x - L.t0).toFixed(0) + '. sn';
   const heavy = f.larvae >= 4;
   const tl = [
     ['Uçuşun yoğunluğunu öğrendin', L.thrAt != null ? `${fmt(L.thrAt)} · gece, tuzak eşiği aştı` : f.k ? `${fmt(L.morningAt)} · sabah (tuzaklar gece eşiği geçmedi)` : `${fmt(L.morningAt)} · sabah, salkıma bakınca`],
@@ -1343,38 +1607,51 @@ function endScreen1() {
   else if (heavy) lesson = L.thrAt != null ? 'Tuzaklar yoğun uçuşu gece haber verdi; Bt tırtıllar çıktığında hazırdı.' : 'Yoğun uçuşu tahmin edip erken hazırladın ve işe yaradı. Tuzak bu tahmini bilgiye çevirir.';
   else if (L.prepAt != null) lesson = `Hafif bir uçuştu (${f.larvae} yumurta). Bt'ye harcadığın ${CARDS.find(c => c.k === 'bt').cost} emek, yaprak bitlerine karşı daha çok işe yarardı. Eşiğin anlamı bu: az zararlıya ilaç, ilacın kendisinden pahalıya gelir.`;
   else lesson = `Hafif bir uçuştu (${f.larvae} yumurta) ve Bt'ye emek harcamadın. Doğru karar: birkaç tırtılın zararı ilaçtan ucuz.`;
-  overlay(`<h2>${stars === 3 ? 'İyi bir gece!' : stars === 2 ? 'Bağ kurtuldu' : 'Zor bir gece'}</h2>
-  <div class="stars">${[1, 2, 3].map(i => STAR(i <= stars)).join('')}</div>
+  const bit = S.lossPest || 0, tir = S.lossLarva || 0, per = f.per == null ? '' : f.per.toFixed(1).replace('.', ',');
+  const iyi = f.bt > 0 && f.bored === 0 ? (L.thrAt != null ? `Uçuşu tuzakla gece sezdin, Bt'yi tam zamanında kullandın.` : `Bt'yi tam zamanında püskürttün: ${f.bt} tırtıl taneye giremedi.`)
+    : f.bt > 0 ? `Bt ile ${f.bt} tırtılı taneye girmeden durdurdun.`
+    : !heavy && L.prepAt == null ? (f.k && f.per < THR ? 'Sayım eşiğin altındaydı ve Bt\'ye emek harcamadın.' : 'Yumurta azdı ve Bt\'ye emek harcamadın.')
+    : f.k ? `Uçuşu tuzakla saydın: tuzak başına ${per} erkek güve.` : durdu('aphid') ? 'Hiçbir yaprak biti bağa ulaşamadı.'
+    : S.killed ? `${S.killed} yaprak bitini bağa ulaşmadan durdurdun.` : 'Geceyi sonuna kadar izledin; artık güvenin nasıl geldiğini biliyorsun.';
+  const sonra = bit >= 8 && bit > tir ? 'Yaprak biti gelen sıralara uğur böceği için emek ayır.'
+    : L.btAt != null && f.bt === 0 && f.larvae > 0 ? 'Bt\'yi sarı halkaları görünce püskürt; yalnızca açıktaki tırtıla işler.'
+    : S.btSpoiled && L.btAt == null ? `Bt'yi biraz daha geç hazırla: karışım ${BT_LIFE} sn içinde bozuluyor.`
+    : heavy && L.prepAt == null ? (f.k ? 'Uçuş yoğunsa Bt\'yi daha gece bitmeden hazırlamaya başla.' : 'Bir feromon tuzağı kur; yoğun uçuşta Bt\'yi gece hazırlarsın.')
+    : heavy && L.firstOpen != null && L.prepAt + BT_PREP > L.firstOpen + 4 ? (!f.k ? 'Gece başlamadan feromon tuzağı kur; yoğun uçuşu erken öğrenirsin.' : L.thrAt == null || L.prepAt - L.thrAt < 3 ? 'Tuzakları farklı sıralara dağıt; eşiği daha erken görürsün.' : 'Eşik aşılır aşılmaz Bt\'yi hazırlamaya başla.')
+    : heavy && f.bored > 0 ? (L.btAt == null ? 'Hazır Bt\'yi tırtıllar çıkınca kullanmayı unutma.' : `${f.bored} tırtıl taneye girdi; Bt'yi sarı halkalar bitmeden püskürt.`)
+    : !heavy && L.prepAt != null && f.k && L.thrAt == null ? 'Sayım eşiğin altındaysa Bt yerine uğur böceğine emek ayır.'
+    : bit >= 4 ? 'Yaprak biti gelen sıralara uğur böceği için emek ayır.'
+    : !f.k ? 'Bir de tuzak kurarak dene: uçuşun yoğunluğunu gece öğrenirsin.' : hedef(hv, stars, 88);
+  sonuc({ id: 1, win: true, hv, stars, prev, title: stars === 3 ? 'İyi bir gece!' : stars === 2 ? 'Bağ kurtuldu' : 'Zor bir gece', iyi, sonra, analiz: `
   <div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>${f.k ? f.per.toFixed(1).replace('.', ',') : '–'}</b><span>tuzak başına erkek</span></div><div><b>${f.larvae}</b><span>yumurta</span></div><div><b>${f.bt}</b><span>Bt ile tırtıl</span></div><div><b>${f.bored}</b><span>taneye giren</span></div></div>
   <div class="facts"><div>${lesson}</div>
   <div><b>Kayıplar:</b> tırtıl %${Math.round(S.lossLarva || 0)}, yaprak biti %${Math.round(S.lossPest || 0)}.${(S.lossPest || 0) >= 8 ? ' Yaprak bitlerinin geldiği sıralara uğur böceği koymak için emek ayırmak gerekiyordu.' : ''}</div>
   <div>${tl.map(([a, b]) => `<b>${a}:</b> ${b}`).join('<br>')}</div>
-  <div><b>Gerçekte de böyle:</b> Feromon tuzakları erkek güveleri sayarak uçuşu erkenden haber verir. Bt tırtıl yiyerek aldığında etki eder; yumurtaya ve taneye girmiş tırtıla ulaşamaz.</div></div>
-  ${endQuote(1, true)}
-  ${endButtons(1, true)}`);
-  wireEnd(1);
+  <div><b>Gerçekte de böyle:</b> Feromon tuzakları erkek güveleri sayarak uçuşu erkenden haber verir. Bt tırtıl yiyerek aldığında etki eder; yumurtaya ve taneye girmiş tırtıla ulaşamaz.</div></div>` });
 }
 function endScreen2() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest));
   const stars = win ? (hv >= 90 && S.ilacUsed === 0 ? 3 : hv >= 90 ? 2 : 1) : 0;
   const best = store.get('best', 0); if (stars > best) store.set('best', stars);
-  overlay(`<h2>${win ? (stars === 3 ? 'Entegre mücadele ustası!' : 'Hasat kurtarıldı') : 'Hasat kaybedildi'}</h2>
-  <p>${win ? `Bağın sezonu %${hv} hasatla kapattı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için sezon kaybedildi.'}</p>
-  ${win ? `<div class="stars">${[1, 2, 3].map(i => STAR(i <= stars)).join('')}</div>` : ''}
+  const lb = S.lossBy || {}, tam = S.flights.find(f => f.k && f.bt > 0 && !f.bored), worst = [['larva', S.lossLarva || 0], ['aphid', lb.aphid || 0], ['mildew', lb.mildew || 0], ['moth', lb.moth || 0]].sort((x, y) => y[1] - x[1])[0];
+  const iyi = win && !S.ilacUsed ? 'Sezonu geniş spektrumlu ilaca hiç başvurmadan bitirdin.' : tam ? `Uçuşu tuzakla saydın, Bt'yi tam zamanında kullandın.`
+    : durdu('mildew') ? 'Mildiyö bağa hiç ulaşamadı.' : durdu('aphid') ? 'Hiçbir yaprak biti bağa ulaşamadı.' : S.larvaKilled ? `Bt ile ${S.larvaKilled} tırtılı taneye girmeden durdurdun.`
+    : S.caught ? `Tuzakların ${S.caught} güve yakaladı.` : S.killed ? `${S.killed} zararlıyı bağa ulaşmadan durdurdun.` : 'Zararlıların hangi sırayla geldiğini gördün; bu da bir sayım.';
+  const sonra = S.ilacUsed && (hv >= 90 || worst[1] < 3) ? 'İlaca uzanmadan dene; 3. yıldız ilaçsız sezon ister.' : worst[1] < 3 ? hedef(hv, stars, 90)
+    : worst[0] === 'aphid' ? 'Yaprak biti gelen sıralara uğur böceğini daha erken koy.' : worst[0] === 'mildew' ? 'Mildiyö yağmurla gelir; yağmurdan önce sıralara bordo bulamacı koy.'
+    : worst[0] === 'moth' ? 'Gündüz güvesi için o sıraya feromon tuzağı kur; uğur böceği yetişemez.' : S.flights.some(f => f.k) ? 'Eşik aşılınca Bt\'yi hemen hazırla, tırtıllar çıkınca püskürt.' : 'Geceden önce feromon tuzağı kur; Bt\'yi ne zaman hazırlayacağını söyler.';
+  sonuc({ id: 2, win, hv, stars, prev: best, title: win ? (stars === 3 ? 'Entegre mücadele ustası!' : 'Hasat kurtarıldı') : 'Bu kez olmadı', alt: win ? '' : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<p>${win ? `Bağın sezonu %${hv} hasatla kapattı.` : 'Bu senaryoda hasat %70\'in altına düştüğü için sezon kaybedildi.'}</p>
   <div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>${S.killed}</b><span>zararlı</span></div><div><b>${S.caught}</b><span>tuzağa düşen güve</span></div><div><b>${S.larvaKilled}</b><span>Bt ile tırtıl</span></div><div><b>${S.ilacUsed}</b><span>geniş spektrum ilaç</span></div></div>
   <div class="facts">${win && stars < 3 ? `<div>${S.ilacUsed ? `İlaç kullandığın için 3. yıldız gelmedi: <b>${S.killedGood}</b> faydalı böcek kolonisi öldü, sonradan gelen böceklerin canı <b>%${S.res * 30}</b> arttı, ürün kalıntısı <b>${S.residue}</b>.` : 'Hasat %90\'ın altında kaldı. Daha erken kompost kurmak ekonomiyi rahatlatır.'}</div>` : ''}
   ${S.flights.map((f, i) => `<div><b>${i + 1}. uçuş:</b> ${f.k ? `${f.k} tuzak, tuzak başına ${f.per.toFixed(1).replace('.', ',')} erkek kelebek (eşik ${THRs}).` : 'Tuzak yoktu, sayım yapılamadı.'} Salkımlara ${f.larvae} yumurta bırakıldı: Bt ile ölen ${f.bt}, taneye giren ${f.bored}.${f.bored > 2 && f.bored >= f.bt ? ' Bt\'yi tırtıllar çıkar çıkmaz kullan; yumurtaya ve tanedeki tırtıla işlemez.' : ''}</div>`).join('')}
   <div><b>Gerçekte de böyle:</b> Entegre Zararlı Yönetimi önce izlemeyi ve biyolojik mücadeleyi kullanır; kimyasal ilaçlama son çaredir.</div>
   <div><b>Feromon tuzakları</b> erkek güveleri çeker; bağlarda uçuşu izlemek için kullanılır. Yumurtayı dişiler bırakır, bu yüzden tuzak tek başına yumurtayı önlemez.</div>
-  <div><b>Bordo bulamacı</b> bakır ve kireçten oluşur, mildiyöye karşı koruyucu olarak kullanılır. Mildiyö nemli ve yağışlı havada yayılır.</div></div>
-  ${endQuote(2, win)}
-  ${endButtons(2, win)}`);
-  wireEnd(2);
+  <div><b>Bordo bulamacı</b> bakır ve kireçten oluşur, mildiyöye karşı koruyucu olarak kullanılır. Mildiyö nemli ve yağışlı havada yayılır.</div></div>` });
 }
 
 // ================= DÖNGÜ =================
 let last = performance.now(), LOWFX = false, slowT = 0, dtR = 0.016, fpsA = 60;
-function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (S && !S.paused && !document.hidden && real < 0.5) { slowT = real > 0.028 ? slowT + real : Math.max(0, slowT - real * 0.5); if (slowT > 3) { if (R3 && kaliteAyar() === 'oto' && R3.lowRes()) { slowT = 0; view3 = ''; } else LOWFX = true; } } if (S && !S.paused) { if (S.state === 'play') update(dt); else { S.t += dt; for (const pa of S.parts) { pa.x += pa.vx * dt; pa.y += pa.vy * dt; pa.vy += 200 * dt; pa.life -= dt; } S.parts = S.parts.filter(p => p.life > 0); } } refit(); dtR = dt; if (real < 0.5) fpsA += (1 / Math.max(real, 0.004) - fpsA) * 0.04; evre(dt); if (typeof ortamTick === 'function') ortamTick(dt); if (S) draw(); if (fpsShow) drawFps(); requestAnimationFrame(loop); }
+function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (S && !S.paused && !document.hidden && real < 0.5) { slowT = real > 0.028 ? slowT + real : Math.max(0, slowT - real * 0.5); if (slowT > 3) { if (R3 && kaliteAyar() === 'oto' && R3.lowRes()) { slowT = 0; view3 = ''; } else LOWFX = true; } } if (S && !S.paused) { if (S.state === 'play') update(dt); else { S.t += dt; for (const pa of S.parts) { pa.x += pa.vx * dt; pa.y += pa.vy * dt; pa.vy += 200 * dt; pa.life -= dt; } S.parts = S.parts.filter(p => p.life > 0); } } refit(); dtR = Math.min(real, 0.5); if (real < 0.5) fpsA += (1 / Math.max(real, 0.004) - fpsA) * 0.04; evre(dt); if (typeof ortamTick === 'function') ortamTick(dt); if (S) draw(); if (fpsShow) drawFps(); requestAnimationFrame(loop); }
 newState(); S.paused = true; startScreen(); requestAnimationFrame(loop); start3D();
 const fpsShow = /[?&]fps\b/.test(location.search);
 function drawFps() { const i = R3 ? R3.info() : null; g.font = '700 12px system-ui'; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(4, H - 22, 330, 18); g.fillStyle = '#fff'; g.fillText(`${Math.round(fpsA)} FPS · ${R3 ? '3B ' + R3.q + ' ×' + R3.pr.toFixed(2) + ' · ' + i.calls + ' çağrı · ' + Math.round(i.triangles / 1000) + 'b üçgen' : '2B'}`, 8, H - 9); }

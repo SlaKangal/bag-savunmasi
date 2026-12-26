@@ -92,11 +92,11 @@ export function init(canvas, C) {
       const wob = 0.15 + (vn(X * 2.2 + 7, Math.round(q) * 9 + 3, 4096) - 0.5) * 0.09 + (n2 - 0.5) * 0.03, endE = Math.min(X - 1.9, 11.25 + (vn(3, Z * 3 + 50, 4096) - 0.5) * 0.25 - X);
       let gr = inF || inV ? cl((wob - lip(q)) * 26 + 0.5, 0, 1) : 1; if (inF) gr = Math.max(gr, cl(0.5 - endE * 14, 0, 1)); if (inV) gr = Math.max(gr * 0.8, 0.12);
       const dk = inF ? cl(1 - (lip(q) - wob) * 7, 0, 1) * 0.2 : 0; // çimin toprağa düşen yumuşak kenar gölgesi
-      const cell = inF ? ((Math.floor(X - 2) + Math.floor(q)) & 1 ? 1.03 : 0.975) : 1, k = (0.93 + 0.1 * (n1 - 0.5) + 0.05 * (n2 - 0.5)) * cell * (1 - dk), so = inV ? [140, 98, 64] : [190, 134, 86], gk = 0.86 + 0.34 * n1 + 0.06 * n2, ga = [126, 156, 72], i = (y * w + x) * 4;
+      const cell = inF ? ((Math.floor(X - 2) + Math.floor(q)) & 1 ? 1.03 : 0.975) : 1, k = (0.93 + 0.1 * (n1 - 0.5) + 0.05 * (n2 - 0.5)) * cell * (1 - dk), so = inV ? [134, 92, 60] : [183, 124, 76], gk = 0.86 + 0.34 * n1 + 0.06 * n2, ga = [112, 148, 60], i = (y * w + x) * 4;
       for (let j = 0; j < 3; j++) d.data[i + j] = lerp(so[j] * k, ga[j] * gk, gr); d.data[i + 3] = 255; }
     g.putImageData(d, 0, 0); soilN.repeat.set((GX1 - GX0) / ZS, (GZ1 - GZ0) / ZS); soilN.offset.set(0, -(GZ1 / ZS) % 1);
     groundM = new T.MeshStandardMaterial({ map: tex(c, true), normalMap: soilN, normalScale: new T.Vector2(0.55, 0.55), roughness: 0.95 });
-    const geo = new T.PlaneGeometry(GX1 - GX0, GZ1 - GZ0, touch ? 120 : 200, 190); geo.rotateX(-Math.PI / 2); geo.translate((GX0 + GX1) / 2, 0, (GZ0 + GZ1) / 2); const a = geo.attributes.position; for (let i = 0; i < a.count; i++) a.setY(i, hgt(a.getX(i), a.getZ(i))); geo.computeVertexNormals();
+    const geo = new T.PlaneGeometry(GX1 - GX0, GZ1 - GZ0, touch ? 90 : 200, touch ? 140 : 190); geo.rotateX(-Math.PI / 2); geo.translate((GX0 + GX1) / 2, 0, (GZ0 + GZ1) / 2); const a = geo.attributes.position; for (let i = 0; i < a.count; i++) a.setY(i, hgt(a.getX(i), a.getZ(i))); geo.computeVertexNormals();
     const m = new T.Mesh(geo, groundM); m.receiveShadow = true; scene.add(m); }
 
   // ---------- ufuk: gökyüzü, tepeler, köy, Kalecik kalesi ----------
@@ -153,7 +153,7 @@ export function init(canvas, C) {
   // sağdaki çalılık: zararlılar buradan gelir
   for (let i = 0; i < (touch ? 760 : 1050); i++) { const b = Math.floor(rnd() * 10), bz = -0.3 + b * 0.92, a = rnd() * 6.28, e = Math.acos(rr(0, 1)), R0 = 0.62 + 0.12 * Math.sin(b * 2.1); far.push(leafAt(12.45 + 0.35 * Math.sin(b * 1.7) + Math.cos(a) * Math.sin(e) * R0, 0.04 + Math.cos(e) * R0 * 1.05, bz + Math.sin(a) * Math.sin(e) * R0, rr(0.19, 0.32), 0.4)); }
   for (let i = far.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [far[i], far[j]] = [far[j], far[i]]; } // kalite düşünce sondan eşit seyrelir
-  const nRow = leaves.length, leafM = inst(leafGeo, leafMat, leaves.concat(far), true), bMesh = inst(sph(1, 12, 9), berryM, berries, true), bM0 = berries.map(b => b[0]), bCol = berries.map(b => new T.Color(b[1])), lCol = leaves.map(l => new T.Color(l[1])), lRnd = leaves.map(() => rnd()), ZERO = new T.Matrix4().makeScale(0, 0, 0);
+  const nRow = leaves.length, leafM = inst(leafGeo, leafMat, leaves.concat(far), true), bMesh = inst(touch ? sph(1, 9, 6) : sph(1, 12, 9), berryM, berries, true), bM0 = berries.map(b => b[0]), bCol = berries.map(b => new T.Color(b[1])), lCol = leaves.map(l => new T.Color(l[1])), lRnd = leaves.map(() => rnd()), ZERO = new T.Matrix4().makeScale(0, 0, 0);
   const add = (geo, mat) => { const m = new T.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; scene.add(m); return m; };
   add(merge(vineGeo), bark); add(merge(stakes), wood); add(merge(wires), metal);
   // taş duvar
@@ -250,7 +250,7 @@ export function init(canvas, C) {
   let TH2; { const al = R.getContext().getContextAttributes().alpha; const bg = scene.background; TH2 = al ? thumbs() : thumbs(); scene.background = bg; }
 
   // ---------- kare çizimi ----------
-  const L = { gun: { sun: '#ffedcf', i: 3.1, h: '#d9eaff', g: '#a07a50', hi: 1.35, env: 0.5, top: '#6db3e6', bot: '#e8f1dc', pano: '#ffffff', pos: [0.5, 10, -1.2] }, sicak: { sun: '#ffd9a0', i: 3.6, h: '#ffeccc', g: '#b07a44', hi: 1.3, env: 0.5, top: '#7fb7dc', bot: '#fbe3b0', pano: '#fff0d2', pos: [2.5, 11, -0.5] },
+  const L = { gun: { sun: '#ffe9c4', i: 2.75, h: '#d9eaff', g: '#a07a50', hi: 1.35, env: 0.5, top: '#6db3e6', bot: '#e8f1dc', pano: '#ffffff', pos: [0.5, 10, -1.2] }, sicak: { sun: '#ffd9a0', i: 3.6, h: '#ffeccc', g: '#b07a44', hi: 1.3, env: 0.5, top: '#7fb7dc', bot: '#fbe3b0', pano: '#fff0d2', pos: [2.5, 11, -0.5] },
     aksam: { sun: '#ff9e4f', i: 3.0, h: '#d9a9b8', g: '#8a5238', hi: 1.05, env: 0.38, top: '#5a5fa3', bot: '#ffb46c', pano: '#ffb88a', pos: [-6.5, 4.6, 0.2] }, gece: { sun: '#a9bcff', i: 1.5, h: '#6d7ad6', g: '#4a3a6e', hi: 1.15, env: 0.16, top: '#131b45', bot: '#40508f', pano: '#3d4c8c', pos: [11, 9.5, -1.5] },
     safak: { sun: '#ffc79a', i: 2.5, h: '#e6cfe4', g: '#9a6a50', hi: 1.15, env: 0.4, top: '#86a9dc', bot: '#ffd0b8', pano: '#ffd9c8', pos: [13, 5, 0.5] }, yagmur: { sun: '#c6d2de', i: 1.25, h: '#b7c5d2', g: '#5e5648', hi: 1.45, env: 0.36, top: '#73838f', bot: '#b6c2c6', pano: '#a5b4ba', pos: [1, 11, 1] } };
   for (const k in L) for (const q of ['sun', 'h', 'g', 'top', 'bot', 'pano']) L[k][q] = new T.Color(L[k][q]);
@@ -302,7 +302,7 @@ export function init(canvas, C) {
   }
   // ---------- kalite: dusuk | orta | yuksek ----------
   let q0 = 'orta', cap = 2; const nLeaf = leaves.length + far.length;
-  function quality(q) { q0 = q; const dpr = devicePixelRatio || 1; cap = q === 'dusuk' ? 1 : q === 'orta' ? 1.5 : 2; pr = Math.min(dpr, cap); const sz = q === 'yuksek' ? 2048 : q === 'orta' ? 1536 : 1024; if (sun.shadow.mapSize.x !== sz) { sun.shadow.mapSize.set(sz, sz); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } leafM.count = nRow + Math.floor(far.length * (q === 'dusuk' ? 0.5 : q === 'orta' ? 0.8 : 1)); grassI.count = Math.floor(grassN * (q === 'dusuk' ? 0.45 : q === 'orta' ? 0.75 : 1)); sun.castShadow = true; sun.shadow.radius = q === 'yuksek' ? 4 : 3; }
+  function quality(q) { q0 = q; const dpr = devicePixelRatio || 1; cap = q === 'dusuk' ? 1 : q === 'orta' ? 1.5 : 2; pr = Math.min(dpr, cap); const sz = q === 'yuksek' ? 2048 : q === 'orta' ? 1536 : 1024; if (sun.shadow.mapSize.x !== sz) { sun.shadow.mapSize.set(sz, sz); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } bMesh.castShadow = q !== 'dusuk'; leafM.count = nRow + Math.floor(far.length * (q === 'dusuk' ? 0.5 : q === 'orta' ? 0.8 : 1)); grassI.count = Math.floor(grassN * (q === 'dusuk' ? 0.45 : q === 'orta' ? 0.75 : 1)); sun.castShadow = true; sun.shadow.radius = q === 'yuksek' ? 4 : 3; }
   return { render, resize, proj, toField, tokP, vineP, thumbs: TH2, wx, wz, zRow, quality, get q() { return q0; }, get pr() { return pr; }, intro() { cine = calm ? 0 : 1; winK = 0; cam.position.copy(camP); cam.lookAt(5.7, 0, 3); },
     lowRes() { if (pr > 0.9) { pr = Math.max(0.85, pr * 0.8); return true; } if (q0 !== 'dusuk') { const k = pr; quality('dusuk'); pr = Math.min(pr, k); return true; } return false; }, info: () => ({ calls: R.info.render.calls, triangles: R.info.render.triangles, nLeaf }) };
 }

@@ -18,7 +18,7 @@ async def main():
             box = await pg.evaluate("()=>{const r=document.getElementById('cv').getBoundingClientRect();return [r.left,r.top,r.width/960]}")
             tap = lambda x, y: pg.touchscreen.tap(box[0] + x * box[2], box[1] + y * box[2])
             n = 0
-            for step in range(12):
+            for step in range(7):
                 st = await pg.evaluate("()=>{ const B=window.__b,S=B.S; const tk=S.tokens.filter(t=>!t.fly&&t.y>=t.ty).map(t=>B.R3.proj(...B.R3.tokP(t))); return {e:S.emek,gt:Math.round(S.gt),tk,cd:S.cd,st:S.state,h:Math.round(S.harvest)}; }")
                 if st['st'] != 'play': break
                 for q in st['tk']: await tap(q['x'], q['y'])

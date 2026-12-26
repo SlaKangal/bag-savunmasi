@@ -85,3 +85,10 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - Test: `python3 tests/uc.py <klasör> mob|pc [--oyna]`.
 
 - `skyEarly` (bölüm ayarı): ilk `until` saniyede gökten yaprak `every` saniyede bir düşer.
+
+## Sanat yönü, ses ve ayarlar (Aralık 2026 brifi)
+- Gün evreleri `evre()` içinde hesaplanır (`S.dusk`, `S.dawn`); yalnızca görüntü ve sesi etkiler, kuralları değiştirmez.
+- `src/js/12-ortam.js`: ortam sesi ve müzik, dosyasız üretilir. Ayarlar: `sesAyar/sesKur('efekt'|'ortam'|'muzik')`.
+- Kalite: `kaliteKur('oto'|'dusuk'|'orta'|'yuksek')`. Oto, orta ile başlar; akıcılık düşerse çözünürlüğü, sonra ayrıntıyı azaltır. Adrese `?fps` eklenince ölçülen kare hızı görünür.
+- `gorunumKur('3b'|'2b')` oyunu yenilemeden görünüm değiştirir.
+- Testler: `tests/ayar.py`, `tests/ses.py`, `tests/ekranlar.py <klasör> 844x390`, `tests/esdeger.py` (sesler artık Math.random tüketmediği için eski sürümle tohum eşliği yalnızca eski ses dosyasıyla kurulur).

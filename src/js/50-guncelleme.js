@@ -91,7 +91,7 @@ function thrAlert() {
   if (S.thrWarned === S.flights.length || !S.avail.includes('bt') || S.btReady || S.btPrep != null || (S.level === 2 && S.tut < 99)) return;
   const k = S.units.filter(u => u.k === 'trap').length; if (!k || S.nightCount / k < THR) return;
   S.thrWarned = S.flights.length; S.thrTip = true; S.tutPulse = cardRect(slotOf('bt'));
-  showTip(`Eşik aşıldı: tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek güve! Tırtıllar gelecek. Bt'yi şimdi hazırla, hazırlanması ${BT_PREP} sn sürer.`, 'low');
+  showTip(`Eşik aşıldı: tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek güve. Bt'yi şimdi hazırla, ${BT_PREP} sn sürer!`, 'low');
   tone(880, 0.12, 'square', 0.06); tone(1175, 0.16, 'square', 0.06, 0.13);
 }
 function level1Tick() {
@@ -99,12 +99,12 @@ function level1Tick() {
   if (L.infoAt == null && S.nightOn && S.nightCount > 0) L.infoAt = S.gt;
   if (L.thrAt == null && S.nightOn && traps && S.nightCount / traps >= THR) L.thrAt = S.gt;
   if (L.morningAt == null && S.flights.length) L.morningAt = S.gt;
-  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('trap')); showTip('Bu gece salkım güvesi uçacak ve karanlıkta göremeyeceksin. Feromon tuzağı erkek güveleri sayar. Yaprak bitlerine de uğur böceği lazım: emeğini bölüştür.', 'low'); }
+  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('trap')); showTip('Hava kararmadan bir feromon tuzağı kur: gece uçan güveleri o sayacak.', 'low'); }
   if (L.step === 1 && !S.nightOn && traps >= 2) { const e = S.plan.find(e => e.ev === 'night'); if (e && e.t > S.gt + 2.5 && S.plan.indexOf(e) >= S.pi) e.t = S.gt + 2.5; }
-  if (L.step === 1 && S.nightOn) { L.step = 2; S.tutPulse = cardRect(slotOf('bt')); showTip(traps ? 'Tuzaklar sayıyor (üstteki sayaç). Uçuş yoğunsa Bt\'yi hazırlamaya başla: hazırlanması 20 sn sürer, hazır karışım 15 sn içinde kullanılmalı.' : 'Tuzak yok: gece hiçbir şey göremiyorsun. Sabah salkımlara bakıp karar vereceksin. Bt\'nin hazırlanması 20 sn sürer.', 'low'); }
+  if (L.step === 1 && S.nightOn) { L.step = 2; S.tutPulse = cardRect(slotOf('bt')); showTip(traps ? 'Tuzaklar sayıyor. Sayı eşiği geçerse Bt\'yi hemen hazırla (20 sn sürer).' : 'Tuzak yok, gece kaç güve uçtuğunu bilemezsin. Kararı sabaha kaldı.', 'low'); }
   if (L.step === 2 && !S.nightOn && S.flights.length && S.banner && tip.classList.contains('on')) hideTip();
-  if (L.step === 2 && !S.nightOn && S.flights.length && !S.banner) { L.step = 3; S.tutPulse = cardRect(slotOf('bt')); showTip('Yumurtaya ilaç işlemez. Tırtıllar çıkınca hazır Bt\'yi seç ve bağa (soldaki asmalara) dokun.', 'low'); setTimeout(() => { if (S.l1 === L && L.step === 3) hideTip(); }, 6000); }
-  if (L.step === 3 && L.firstOpen != null) { L.step = 4; showTip(S.btReady ? 'Şimdi! Tırtıllar açıkta. Sarı halka bitince taneye girerler.' : S.btPrep != null ? 'Tırtıllar açıkta ama Bt henüz hazır değil. Hazır olur olmaz kullan.' : 'Tırtıllar açıkta. Bt hazırlamadıysan artık geç kalabilirsin.', 'low'); }
+  if (L.step === 2 && !S.nightOn && S.flights.length && !S.banner) { L.step = 3; S.tutPulse = cardRect(slotOf('bt')); showTip('Bt yumurtaya işlemez. Tırtıllar çıkınca Bt\'yi seç, bağa dokun.', 'low'); setTimeout(() => { if (S.l1 === L && L.step === 3) hideTip(); }, 6000); }
+  if (L.step === 3 && L.firstOpen != null) { L.step = 4; showTip(S.btReady ? 'Şimdi! Bt\'yi seç ve bağa dokun. Halka bitince taneye girerler.' : S.btPrep != null ? 'Tırtıllar açıkta. Bt hazır olur olmaz bağa uygula.' : S.larvae.length < 4 ? 'Yalnızca birkaç tırtıl var. Bt\'ye emek harcamamak da doğru bir karar.' : 'Tırtıllar açıkta ama Bt hazırlanmadı. Taneye girmek üzereler.', 'low'); }
   if (L.step === 4 && (L.btAt != null || !S.larvae.some(l => l.st === 'open'))) { L.step = 5; hideTip(); }
   if (L.step >= 3 && L.endAt == null && S.hatchAt == null && !S.larvae.some(l => l.st === 'egg' || l.st === 'open') && S.pi >= S.plan.length && !S.pests.length) L.endAt = S.gt + 4;
   if (L.endAt != null && S.gt >= L.endAt && S.state === 'play') {
@@ -115,9 +115,9 @@ function level1Tick() {
 function level3Tick() {
   const L = S.l3 || (S.l3 = { step: 0 }), kk = S.units.filter(u => u.k === 'kukurt');
   if (S.temp >= 32 && kk.some(u => u.off)) S.offHeat = (S.offHeat || 0) + 1 / 60;
-  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('kukurt')); showTip('Külleme ılık ve kuru havada yayılır. Kükürt makinesini küllemenin geldiği sıralara koy; önündeki 3 karede küllemeyi yok eder.', 'low'); }
+  if (L.step === 0) { L.step = 1; S.tutPulse = cardRect(slotOf('kukurt')); showTip('Külleme gelen sıraya kükürt koy: önündeki 3 kareyi temizler.', 'low'); }
   if (L.step === 1 && kk.length) { L.step = 2; S.tutPulse = null; setTimeout(() => { if (S.l3 === L && L.step === 2) hideTip(); }, 3500); }
-  if (L.step <= 2 && S.temp >= 32) { L.step = 3; showTip('32°C üstünde kükürt her atışta yaprağı yakar; külleme ise ancak 35°C\'de yavaşlar. Makineye dokunarak kapatıp açabilirsin: yanığı mı, küllemenin yaklaşmasını mı göze alacaksın?', 'low'); setTimeout(() => { if (S.l3 === L && L.step === 3) hideTip(); }, 7000); }
+  if (L.step <= 2 && S.temp >= 32) { L.step = 3; showTip('32°C üstünde kükürt yaprağı yakar. Makineye dokunup kapat, gerekince aç.', 'low'); setTimeout(() => { if (S.l3 === L && L.step === 3) hideTip(); }, 7000); }
   if (L.step === 3 && S.temp >= 32 && kk.length && kk.some(u => u.off)) { L.step = 4; hideTip(); }
   if (L.step >= 3 && L.step < 5 && S.temp < 32) { L.step = 5; if (kk.some(u => u.off)) showTip('Hava serinledi. Kapalı kükürt makinelerine dokunup yeniden aç.', 'low'); }
   if (L.step === 5 && !kk.some(u => u.off) && tip.classList.contains('on')) { L.step = 6; hideTip(); }
