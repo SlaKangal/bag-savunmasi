@@ -3,7 +3,10 @@ const BG = document.createElement('canvas'); BG.width = W * 2; BG.height = H * 2
 const LIGHT = document.createElement('canvas'); LIGHT.width = W; LIGHT.height = H;
 const VG = document.createElement('canvas'); VG.width = W; VG.height = H;
 const BGS = document.createElement('canvas'); BGS.width = W * 2; BGS.height = H * 2;
-if (document.fonts) document.fonts.ready.then(() => { for (const k in SPC) if (/^(card|p_)/.test(k)) delete SPC[k]; });
+// Yazı tipi sayfayı bekletmeden sonradan yüklenir; gelince yazılı çizimler yenilenir. İnternetsizken yedek yazı tipi kullanılır.
+const fontRedraw = () => { for (const k in SPC) if (/^(card|p_)/.test(k)) delete SPC[k]; };
+window.__fontCss = () => { if (document.fonts) Promise.all([500, 700, 800].map(w => document.fonts.load(w + ' 16px "Baloo 2"', 'Bağ ışığı'))).then(fontRedraw, () => {}); };
+if (document.fonts) { document.fonts.ready.then(fontRedraw); window.__fontCss(); }
 function buildBG() {
   const b = BG.getContext('2d'); b.scale(2, 2); RS = 7;
   b.fillStyle = lg(0, 0, 0, Y0 + 10, ['#6fc0ea', '#bfe7f3', '#ffe6b0'], b); b.fillRect(0, 0, W, Y0 + 10);

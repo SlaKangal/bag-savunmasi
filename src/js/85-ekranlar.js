@@ -14,6 +14,9 @@ const MAP_ICON = {
 };
 const unlockAll = () => store.get('unlockAll', false) || /[?&]hepsi\b/.test(location.search);
 function levelOpen(i) { return i === 0 || unlockAll() || store.get(MAP[i - 1].best, 0) >= 1; }
+const swOk = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window;
+let offState = swOk ? 'bekle' : '';
+function showOff() { const e = $('#offl'); if (e) { e.textContent = offState === 'hazir' ? '✓ İnternetsiz oynamaya hazır' : offState === 'bekle' ? 'İnternetsiz oyun için kaydediliyor…' : offState === 'hata' ? 'İnternetsiz kayıt yapılamadı' : ''; } }
 function startScreen() {
   const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = store.get(m.best, 0);
     return `<button class="lv${open ? '' : ' locked'}" id="${m.el}" ${open ? '' : 'disabled'} aria-label="${m.title}${open ? '' : ' (kilitli)'}">
@@ -24,9 +27,10 @@ function startScreen() {
   overlay(`<div class="hd"><h2>Bağ Savunması</h2><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg></div>
   <p>Kalecik'te dedenin bağı. Bu yıl bağa sen bakacaksın: önce izle, sonra doğru anda doğru araçla müdahale et.</p>
   <div class="map">${nodes}</div>
-  <div class="mapft"><span class="tot">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / 9</span>
+  <div class="mapft"><span id="offl"></span><span class="tot">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / 9</span>
   ${store.get('hk_in1', false) ? '<button class="lnk" id="storyAgain">Hikâyeyi baştan göster</button>' : ''}
   ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Sezon öğreticisini tekrar oyna</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`);
+  showOff();
   const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5 && !unlockAll()) { store.set('unlockAll', true); SFX.drum(); startScreen(); } };
   MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id); }; });
   const sa = $('#storyAgain'); if (sa) sa.onclick = () => { resetStory(); SFX.drum(); startScreen(); };

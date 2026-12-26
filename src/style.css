@@ -77,3 +77,4 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 body.ovon #tip{visibility:hidden}
 #tipF{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid #c9a86a}#tipF svg{width:100%;height:100%;display:block}
 @media (max-height:500px){#tipF{width:30px;height:30px}}
+#offl{font-size:13px;font-weight:700;color:#3c6a1d}#offl:empty{display:none}

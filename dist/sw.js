@@ -1,12 +1,30 @@
 // Çevrimdışı oynamak için önbellek. Sürüm derlemede değişir; yeni sürüm gelince eski önbellek silinir.
-const V = 'bag-bd1d070b60';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+const V = 'bag-711f045347', FONTS = 'bag-yazi';
+const CORE = ['./', './index.html'];
+const EXTRA = ['./manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];
+const WAIT = 2500; // ağ bu sürede yanıt vermezse kayıtlı kopya açılır (iPhone'da istek askıda kalabiliyor)
+const fresh = u => new Request(u, { cache: 'reload' });
+self.addEventListener('install', e => {
+  // Oyunun kendisi mutlaka kaydedilmeli; bir ikon inemezse kurulum bozulmasın.
+  e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(fresh)).then(() => Promise.all(EXTRA.map(u => c.add(fresh(u)).catch(() => {}))))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('bag-') && k !== V && k !== FONTS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+const saved = r => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('./index.html') : undefined));
+async function game(e) {
+  const r = e.request, hit = await saved(r);
+  if (hit && self.navigator.onLine === false) return hit;
+  const net = fetch(r).then(res => { if (res.ok && !res.redirected) { const cp = res.clone(); e.waitUntil(caches.open(V).then(c => c.put(r, cp)).catch(() => {})); } return res; });
+  if (!hit) return net;
+  const late = new Promise(ok => setTimeout(() => ok(hit), WAIT));
+  return Promise.race([net.then(res => res.ok ? res : hit, () => hit), late]);
+}
+async function font(e) {
+  const r = e.request, hit = await caches.match(r); if (hit) return hit;
+  try { const res = await fetch(r); const cp = res.clone(); e.waitUntil(caches.open(FONTS).then(c => c.put(r, cp)).catch(() => {})); return res; } catch (x) { return Response.error(); }
+}
 self.addEventListener('fetch', e => {
-  const r = e.request; if (r.method !== 'GET') return;
-  const u = new URL(r.url);
-  // Oyun dosyaları: önce ağ (yeni sürüm hemen gelsin), ağ yoksa önbellek. Yazı tipleri: önce önbellek.
-  if (u.origin === location.origin) e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; }).catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || caches.match('./index.html'))));
-  else if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })));
+  if (e.request.method !== 'GET') return;
+  const u = new URL(e.request.url);
+  if (u.origin === location.origin) e.respondWith(game(e));
+  else if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(font(e));
 });

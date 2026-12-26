@@ -1,8 +1,17 @@
 # PWA: manifest ve ikonlar yüklenir, servis çalışanı kurulur, ağ kesilince oyun yine açılır.
-import asyncio, subprocess, time, json
+import asyncio, time, os, threading, http.server, functools
 from playwright.async_api import async_playwright
 async def main():
-    srv = subprocess.Popen(['python3', '-m', 'http.server', '8765', '-d', 'dist'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(0.8)
+    # Sunucu kipleri: ok = normal, asili = yanıt vermez (iPhone'daki askıda kalma), hata = 500
+    st = {'m': 'ok'}
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def do_GET(self):
+            if st['m'] == 'asili': time.sleep(12); return
+            if st['m'] == 'hata': self.send_error(500); return
+            super().do_GET()
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8765), functools.partial(H, directory='dist')); srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
@@ -16,6 +25,12 @@ async def main():
             await pg.wait_for_timeout(800); await ctx.set_offline(True); await pg.reload(); await pg.wait_for_timeout(800)
             off = await pg.evaluate("()=>!!document.querySelector('#l1') && typeof window.__b === 'object'"); print('PASS' if off else 'FAIL', 'ağ kesikken açıldı')
             await pg.click('#l1'); await pg.wait_for_timeout(300); pl = await pg.evaluate("()=>window.__b.S.level===1"); print('PASS' if pl else 'FAIL', 'çevrimdışı bölüm başladı')
+            await ctx.set_offline(False)
+            for m, ad in [('asili', 'ağ askıdayken açılış'), ('hata', 'sunucu hata verirken açılış')]:
+                st['m'] = m; t0 = time.time(); await pg.goto('http://localhost:8765/', wait_until='domcontentloaded'); dt = time.time() - t0
+                ok = await pg.evaluate("()=>typeof window.__b === 'object'"); print('PASS' if ok and dt < 5 else 'FAIL', ad, f'{dt:.1f} sn')
+            st['m'] = 'ok'; await pg.goto('http://localhost:8765/'); await pg.wait_for_timeout(600)
+            tx = await pg.inner_text('#offl'); print('PASS' if 'hazır' in tx else 'FAIL', 'hazır yazısı:', tx); await pg.screenshot(path='/tmp/s/off.png')
             print('hatalar', errs); await b.close()
-    finally: srv.terminate()
+    finally: srv.shutdown()
 asyncio.run(main())
