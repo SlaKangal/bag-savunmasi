@@ -1,10 +1,10 @@
 {
   "1": {
     "name": "İlk gece",
-    "emek": 150,
+    "emek": 200,
     "skyStart": 6,
     "sky": {
-      "default": 10
+      "default": 6
     },
     "hatchDelay": 8,
     "cards": [
@@ -224,7 +224,8 @@
   },
   "3": {
     "name": "Yaz sıcağı",
-    "emek": 125,
+    "emek": 150,
+    "skyEarly": { "until": 45, "every": 6 },
     "skyStart": 4,
     "sky": {
       "default": 10

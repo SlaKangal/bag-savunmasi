@@ -35,7 +35,7 @@ function update(dt) {
   }
   S.larvae = S.larvae.filter(l => l.st !== 'done' && l.st !== 'dead');
   // gökten emek
-  S.skyT -= dt; if (S.skyT <= 0) { const sk = LEVELS[S.level].sky; S.skyT = (S.level === 1 ? window.__l1sky : window.__sky2) || sk[S.weather] || sk.default; const x = X0 + 40 + Math.random() * (CW * COLS - 80); S.tokens.push({ x, y: -20, ty: Y0 + 40 + Math.random() * (CH * ROWS - 80), v: 25, life: window.__tl || 12, sky: true }); }
+  S.skyT -= dt; if (S.skyT <= 0) { const sk = LEVELS[S.level].sky; S.skyT = (S.level === 1 ? window.__l1sky : window.__sky2) || (LEVELS[S.level].skyEarly && S.gt < LEVELS[S.level].skyEarly.until ? LEVELS[S.level].skyEarly.every : 0) || sk[S.weather] || sk.default; const x = X0 + 40 + Math.random() * (CW * COLS - 80); S.tokens.push({ x, y: -20, ty: Y0 + 40 + Math.random() * (CH * ROWS - 80), v: 25, life: window.__tl || 12, sky: true }); }
   for (const tk of S.tokens) { if (tk.y < tk.ty) tk.y = Math.min(tk.ty, tk.y + 70 * dt); else tk.life -= dt; if (tk.fly) { tk.x += (60 - tk.x) * dt * 6; tk.y += (40 - tk.y) * dt * 6; if (Math.abs(tk.x - 60) < 8) { tk.dead = true; } } }
   S.tokens = S.tokens.filter(t => !t.dead && t.life > 0);
   // birimler
@@ -144,7 +144,7 @@ function morning() {
 function larvaPos(l) { return { x: 76 + [-34, 14, 42][l.slot] + l.ox * 5, y: rowY(l.r) - 2 + l.oy * 14 }; }
 function larvaDmg(l, a) { S.lossLarva = (S.lossLarva || 0) + a; S.harvest -= a; S.rowDmg[l.r] += a; l.acc += a; if (l.acc >= 1) { l.acc -= 1; const p = larvaPos(l); S.fx.push({ x: Math.max(60, p.x), y: p.y - 26, t: 1, text: '-1% hasat', c: '#b0452f' }); } }
 function prepBt() {
-  const cost = CARDS.find(c => c.k === 'bt').cost; if (S.btReady || S.btPrep != null) return false; if (S.emek < cost) { SFX.no(); return false; }
+  const cost = CARDS.find(c => c.k === 'bt').cost; if (S.btReady || S.btPrep != null) return false; if (S.emek < cost) { why(CARDS.find(c => c.k === 'bt')); return false; }
   S.emek -= cost; S.btPrep = BT_PREP; S.btPrepAt = S.gt; if (S.l1 && S.l1.prepAt == null) S.l1.prepAt = S.gt; S.sel = null;
   S.fx.push({ x: 120 + 4 * 75 + 35, y: 112, t: 1.6, text: `Bt hazırlanıyor (${BT_PREP} sn)`, c: '#2f7a4c' }); SFX.plant(); return true;
 }

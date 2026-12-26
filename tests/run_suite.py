@@ -4,7 +4,12 @@ import asyncio, sys, os, json
 from playwright.async_api import async_playwright
 
 SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'dist', 'index.html'))
-URL = 'file://' + SRC
+# Dosyadan açınca Chrome localStorage'ı yenilemede bazen yitiriyor; bu yüzden telefondaki gibi sunucudan açılır. ?2b: hızlı 2B görünüm.
+import threading, http.server, functools
+class _H(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+_srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(_H, directory=os.path.dirname(SRC))); threading.Thread(target=_srv.serve_forever, daemon=True).start()
+URL = f'http://localhost:{_srv.server_port}/{os.path.basename(SRC)}?2b'
 RES = []
 HUMAN_MS = 120
 def rep(name, ok, why=''):
@@ -40,7 +45,7 @@ async def wait_end(pg, timeout=4000):
 async def main():
     async with async_playwright() as p:
         br = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        ctx = await br.new_context(viewport={'width': 1280, 'height': 720})
+        ctx = await br.new_context(viewport={'width': 1280, 'height': 720}, service_workers='block')
         await ctx.add_init_script("try{localStorage.setItem('bag.unlockAll','true');localStorage.setItem('bag.hkOff','true')}catch(e){}")
         pg = await ctx.new_page(); errs = []; attach(pg, errs)
 

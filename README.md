@@ -83,3 +83,5 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - `src/uc/sahne.js`: three.js (r182, MIT; `src/uc/THREE-LICENSE.txt`) ile çizim katmanı. Oyun kurallarına dokunmaz, yalnızca `S` durumunu okur. Bütün modeller ve dokular kodla üretilir; dış dosya yoktur.
 - `src/js/62-uc-boyut.js`: 3B'yi oyuna bağlar (dokunma ↔ zemin dönüşümü, arayüz). 3B açılmazsa oyun 2B sürer. Duraklatma menüsünden "Görüntü" ile ya da `?2b` ile çizgi görünüme dönülür.
 - Test: `python3 tests/uc.py <klasör> mob|pc [--oyna]`.
+
+- `skyEarly` (bölüm ayarı): ilk `until` saniyede gökten yaprak `every` saniyede bir düşer.
