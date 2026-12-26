@@ -9,6 +9,9 @@ function spawn(type, r, extra) {
 function update(dt) {
   S.t += dt; if (S.tut >= 99) S.gt += dt;
   for (const k in S.cd) S.cd[k] = Math.max(0, S.cd[k] - dt);
+  // Son zararlı geldikten 40 sn sonra kalanlar bitkileri 4 kat hızlı yer: yeniden dikerek bölümü sonsuza uzatmak mümkün olmaz.
+  if (S.pi >= S.plan.length && S.planEnd == null) S.planEnd = S.gt;
+  const lateRush = S.planEnd != null && S.gt > S.planEnd + 40;
   // plan
   while (S.pi < S.plan.length && S.plan[S.pi].t <= S.gt && S.tut >= 99) {
     const e = S.plan[S.pi++];
@@ -58,7 +61,7 @@ function update(dt) {
       p.x -= p.spd * dt;
     } else {
       const u = S.units.find(u => u.r === p.r && u.k !== 'trap' && p.x - u.x < 34 && p.x - u.x > -6);
-      if (u) { p.eat = u; u.hurt = 0.15; u.hp -= PEST[p.type].dps * dt; if (Math.random() < dt * 4) SFX.munch(); if (u.hp <= 0) { u.dead = true; burst(u.x, u.y, 14, '#8a5a34'); SFX.pop(); } }
+      if (u) { p.eat = u; u.hurt = 0.15; u.hp -= PEST[p.type].dps * (lateRush ? 4 : 1) * dt; if (Math.random() < dt * 4) SFX.munch(); if (u.hp <= 0) { u.dead = true; burst(u.x, u.y, 14, '#8a5a34'); SFX.pop(); } }
       else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1) * (p.type === 'kulleme' && S.temp >= 35 ? 0.35 : 1); }
     }
     if (p.x < 150 && p.night) { p.hp = 0; p.reached = true; if (!p.male) { S.eggs[p.r]++; S.larvae.push({ r: p.r, f: S.flights.length, slot: Math.floor(Math.random() * 3), ox: Math.random() * 2 - 1, oy: Math.random(), hatch: null, st: 'egg', t: 0, acc: 0, ph: Math.random() * 6 }); } }
