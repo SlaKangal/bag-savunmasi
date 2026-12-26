@@ -23,7 +23,7 @@ async def main():
                 if st['st'] != 'play': break
                 for q in st['tk']: await tap(q['x'], q['y'])
                 k = cards[min(n, len(cards) - 1)]; i = await pg.evaluate("k=>window.__b.slotOf(k)", k); c, r = (0, n) if k == 'kompost' else (5 if k == 'trap' else 1, n % 5)
-                e0 = await pg.evaluate("()=>window.__b.S.emek"); await tap(155 + i * 75, 50); q = await pg.evaluate("([c,r])=>window.__b.R3.proj(2.5+c,.12,(r+.5)*1.3)", [c, r]); await tap(q['x'], q['y'])
+                e0 = await pg.evaluate("()=>window.__b.S.emek"); await tap(155 + i * 75, 50); q = await pg.evaluate("([c,r])=>window.__b.R3.proj(2.5+c,.12,window.__b.R3.zRow(r))", [c, r]); await tap(q['x'], q['y'])
                 ok = await pg.evaluate("([c,r])=>window.__b.S.units.some(u=>u.c===c&&u.r===r)", [c, r]); cost = {'trap': 25, 'ladybug': 100, 'kompost': 50, 'kukurt': 75}[k]
                 print(f'bölüm {lv} t={st["gt"]} emek {e0} {k}({cost}):', 'DİKİLDİ' if ok else ('yetmedi' if e0 < cost else f'bekleme {st["cd"][k]:.0f} sn' if st['cd'][k] > 0 else 'HATA: emek var ama dikilmedi'), f'hasat {st["h"]}')
                 if not ok and lv == 1 and step < 9: await pg.evaluate('()=>window.__b.draw()'); await pg.screenshot(path='/tmp/s/eksik.png')

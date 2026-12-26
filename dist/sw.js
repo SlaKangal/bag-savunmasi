@@ -1,5 +1,5 @@
 // Çevrimdışı oynamak için önbellek. Sürüm derlemede değişir; yeni sürüm gelince eski önbellek silinir.
-const V = 'bag-b822740758', FONTS = 'bag-yazi';
+const V = 'bag-319128df15', FONTS = 'bag-yazi';
 const CORE = ['./', './index.html'];
 const EXTRA = ['./uc/sahne.js', './uc/three.module.min.js', './uc/three.core.min.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];
 const WAIT = 2500; // ağ bu sürede yanıt vermezse kayıtlı kopya açılır (iPhone'da istek askıda kalabiliyor)

@@ -22,7 +22,7 @@ async def main():
         async def tap(x, y): await (pg.touchscreen.tap if M else pg.mouse.click)(box[0] + x * box[2], box[1] + y * box[2])
         bad = []
         for i, (c, r) in enumerate([(0, 0), (8, 0), (4, 2), (0, 4), (8, 4)]):
-            q = await pg.evaluate("([c,r])=>window.__b.R3.proj(2.5+c,.12,(r+.5)*1.3)", [c, r]); await tap(155, 50); await tap(q['x'], q['y'])
+            q = await pg.evaluate("([c,r])=>window.__b.R3.proj(2.5+c,.12,window.__b.R3.zRow(r))", [c, r]); await tap(155, 50); await tap(q['x'], q['y'])
             if not await pg.evaluate("([c,r])=>window.__b.S.units.some(u=>u.c===c&&u.r===r)", [c, r]): bad.append((c, r))
             await pg.evaluate("()=>{ for (const k in window.__b.S.cd) window.__b.S.cd[k]=0; }")
         print('PASS' if not bad else 'FAIL', 'beş karede dokunarak dikme', bad)
@@ -32,11 +32,11 @@ async def main():
           const P=(c,r,k)=>{ S.emek+=200; for(const q in S.cd) S.cd[q]=0; B.place(c,r,k); S.emek=325; }; for(let r=0;r<5;r++) P(0,r,'kompost'); P(1,0,'ladybug'); P(1,2,'ladybug'); P(1,4,'ladybug'); P(2,1,'kukurt'); P(2,3,'bordo'); P(5,1,'trap'); P(5,3,'trap'); for(const q in S.cd) S.cd[q]=0;
           const pe=(type,r,x,o)=>S.pests.push(Object.assign({type,r,x,y:108+84*r+42,hp:200,max:240,spd:14,ph:x,hit:0,eat:null},o)); pe('aphid',0,620); pe('aphid',2,760,{big:true}); pe('aphid',4,540); pe('kulleme',1,560); pe('mildew',3,600); pe('moth',2,690,{night:m==='gece'}); if(m==='gece'){ pe('moth',1,640,{night:true}); pe('moth',3,655,{night:true}); }
           S.tokens=[{x:470,y:330,ty:330,v:25,life:9},{x:800,y:470,ty:470,v:25,life:9}];
-          if(m==='gece'){ S.nightA=1; S.nightOn=true; S.nightCount=3; S.dayLabel='Gece'; } if(m==='yagmur'){ S.weather='yağmurlu'; S.wxv=1; }
+          if(m==='gece'){ S.nightA=1; S.nightOn=true; S.units.forEach(u=>{if(u.k==='trap')u.caught=2+u.r;}); S.nightCount=3; S.dayLabel='Gece'; } if(m==='aksam'){ S.dusk=1; } if(m==='safak'){ S.dawn=1; } if(m==='yagmur'){ S.weather='yağmurlu'; S.wxv=1; }
           if(m==='tirtil') for(let r=0;r<5;r++) for(let s=0;s<3;s++) S.larvae.push({r,slot:s,ox:0,oy:.2*s,st:['open','egg','in'][(r+s)%3],hatch:9999,t:3,ph:r+s,f:0,acc:0});
-          S.banner=null; for(let i=0;i<50;i++){ S.t+=1/60; } S.shots=[{x:480,y:0,r:0,ph:1}]; S.sprays=[{x:S.units.find(u=>u.k==='kukurt').x+30,y:0,r:1,t:.25,sulfur:true},{x:S.units.find(u=>u.k==='bordo').x+30,y:0,r:3,t:.25}]; B.draw(); B.draw(); return B.R3.info(); }"""
+          S.banner=m==='safak'?{t:1,fore:true,icon:'trap',dur:7.5,text:'Sabah kontrolü',hot:true,rows:[['Gece uçuşu','Tuzak başına 2,5 erkek kelebek. Eşik 1,5 aşıldı: yoğun uçuş.'],['Salkım kontrolü','7 yumurta bulundu. Yaklaşık 8 sn sonra tırtıl çıkacak.']]}:m==='aksam'?{t:1,fore:true,icon:'gece',text:'Tahmin: güve uçuşu',sub:'Bu gece salkım güvesi uçacak. Tuzaklarını kontrol et.'}:null; S.gt=30; for(let i=0;i<50;i++){ S.t+=1/60; } B.draw(); B.R3.render(S,S.t,9); S.shots=[{x:480,y:0,r:0,ph:1}]; S.sprays=[{x:S.units.find(u=>u.k==='kukurt').x+30,y:0,r:1,t:.25,sulfur:true},{x:S.units.find(u=>u.k==='bordo').x+30,y:0,r:3,t:.25}]; B.draw(); B.draw(); return B.R3.info(); }"""
         await pg.evaluate("()=>{document.getElementById('tip').classList.remove('on')}")
-        for m in ['gunduz', 'gece', 'yagmur', 'tirtil']:
+        for m in ['gunduz', 'aksam', 'gece', 'safak', 'yagmur', 'tirtil']:
             i = await pg.evaluate("(" + setup + ")", m); await pg.screenshot(path=f'{OUT}/uc_{"mob" if M else "pc"}_{m}.png'); print(m, 'çizim çağrısı', i['calls'], 'üçgen', i['triangles'])
         # üç bölümü baştan sona 3B çizerek oynat (her 45. adımda bir kare)
         play = '''(lv)=>{ const B=window.__b; B.newState(lv); const S=B.S; S.tut=99; S.paused=false; const K=lv===1?['ladybug','trap']:lv===2?['kompost','ladybug','trap','bordo']:['kompost','ladybug','kukurt']; let i=0,geo=0;

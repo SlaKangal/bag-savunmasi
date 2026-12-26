@@ -134,7 +134,7 @@ function morning() {
   const fi = S.flights.length, mine = S.larvae.filter(l => l.f === fi), delay = LEVELS[S.level].hatchDelay;
   mine.forEach(l => l.hatch = S.gt + delay + Math.random() * 6);
   S.flights.push({ n: S.nightN, k, count: S.nightCount, per, larvae: mine.length, bt: 0, bored: 0 }); S.hatchF = fi;
-  traps.forEach(u => u.caught = 0); S.hatchAt = S.gt + delay;
+  traps.forEach(u => { u.last = u.caught; u.caught = 0; }); S.hatchAt = S.gt + delay;
   const pf = per == null ? '' : per.toFixed(1).replace('.', ',');
   const r1 = !k ? ['Gece uçuşu', 'Tuzak yok: uçuşun yoğunluğunu bilmiyorsun.'] : per >= THR ? ['Gece uçuşu', `Tuzak başına ${pf} erkek kelebek. Eşik ${THRs} aşıldı: yoğun uçuş.`] : ['Gece uçuşu', `Tuzak başına ${pf} erkek kelebek. Eşiğin (${THRs}) altında: hafif uçuş.`];
   const r2 = mine.length ? ['Salkım kontrolü', `${mine.length} yumurta görüyorsun. ~${delay} sn sonra tırtıl çıkacak.`] : ['Salkım kontrolü', 'Salkımlarda yumurta yok.'];

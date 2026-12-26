@@ -158,7 +158,7 @@ function cardBody(c, i) {
 }
 function drawHUD(t) {
   blit(sprite('p_emek', 0, 0, 122, 106, () => woodPanel(8, 8, 104, 88, 14)), 0, 0);
-  if (R3) g.drawImage(R3.thumbs.gold, 36, 11, 48, 48); else leafToken(60, 36, 17, t); g.textAlign = 'center'; g.font = '800 24px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(40,20,5,.5)'; g.fillText(S.emek, 61, 82); g.fillStyle = '#fff6e3'; g.fillText(S.emek, 60, 80); g.font = '700 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.8)'; g.fillText('EMEK', 60, 93); g.textAlign = 'left';
+  if (R3) g.drawImage(R3.thumbs.gold, 36, 11, 48, 48); else leafToken(60, 36, 17, t); g.textAlign = 'center'; S.emS = S.emS == null ? S.emek : S.emS; if (S.emek > S.emS) S.emP = 1; S.emS = S.emek; S.emP = (S.emP || 0) * 0.9; g.font = `800 ${24 + S.emP * 7}px "Baloo 2",system-ui,sans-serif`; g.fillStyle = 'rgba(40,20,5,.5)'; g.fillText(S.emek, 61, 82); g.fillStyle = '#fff6e3'; g.fillText(S.emek, 60, 80); g.font = '700 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.8)'; g.fillText('EMEK', 60, 93); g.textAlign = 'left';
   shown().forEach((c, i) => {
     const r = cardRect(i), sel = S.sel === c.k, afford = S.emek >= c.cost, ready = S.cd[c.k] <= 0, lift = sel ? 6 : 0, ry = r.y - lift, cx = r.x + r.w / 2;
     if (sel) { g.strokeStyle = `rgba(255,190,50,${0.35 + 0.2 * Math.sin(t * 6)})`; g.lineWidth = 9; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); }
@@ -179,7 +179,7 @@ function drawHUD(t) {
   const hx = 648, hy = 8, bx = hx + 14, by = hy + 40, bw = 276;
   g.textAlign = 'left';
   blit(sprite('p_hasat', hx - 6, 0, 318, 106, () => { woodPanel(hx, hy, 304, 88, 14); grapeIcon(hx + 26, hy + 22, 5.2); g.beginPath(); g.roundRect(bx, by, bw, 17, 8.5); g.fillStyle = '#3a210e'; g.fill(); g.font = '600 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.85)'; g.fillText('%70 altı: verim kaybı', bx, hy + 76); }), 0, 0);
-  const hv = clamp(S.harvest, 0, 100);
+  S.hvS = S.hvS == null ? S.harvest : S.hvS + (S.harvest - S.hvS) * 0.07; const hv = clamp(S.harvest, 0, 100), hs = clamp(S.hvS, 0, 100);
   { const ht = 'Hasat %' + Math.round(hv), tt = S.temp != null ? S.temp + '°C' : ''; let fs = 20, tw = 0;
     g.font = '800 14px "Baloo 2",system-ui,sans-serif'; tw = tt ? g.measureText(tt).width + 8 : 0;
     do { g.font = `800 ${fs}px "Baloo 2",system-ui,sans-serif`; fs--; } while (g.measureText(ht).width + tw > 140 && fs > 13);
@@ -189,6 +189,7 @@ function drawHUD(t) {
   { const dl = S.dayLabel || 'Hazırlık'; let fs = 14; do { g.font = `700 ${fs}px "Baloo 2",system-ui,sans-serif`; fs--; } while (g.measureText(dl).width > 46 && fs > 10); g.fillStyle = 'rgba(255,246,227,.92)'; g.fillText(dl, hx + 221, hy + 28); }
   g.save(); g.translate(hx + 284, hy + 21); g.beginPath(); g.arc(0, 0, 13, 0, Math.PI * 2); g.fillStyle = 'rgba(30,15,5,.35)'; g.fill(); g.strokeStyle = 'rgba(255,246,227,.55)'; g.lineWidth = 1.5; g.stroke(); g.fillStyle = '#fff6e3'; g.beginPath(); g.roundRect(-5.5, -6.5, 4, 13, 1.5); g.roundRect(1.5, -6.5, 4, 13, 1.5); g.fill(); g.restore();
   const col = hv > 85 ? ['#b569c4', '#6b2d7e'] : hv > 75 ? ['#e3a04f', '#b0661e'] : ['#ff7a66', '#c0392b'];
+  if (hs > hv + 0.2) { g.beginPath(); g.roundRect(bx + 2, by + 2, (bw - 4) * hs / 100, 13, 6.5); g.fillStyle = '#ff9a7a'; g.fill(); }
   if (hv > 0) { g.beginPath(); g.roundRect(bx + 2, by + 2, (bw - 4) * hv / 100, 13, 6.5); g.fillStyle = lg(0, by, 0, by + 17, col); g.fill(); g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.roundRect(bx + 6, by + 3.5, Math.max(0, (bw - 12) * hv / 100), 4, 2); g.fill(); }
   const tx = bx + bw * 0.7; g.fillStyle = '#ffd34d'; g.fillRect(tx - 1.5, by - 4, 3, 25); tri(tx + 1, by - 4, tx + 10, by - 1, tx + 1, by + 2); g.fill();
   if (S.res > 0 || S.residue > 0) { g.fillStyle = '#ffb4a8'; g.font = '800 12px "Baloo 2",system-ui,sans-serif'; g.textAlign = 'right'; g.fillText(`Direnç ${S.res} · Kalıntı ${S.residue}`, bx + bw, hy + 76); g.textAlign = 'left'; }
@@ -210,7 +211,19 @@ function drawMorningCard(b, t, a, sc) {
   });
   g.restore();
 }
+// 3B görünümde bildirimler oyun alanını kapatmaz: üst panelin altında ince şerit.
+const TINT = { gece: '#27365E', trap: '#4a2f66', moth: '#4a2f66', 'sıcak': '#7a4420', 'yağmurlu': '#2f4a58' };
+function toast3(b, t) {
+  const D = b.dur || 4.2, a = clamp(Math.min(b.t / 0.25, (D - b.t) / 0.4), 0, 1), y = 134 - (1 - a) * 14, rows = b.rows, w = rows ? 620 : 560, h = rows ? 70 : 46, x = W / 2 - w / 2;
+  g.save(); g.globalAlpha = a; const k = g.getTransform().a; g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 10 * k; g.shadowOffsetY = 3 * k; g.beginPath(); g.roundRect(x, y, w, h, 14); g.fillStyle = 'rgba(32,44,35,.94)'; g.fill(); g.shadowColor = 'transparent'; g.save(); g.clip(); g.fillStyle = TINT[b.icon] || '#68408C'; g.fillRect(x, y, 50, h); g.restore(); g.lineWidth = 1; g.strokeStyle = 'rgba(255,240,200,.28)'; g.stroke();
+  weatherIcon(x + 25, y + h / 2 + (b.icon === 'grape' || b.icon === 'trap' ? 5 : 0), 13, b.icon || 'güneşli', t);
+  const fit = (txt, wt, mx, max) => { let fs = mx; do { g.font = `${wt} ${fs}px ${F3}`; fs -= 0.5; } while (g.measureText(txt).width > max && fs > 9); };
+  if (!rows) { fit(b.text, 800, 17, w - 74); g.fillStyle = '#ffe2a0'; g.fillText(b.text, x + 62, y + 20); fit(b.sub || '', 500, 13.5, w - 74); g.fillStyle = '#f3ecd8'; g.fillText(b.sub || '', x + 62, y + 38); }
+  else rows.forEach(([l, tx], i) => { const yy = y + 14 + i * 32; g.font = `800 11px ${F3}`; g.fillStyle = i === 0 && b.hot ? '#ffb35c' : '#cbbf9e'; g.fillText(l, x + 62, yy); fit(tx, 700, 14, w - 74); g.fillStyle = '#fff4d8'; g.fillText(tx, x + 62, yy + 15.5); });
+  g.restore();
+}
 function drawBanner(b, t) {
+  if (R3) return toast3(b, t);
   const D = b.dur || 4.2, a = b.t < 0.4 ? b.t / 0.4 : b.t > D - 0.6 ? (D - b.t) / 0.6 : 1, sc = b.t < 0.45 ? Math.max(0.01, easeBack(b.t / 0.45)) : 1;
   const y = 250, c = b.fore ? ['#3f8fb3', '#25607c', '#1b4a60'] : ['#8a3f8f', '#5e2463', '#461a4a'];
   if (b.rows) return drawMorningCard(b, t, clamp(a, 0, 1), sc);
