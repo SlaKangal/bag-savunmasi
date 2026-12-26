@@ -78,3 +78,24 @@ body.ovon #tip{visibility:hidden}
 #tipF{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid #c9a86a}#tipF svg{width:100%;height:100%;display:block}
 @media (max-height:500px){#tipF{width:30px;height:30px}}
 #offl{font-size:13px;font-weight:700;color:#3c6a1d}#offl:empty{display:none}
+#cv3{position:fixed;left:0;top:0;display:block}
+body.uc{background:#1c2416}
+body.uc #cv{position:relative;border-radius:0;box-shadow:none}
+body.uc #tip{background:rgba(24,28,20,.92);color:#fff4d8;border-color:rgba(255,214,120,.55)}
+body.uc .ov{background:linear-gradient(rgba(14,18,10,.35),rgba(14,18,10,.6))}
+body.uc .card{background:rgba(26,31,21,.93);color:#f3ecd8;border:1px solid rgba(255,240,200,.28);border-radius:16px}
+body.uc .card h2,body.uc .sttext b,body.uc .quote b{color:#ffd98a}
+body.uc .stplace,body.uc .strole,body.uc .mapft,body.uc .mapft .kb,body.uc .lnk{color:#cbbf9e}
+body.uc .mapft .tot{color:#ffd98a}body.uc #offl{color:#a9d873}
+body.uc .sttext,body.uc .quote{background:rgba(255,248,228,.08);border-color:rgba(255,240,200,.25)}
+body.uc .sttext::before{border-right-color:rgba(255,240,200,.25)}
+body.uc .facts{background:rgba(255,248,228,.09);color:#e9e0c8}body.uc .facts b{color:#ffd98a}
+body.uc .stat div{background:rgba(255,248,228,.08);border-color:rgba(255,240,200,.22)}body.uc .stat span{color:#cbbf9e}
+body.uc .btn{border-radius:12px;box-shadow:none;background:#5c8f2f}body.uc .btn.g{background:rgba(255,244,214,.16);color:#fff4d8;border:1px solid rgba(255,240,200,.3)}
+body.uc .lv{background:rgba(255,248,228,.1);border:1px solid rgba(255,240,200,.35);box-shadow:none;color:#fff4d8;border-radius:14px}
+body.uc .lv.locked{background:rgba(0,0,0,.25);border-color:rgba(255,240,200,.14);box-shadow:none;color:#a89f88}
+body.uc .lvno,body.uc .lvmo,body.uc .lv .dur,body.uc .lvdesc{color:#cbbf9e}
+body.uc .facts{background:none}body.uc .facts div{background:rgba(255,248,228,.09);color:#e9e0c8}
+body.uc .map::before{display:none}
+body.uc .lvstars path[fill='#e9d7b0'],body.uc .stars path[fill='#e9d7b0']{fill:rgba(255,248,228,.14);stroke:rgba(255,240,200,.35)}
+body.uc .card .row{background:#1a1f15}body.uc .btn.g{background:#3a4031;color:#fff4d8}

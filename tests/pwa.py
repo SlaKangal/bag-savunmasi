@@ -24,6 +24,8 @@ async def main():
             sw = await pg.evaluate("async()=>{ const r = await navigator.serviceWorker.ready; return !!r.active }"); print('PASS' if sw else 'FAIL', 'servis çalışanı etkin')
             await pg.wait_for_timeout(800); await ctx.set_offline(True); await pg.reload(); await pg.wait_for_timeout(800)
             off = await pg.evaluate("()=>!!document.querySelector('#l1') && typeof window.__b === 'object'"); print('PASS' if off else 'FAIL', 'ağ kesikken açıldı')
+            try: await pg.wait_for_function("()=>window.__b.R3", timeout=40000); print('PASS çevrimdışı 3B görüntü açıldı')
+            except Exception: print('FAIL çevrimdışı 3B görüntü açılmadı')
             await pg.click('#l1'); await pg.wait_for_timeout(300); pl = await pg.evaluate("()=>window.__b.S.level===1"); print('PASS' if pl else 'FAIL', 'çevrimdışı bölüm başladı')
             await ctx.set_offline(False)
             for m, ad in [('asili', 'ağ askıdayken açılış'), ('hata', 'sunucu hata verirken açılış')]:

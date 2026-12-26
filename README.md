@@ -78,3 +78,8 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - Telefonda: Pages adresini aç → tarayıcı menüsü → "Ana ekrana ekle". Uygulama tam ekran ve yatay açılır, internetsiz de oynanır.
 - Bölüm başlarken (tarayıcıda) tam ekran + yatay kilit istenir; titreşim Android'de çalışır, duraklatma menüsünden kapatılır.
 - Test: `tests/pwa.py` (manifest, servis çalışanı, çevrimdışı açılış).
+
+## 3B görüntü
+- `src/uc/sahne.js`: three.js (r182, MIT; `src/uc/THREE-LICENSE.txt`) ile çizim katmanı. Oyun kurallarına dokunmaz, yalnızca `S` durumunu okur. Bütün modeller ve dokular kodla üretilir; dış dosya yoktur.
+- `src/js/62-uc-boyut.js`: 3B'yi oyuna bağlar (dokunma ↔ zemin dönüşümü, arayüz). 3B açılmazsa oyun 2B sürer. Duraklatma menüsünden "Görüntü" ile ya da `?2b` ile çizgi görünüme dönülür.
+- Test: `python3 tests/uc.py <klasör> mob|pc [--oyna]`.

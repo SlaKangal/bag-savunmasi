@@ -2,7 +2,7 @@
 function toLogical(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
 function cellAtP(p) { const c = Math.floor((p.x - X0) / CW), r = Math.floor((p.y - Y0) / CH); return c >= 0 && c < COLS && r >= 0 && r < ROWS ? { c, r } : null; }
 cv.addEventListener('pointerdown', e => {
-  ac(); if (S.state !== 'play' || S.paused) return; const p = toLogical(e); S.ptr = p;
+  ac(); if (S.state !== 'play' || S.paused) return; const q = toLogical(e), p = pick3(q); S.ptr = q;
   // emek topla
   for (const tk of S.tokens) if (!tk.fly && Math.hypot(tk.x - p.x, tk.y - p.y) < 30) { tk.fly = true; S.emek += tk.v; S.fx.push({ x: 92, y: 66, t: 1, text: '+' + tk.v, c: '#e09a12' }); SFX.pick(); tutEvent('collect'); return; }
   // kart seç
@@ -12,8 +12,8 @@ cv.addEventListener('pointerdown', e => {
   if (S.sel === 'bt' && p.y > Y0) { useBt(); return; }
   const cell = cellAtP(p); if (cell && S.sel) place(cell);
 });
-cv.addEventListener('pointermove', e => { const p = toLogical(e); S.ptr = p; S.hover = cellAtP(p); });
-cv.addEventListener('pointerup', e => { const p = toLogical(e); const cell = cellAtP(p); if (S.dragCard && S.sel === 'bt' && p.y > Y0) useBt(); else if (S.dragCard && cell && S.sel) place(cell); S.dragCard = false; });
+cv.addEventListener('pointermove', e => { const p = toLogical(e); S.ptr = p; S.hover = cellAtP(R3 && p.y > 99 ? R3.toField(p) : p); });
+cv.addEventListener('pointerup', e => { const p0 = toLogical(e), p = R3 && p0.y > 99 ? R3.toField(p0) : p0; const cell = cellAtP(p); if (S.dragCard && S.sel === 'bt' && p.y > Y0) useBt(); else if (S.dragCard && cell && S.sel) place(cell); S.dragCard = false; });
 function place(cell) {
   const card = CARDS.find(c => c.k === S.sel); if (!card) return;
   if (card.k === 'kurek') { const u = unitAt(cell.c, cell.r); if (u) { u.dead = true; SFX.plant(); burst(u.x, u.y, 10, '#8a5a34'); } S.sel = null; return; }

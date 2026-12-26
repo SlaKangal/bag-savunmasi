@@ -21,6 +21,14 @@ function draw() {
   g.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
   const sh = S.shake; if (sh > 0.3) g.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
   const t = S.t;
+  if (R3) draw3D(t); else draw2D(t);
+  drawHUD(t);
+  drawChip(t);
+  if (S.banner) drawBanner(S.banner, t);
+  if (S.tutPulse) { const p = S.tutPulse; g.strokeStyle = `rgba(255,182,39,${0.6 + 0.4 * Math.sin(t * 8)})`; g.lineWidth = 5; g.beginPath(); g.roundRect(p.x - 4, p.y - 4, p.w + 8, p.h + 8, 14); g.stroke(); }
+  if (S.dragCard && S.ptr) { g.globalAlpha = 0.85; if (S.sel === 'kurek') shovel(S.ptr.x, S.ptr.y); else if (S.sel === 'ilac') canIcon(S.ptr.x, S.ptr.y, 1); else if (S.sel === 'bt') btIcon(S.ptr.x, S.ptr.y, 1); else DRAW[S.sel](S.ptr.x, S.ptr.y, t); g.globalAlpha = 1; }
+}
+function draw2D(t) {
   const wt = S.weather === 'yağmurlu' ? 1 : S.weather === 'nemli' ? 0.5 : 0; S.wxv = (S.wxv == null ? wt : S.wxv) + (wt - (S.wxv == null ? wt : S.wxv)) * 0.03; const wx = S.wxv;
   if (wx < 0.98) g.drawImage(BGS, 0, 0, W, H);
   if (wx > 0.02) { g.globalAlpha = wx < 0.98 ? wx : 1; g.drawImage(BG, 0, 0, W, H); g.globalAlpha = 1; }
@@ -69,11 +77,6 @@ function draw() {
   }
   if (wx < 0.99 && !LOWFX) { g.globalAlpha = 1 - wx; for (let i = 0; i < 14; i++) { const mx = 180 + ((i * 211 + t * (6 + i % 4)) % (W - 200)), my = Y0 + 20 + ((i * 97) % (ROWS * CH - 40)) + Math.sin(t * 0.8 + i) * 14; blob(mx, my, 1.6, 1.6, `rgba(255,248,210,${0.35 + 0.25 * Math.sin(t * 2 + i)})`); } g.globalAlpha = 1; }
   for (const f of S.fx) { const a = clamp(f.t, 0, 1), yy = f.y - (1.2 - f.t) * 30, sc = f.t > 1.05 ? 1 + (f.t - 1.05) * 2 : 1; g.save(); g.globalAlpha = a; g.translate(f.x, yy); g.scale(sc, sc); g.font = '800 19px "Baloo 2",system-ui,sans-serif'; g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = '#fff8e8'; g.lineWidth = 5; g.strokeText(f.text, 0, 0); g.fillStyle = f.c || '#d64535'; g.fillText(f.text, 0, 0); g.restore(); } g.globalAlpha = 1; g.textAlign = 'left';
-  drawHUD(t);
-  drawChip(t);
-  if (S.banner) drawBanner(S.banner, t);
-  if (S.tutPulse) { const p = S.tutPulse; g.strokeStyle = `rgba(255,182,39,${0.6 + 0.4 * Math.sin(t * 8)})`; g.lineWidth = 5; g.beginPath(); g.roundRect(p.x - 4, p.y - 4, p.w + 8, p.h + 8, 14); g.stroke(); }
-  if (S.dragCard && S.ptr) { g.globalAlpha = 0.85; if (S.sel === 'kurek') shovel(S.ptr.x, S.ptr.y); else if (S.sel === 'ilac') canIcon(S.ptr.x, S.ptr.y, 1); else if (S.sel === 'bt') btIcon(S.ptr.x, S.ptr.y, 1); else DRAW[S.sel](S.ptr.x, S.ptr.y, t); g.globalAlpha = 1; }
 }
 function nearTrap(p) { return S.units.some(u => u.k === 'trap' && Math.abs(u.r - p.r) <= 0 && Math.abs(u.x - p.x) < 110); }
 function drawLarvae(t) {
@@ -130,6 +133,7 @@ function btIcon(x, y, s) {
 }
 function shovel(x, y) { g.save(); g.translate(x, y); g.rotate(-0.6); g.beginPath(); g.roundRect(-3, -28, 6, 30, 2); g.fillStyle = lg(-3, 0, 3, 0, ['#8a5a34', '#b07a48']); g.fill(); g.lineWidth = 1.6; g.strokeStyle = INK; g.stroke(); g.beginPath(); g.roundRect(-8, -32, 16, 6, 3); g.fillStyle = '#6b4423'; g.fill(); g.stroke(); g.beginPath(); g.moveTo(-11, 2); g.lineTo(11, 2); g.lineTo(9, 20); g.quadraticCurveTo(0, 30, -9, 20); g.closePath(); g.fillStyle = lg(-11, 0, 11, 0, ['#8d939a', '#dfe3e7', '#a6acb2']); g.fill(); g.lineWidth = 2; g.strokeStyle = INK; g.stroke(); g.restore(); }
 function woodPanel(x, y, w, h, r) {
+  if (R3) return glassPanel(x, y, w, h, r);
   const k = g.getTransform().a; g.save(); g.shadowColor = 'rgba(20,10,0,.4)'; g.shadowBlur = 5 * k; g.shadowOffsetY = 2 * k; g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = lg(x, y, x, y + h, ['#a0703f', '#7a4f2a']); g.fill(); g.restore();
   g.lineWidth = 2.5; g.strokeStyle = '#4a2c14'; g.beginPath(); g.roundRect(x, y, w, h, r); g.stroke();
   g.strokeStyle = 'rgba(255,220,170,.28)'; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x + 3, y + 3, w - 6, h - 6, r - 3); g.stroke();
@@ -137,6 +141,7 @@ function woodPanel(x, y, w, h, r) {
 }
 const CARD_COL = { bt: '#3d8f5f', kompost: '#6aa33a', ladybug: '#d64535', trap: '#e8742c', bordo: '#2f8fb3', ilac: '#7a2a22', kurek: '#7d7468' };
 function cardBody(c, i) {
+  if (R3) return cardBody3(c, i);
   const r = cardRect(i), ry = r.y, cx = r.x + r.w / 2, k = g.getTransform().a;
   g.save(); g.shadowColor = 'rgba(20,10,0,.35)'; g.shadowBlur = 3.5 * k; g.shadowOffsetY = 1.5 * k; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.fillStyle = lg(r.x, ry, r.x, ry + r.h, ['#fff6de', '#efd7a4']); g.fill(); g.restore();
   g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = CARD_COL[c.k]; g.fillRect(r.x, ry, r.w, 7);
@@ -153,7 +158,7 @@ function cardBody(c, i) {
 }
 function drawHUD(t) {
   blit(sprite('p_emek', 0, 0, 122, 106, () => woodPanel(8, 8, 104, 88, 14)), 0, 0);
-  leafToken(60, 36, 17, t); g.textAlign = 'center'; g.font = '800 24px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(40,20,5,.5)'; g.fillText(S.emek, 61, 82); g.fillStyle = '#fff6e3'; g.fillText(S.emek, 60, 80); g.font = '700 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.8)'; g.fillText('EMEK', 60, 93); g.textAlign = 'left';
+  if (R3) g.drawImage(R3.thumbs.gold, 36, 11, 48, 48); else leafToken(60, 36, 17, t); g.textAlign = 'center'; g.font = '800 24px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(40,20,5,.5)'; g.fillText(S.emek, 61, 82); g.fillStyle = '#fff6e3'; g.fillText(S.emek, 60, 80); g.font = '700 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.8)'; g.fillText('EMEK', 60, 93); g.textAlign = 'left';
   shown().forEach((c, i) => {
     const r = cardRect(i), sel = S.sel === c.k, afford = S.emek >= c.cost, ready = S.cd[c.k] <= 0, lift = sel ? 6 : 0, ry = r.y - lift, cx = r.x + r.w / 2;
     if (sel) { g.strokeStyle = `rgba(255,190,50,${0.35 + 0.2 * Math.sin(t * 6)})`; g.lineWidth = 9; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); }

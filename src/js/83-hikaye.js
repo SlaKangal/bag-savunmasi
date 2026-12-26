@@ -111,11 +111,12 @@ function pauseMenu() {
   const lv = MAP.find(m => m.id === S.level);
   overlay(`<h2>Duraklatıldı</h2><p>${lv ? lv.title : ''} · Hasat %${Math.round(S.harvest)}</p>
   <div class="pmenu"><button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button>
-  <button class="btn g" id="pSound">Ses: ${muted ? 'kapalı' : 'açık'}</button>${canBuzz ? `<button class="btn g" id="pBuzz">Titreşim: ${haptic ? 'açık' : 'kapalı'}</button>` : ''}<button class="btn g" id="pMenu">Bölümler</button></div>`);
+  <button class="btn g" id="pSound">Ses: ${muted ? 'kapalı' : 'açık'}</button>${canBuzz ? `<button class="btn g" id="pBuzz">Titreşim: ${haptic ? 'açık' : 'kapalı'}</button>` : ''}<button class="btn g" id="pGfx">Görüntü: ${want3() ? '3B' : 'çizgi'}</button><button class="btn g" id="pMenu">Bölümler</button></div>`);
   $('#pResume').onclick = () => { ac(); closeOv(); };
   $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); closeOv(); newState(S.level); };
   $('#pSound').onclick = () => { muted = !muted; store.set('muted', muted); $('#pSound').textContent = 'Ses: ' + (muted ? 'kapalı' : 'açık'); };
   const pb = $('#pBuzz'); if (pb) pb.onclick = () => { haptic = !haptic; store.set('haptic', haptic); buzz(20); pb.textContent = 'Titreşim: ' + (haptic ? 'açık' : 'kapalı'); };
+  $('#pGfx').onclick = () => { store.set('gfx', want3() ? '2b' : '3b'); location.reload(); };
   $('#pMenu').onclick = () => { ac(); hideTip(); S.state = 'menu'; startScreen(); };
   setTimeout(() => $('#pResume').focus({ preventScroll: true }), 0);
 }
