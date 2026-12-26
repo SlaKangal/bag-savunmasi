@@ -71,3 +71,10 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - Oyun içi ipuçlarını Zeynep söyler (`showTip(metin, konum, kim)`).
 - Sağ üstteki düğme ya da P tuşu oyunu duraklatır; sekme gizlenince oyun kendiliğinden duraklar. Ses ayarı duraklatma menüsünde (M tuşu da çalışır).
 - Testler: `tests/hikaye.py` (hikâye akışı), `tests/ekran.py` (ekran görüntüleri).
+
+## Mobil (PWA)
+- `src/pwa/`: ikonlar (`ikon.svg` kaynaktan üretildi), `manifest.webmanifest`, `sw.js` (çevrimdışı önbellek). `build.mjs` bunları `dist/` içine kopyalar; önbellek sürümü derlemenin özetinden gelir.
+- `.github/workflows/pages.yml`: her `main` gönderiminde derleyip GitHub Pages'e koyar. Bir kez Settings → Pages → Source: **GitHub Actions** seçilmeli.
+- Telefonda: Pages adresini aç → tarayıcı menüsü → "Ana ekrana ekle". Uygulama tam ekran ve yatay açılır, internetsiz de oynanır.
+- Bölüm başlarken (tarayıcıda) tam ekran + yatay kilit istenir; titreşim Android'de çalışır, duraklatma menüsünden kapatılır.
+- Test: `tests/pwa.py` (manifest, servis çalışanı, çevrimdışı açılış).

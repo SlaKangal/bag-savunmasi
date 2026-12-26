@@ -4,3 +4,5 @@ function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real)
 newState(); S.paused = true; startScreen(); requestAnimationFrame(loop);
 window.__b = { LEVELS, finishLevel, STORY, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
 }
+// Çevrimdışı önbellek: yalnızca kendi adresinde (GitHub Pages gibi) çalışırken; Claude önizlemesinde ve dosyadan açınca kapalı.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {});

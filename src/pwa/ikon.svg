@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd970"/><stop offset=".55" stop-color="#f6b84a"/><stop offset=".56" stop-color="#7fb446"/><stop offset="1" stop-color="#4f8a2b"/></linearGradient>
+<radialGradient id="gr" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#b56ccf"/><stop offset=".6" stop-color="#7a2f8f"/><stop offset="1" stop-color="#4c1660"/></radialGradient></defs>
+<rect width="512" height="512" rx="__RX__" fill="url(#bg)"/>
+<circle cx="390" cy="118" r="46" fill="#fff3b8" opacity=".9"/>
+<path d="M0 300 Q130 260 256 290 T512 280 V512 H0z" fill="#5e9a33" opacity=".55"/>
+<g transform="translate(256 270) scale(__S__) translate(-256 -270)">
+<path d="M262 120 q-6 -40 30 -66" stroke="#6b4423" stroke-width="16" fill="none" stroke-linecap="round"/>
+<path d="M270 132 c40 -70 130 -64 150 -14 c-34 -8 -54 10 -78 26 c-26 18 -50 10 -72 -12z" fill="#7cc243" stroke="#3c6a1d" stroke-width="10" stroke-linejoin="round"/>
+<path d="M290 126 q50 -36 104 -16" stroke="#3c6a1d" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g stroke="#3d0f4d" stroke-width="7" fill="url(#gr)">
+<circle cx="196" cy="182" r="42"/><circle cx="282" cy="176" r="42"/><circle cx="238" cy="160" r="40"/><circle cx="326" cy="196" r="38"/>
+<circle cx="172" cy="252" r="40"/><circle cx="252" cy="240" r="42"/><circle cx="330" cy="260" r="38"/>
+<circle cx="206" cy="318" r="40"/><circle cx="288" cy="314" r="40"/>
+<circle cx="246" cy="382" r="38"/></g>
+<g fill="#fff" opacity=".55"><circle cx="184" cy="168" r="10"/><circle cx="270" cy="162" r="10"/><circle cx="240" cy="226" r="10"/><circle cx="194" cy="304" r="9"/><circle cx="276" cy="300" r="9"/><circle cx="160" cy="238" r="9"/></g>
+<g transform="translate(340 360) rotate(-18)"><ellipse rx="44" ry="38" fill="#e23b2e" stroke="#7a1a12" stroke-width="7"/><path d="M0 -38 V38" stroke="#7a1a12" stroke-width="6"/><circle cx="-18" cy="-6" r="8" fill="#2a1a12"/><circle cx="18" cy="-8" r="8" fill="#2a1a12"/><circle cx="-14" cy="18" r="7" fill="#2a1a12"/><circle cx="16" cy="18" r="7" fill="#2a1a12"/><ellipse cy="-44" rx="24" ry="16" fill="#2a1a12"/><circle cx="-9" cy="-48" r="4" fill="#fff"/><circle cx="9" cy="-48" r="4" fill="#fff"/></g>
+</g></svg>

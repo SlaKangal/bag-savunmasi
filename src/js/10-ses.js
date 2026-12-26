@@ -20,3 +20,15 @@ const SFX = {
   no() { tone(200, 0.12, 'square', 0.06); }
 };
 
+// Titreşim (Android tarayıcılar; iPhone Safari desteklemez). Duraklatma menüsünden kapatılabilir.
+let haptic = store.get('haptic', true);
+const canBuzz = typeof navigator.vibrate === 'function';
+function buzz(p) { if (haptic && canBuzz) try { navigator.vibrate(p); } catch (e) {} }
+for (const [k, p] of Object.entries({ pick: 8, plant: 14, no: [18, 40, 18], boom: 45, win: [30, 60, 30, 60, 80], lose: 140 })) { const f = SFX[k]; SFX[k] = (...a) => { buzz(p); return f(...a); }; }
+// Telefonda bölüm başlarken tam ekran ve yatay kilit (destekleyen tarayıcılarda)
+const touchDev = matchMedia('(pointer: coarse)').matches;
+const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+function goFull() {
+  if (!touchDev || standalone || window.top !== window || document.fullscreenElement || !document.fullscreenEnabled) return;
+  try { document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); } catch (e) {}
+}

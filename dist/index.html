@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Bağ Savunması</title>
+<meta name="theme-color" content="#2c4a1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bağ Savunması">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="claude:search" content="Bağ Savunması, bir üzüm bağını zararlılardan ve hastalıklardan koruduğun şerit savunma oyunu prototipi. Oyuncu kompost, uğur böceği evi, feromon tuzağı ve bordo bulamacı yerleştirir; yaprak bitleri, salkım güveleri ve mildiyöye karşı hasadı korur. Güneşli tepeler, bağ sıraları ve sevimli çizilmiş böceklerle renkli bir görünümü var. Kule savunması ve entegre zararlı yönetimi temalı eğitici strateji oyunu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -135,6 +143,18 @@ const SFX = {
   no() { tone(200, 0.12, 'square', 0.06); }
 };
 
+// Titreşim (Android tarayıcılar; iPhone Safari desteklemez). Duraklatma menüsünden kapatılabilir.
+let haptic = store.get('haptic', true);
+const canBuzz = typeof navigator.vibrate === 'function';
+function buzz(p) { if (haptic && canBuzz) try { navigator.vibrate(p); } catch (e) {} }
+for (const [k, p] of Object.entries({ pick: 8, plant: 14, no: [18, 40, 18], boom: 45, win: [30, 60, 30, 60, 80], lose: 140 })) { const f = SFX[k]; SFX[k] = (...a) => { buzz(p); return f(...a); }; }
+// Telefonda bölüm başlarken tam ekran ve yatay kilit (destekleyen tarayıcılarda)
+const touchDev = matchMedia('(pointer: coarse)').matches;
+const standalone = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+function goFull() {
+  if (!touchDev || standalone || window.top !== window || document.fullscreenElement || !document.fullscreenEnabled) return;
+  try { document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {}); } catch (e) {}
+}
 // ================= ÇİZİM YARDIMCILARI =================
 // ================= ÇİZİM YARDIMCILARI =================
 const INK = '#3a2414';
@@ -1084,7 +1104,7 @@ function playStory(key, done) {
   const finish = () => { store.set('hk_' + key, true); $('#card').classList.remove('stcard'); done(); };
   show();
 }
-function startLevel(id) { newState(id); S.paused = true; playStory('in' + id, () => { closeOv(); }); }
+function startLevel(id) { goFull(); newState(id); S.paused = true; playStory('in' + id, () => { closeOv(); }); }
 function finishLevel() { if (S.state === 'win') playStory('out' + S.level, () => { $('#card').classList.remove('stcard'); endScreen(); }); else endScreen(); }
 function resetStory() { for (const k in STORY) store.set('hk_' + k, false); }
 
@@ -1094,10 +1114,11 @@ function pauseMenu() {
   const lv = MAP.find(m => m.id === S.level);
   overlay(`<h2>Duraklatıldı</h2><p>${lv ? lv.title : ''} · Hasat %${Math.round(S.harvest)}</p>
   <div class="pmenu"><button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button>
-  <button class="btn g" id="pSound">Ses: ${muted ? 'kapalı' : 'açık'}</button><button class="btn g" id="pMenu">Bölümler</button></div>`);
+  <button class="btn g" id="pSound">Ses: ${muted ? 'kapalı' : 'açık'}</button>${canBuzz ? `<button class="btn g" id="pBuzz">Titreşim: ${haptic ? 'açık' : 'kapalı'}</button>` : ''}<button class="btn g" id="pMenu">Bölümler</button></div>`);
   $('#pResume').onclick = () => { ac(); closeOv(); };
   $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); closeOv(); newState(S.level); };
   $('#pSound').onclick = () => { muted = !muted; store.set('muted', muted); $('#pSound').textContent = 'Ses: ' + (muted ? 'kapalı' : 'açık'); };
+  const pb = $('#pBuzz'); if (pb) pb.onclick = () => { haptic = !haptic; store.set('haptic', haptic); buzz(20); pb.textContent = 'Titreşim: ' + (haptic ? 'açık' : 'kapalı'); };
   $('#pMenu').onclick = () => { ac(); hideTip(); S.state = 'menu'; startScreen(); };
   setTimeout(() => $('#pResume').focus({ preventScroll: true }), 0);
 }
@@ -1221,6 +1242,8 @@ function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real)
 newState(); S.paused = true; startScreen(); requestAnimationFrame(loop);
 window.__b = { LEVELS, finishLevel, STORY, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
 }
+// Çevrimdışı önbellek: yalnızca kendi adresinde (GitHub Pages gibi) çalışırken; Claude önizlemesinde ve dosyadan açınca kapalı.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
