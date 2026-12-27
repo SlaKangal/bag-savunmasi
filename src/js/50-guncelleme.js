@@ -81,7 +81,7 @@ function update(dt) {
   for (const f of S.fx) f.t -= dt; S.fx = S.fx.filter(f => f.t > 0);
   if (S.banner) { S.banner.t += dt; if (S.banner.t > (S.banner.dur || 4.2)) S.banner = null; }
   S.shake *= 0.88;
-  if (S.kus.length) kusTick(dt);
+  if (S.elT > 0) S.elT -= dt; if (S.kus.length) kusTick(dt);
   // öğretici
   thrAlert();
   gelIpucu(dt);

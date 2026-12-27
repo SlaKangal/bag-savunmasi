@@ -16,7 +16,7 @@ const BILGI = {
   larva: { tur: 'zararli', n: 'Tırtıl', kisa: 'Yumurtadan çıkınca birkaç saniye açıkta kalır, sonra taneye girip üzümü yer.', cozum: ['bt'] },
   mildew: { tur: 'zararli', n: 'Mildiyö', kisa: 'Yağmurdan sonra yayılan mantar hastalığı. Yaprağı ve salkımı hasta eder.', cozum: ['bordo'] },
   kulleme: { tur: 'zararli', n: 'Külleme', kisa: 'Ilık ve kuru havada yayılan beyaz, unlu mantar.', cozum: ['kukurt'] },
-  kus: { tur: 'zararli', n: 'Sığırcık sürüsü', kisa: 'Araçların üstünden uçup salkıma konar. Dokununca ürker, başka sıraya geçebilir.', cozum: ['korkuluk', 'ag'] },
+  kus: { tur: 'zararli', n: 'Sığırcık sürüsü', kisa: 'Araçların üstünden uçup salkıma konar. Dokununca ürker, ama her çırpıştan sonra soluklanman gerekir.', cozum: ['korkuluk', 'ag'] },
   tavuk: { tur: 'diger', n: 'Pamuk', kisa: 'Bağın tavuğu. Asmalara ulaşan ilk böceği görünce o sırayı baştan sona temizler. Bölümde bir kez koşar, mantara karışmaz.' },
   bag: { tur: 'diger', n: 'Asmaların', kisa: 'Koruman gereken yer. Zararlı buraya ulaşırsa hasat düşer, yapraklar sararır.' },
   emek: { tur: 'diger', n: 'Emek', kisa: 'Araçların bedeli. Düşen altın yapraklara dokundukça artar.' },

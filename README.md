@@ -110,3 +110,4 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - v27: yağmur hazırlığı uzadı (4. bölüm ve sağanak günü), bordo bekleme 8→5 sn, damlaya dokununca bordo + geri sayım (77-damla.js, tests/damla.py).
 - v28: 5. bölüm Sığırcık sürüsü (iç kimlik 6, best6; 78-kuslar.js; tests/kuslar.py, tests/kus_denge.py). Korkuluk 3 uçuşta alışılır, ağ kalıcı. Toplam 15 yıldız, 15'te Şenlik bayrakları. İpuçlarındaki <b> hatası düzeltildi.
 - v29: bölüm numaraları, haritada kilit açılışı (store 'acik'), logo 5 dokunuş = test kilidini aç/kapat; tests/seviye.py.
+- v30: kuş kovalamada soluklanma 1,8 sn ve yakınlık şartı; hızlı oyuncu yalnız dokunarak 1 yıldız alır (kus_denge.py 'HIZLI OYUNCU'). Sıla: 5. bölüm zevkli.

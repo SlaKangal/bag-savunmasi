@@ -6,6 +6,7 @@ JS="""([tip,seed])=>{ const B=window.__b; let a=seed*7919; const R=Math.random; 
  for(let i=0;i<60*400&&S.state==='play';i++){ B.update(1/60);
   for(const t of S.tokens){ if(t.fly||t.y<t.ty||t.oto) continue; if(t.hd==null){t.hd=Math.random()<.2?999:1.5+Math.random()*4.5;t.ag=0;} t.ag+=1/60; if(t.ag>=t.hd){t.fly=true;S.emek+=t.v;} }
   if(tip.dokun) for(const k of S.kus) if(k.st==='gaga'){ if(k.t<0.03) k.tep=Math.random()<.15?99:.9+Math.random()*1.1; if(k.t>=k.tep){ B.kusDokun(B.kusYer(k)); } }
+  if(tip.hizli&&!(S.elT>0)) { const k=S.kus.filter(k=>k.st!=='kac'&&k.x<900).sort((x,y)=>(y.st==='gaga')-(x.st==='gaga')||x.x-y.x)[0]; if(k){ k.gz=(k.gz||0)+1/60; if(k.gz>.45){ k.gz=0; B.kusDokun(B.kusYer(k)); } } }
   if(i%20) continue; top+=S.emek;n++;
   const kn=S.units.filter(u=>u.k==='kompost').length; if(kn<2){koy('kompost',kn*4,[0]);continue;}
   const p=S.pests.filter(p=>p.x<760).sort((x,y)=>x.x-y.x).find(p=>!has(p.type==='aphid'?'ladybug':'kukurt',p.r)); if(p&&tip.bocek){ koy(p.type==='aphid'?'ladybug':'kukurt',p.r,p.type==='aphid'?[1,2]:[2,3,1]); if(p.x<500) continue; }
@@ -13,7 +14,7 @@ JS="""([tip,seed])=>{ const B=window.__b; let a=seed*7919; const R=Math.random; 
   if(tip.ag&&S.gt>60&&S.emek>=125&&S.cd.ag<=0){ const r=[0,4,2,1,3].find(r=>!S.ag[r]); if(r!=null&&S.ag.filter(x=>x).length<tip.ag){B.agKur(r);continue;} if(S.ag.filter(x=>x).length<tip.ag) continue; }
   if(kn<4&&S.emek>=(tip.ag?100:150)) koy('kompost',[0,1,2,3,4].find(r=>!has('kompost',r)),[0]); }
  Math.random=R; const l=S.lossBy||{}; return {s:S.state,h:S.harvest,k:l.kus||0,b:(l.aphid||0)+(l.kulleme||0),t:S.gt,ag:S.ag.filter(x=>x).length,e:top/n}; }"""
-T={'hepsi (korkuluk+ağ+dokunma)':dict(bocek=1,dokun=1,kor=1,bant=1,ag=4),'korkuluk+ağ, dokunmadan':dict(bocek=1,kor=1,bant=1,ag=4),'yalnız ağ':dict(bocek=1,ag=5),'yalnız korkuluk+bant':dict(bocek=1,kor=1,bant=1),'yalnız dokunma':dict(bocek=1,dokun=1),'korkuluk+dokunma':dict(bocek=1,kor=1,bant=1,dokun=1),'kuşa hiç karışmadan':dict(bocek=1)}
+T={'HIZLI OYUNCU yalnız dokunma':dict(bocek=1,hizli=1),'HIZLI OYUNCU korkuluk+dokunma':dict(bocek=1,hizli=1,kor=1,bant=1),'HIZLI OYUNCU hepsi':dict(bocek=1,hizli=1,kor=1,bant=1,ag=4),'hepsi (korkuluk+ağ+dokunma)':dict(bocek=1,dokun=1,kor=1,bant=1,ag=4),'korkuluk+ağ, dokunmadan':dict(bocek=1,kor=1,bant=1,ag=4),'yalnız ağ':dict(bocek=1,ag=5),'yalnız korkuluk+bant':dict(bocek=1,kor=1,bant=1),'yalnız dokunma':dict(bocek=1,dokun=1),'korkuluk+dokunma':dict(bocek=1,kor=1,bant=1,dokun=1),'kuşa hiç karışmadan':dict(bocek=1)}
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); pg=await b.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); await pg.goto('file:///home/claude/bag-savunmasi/dist/index.html?2b'); await pg.wait_for_timeout(300); await pg.evaluate("()=>{document.getElementById('ov').classList.remove('on');window.requestAnimationFrame=()=>0}")
