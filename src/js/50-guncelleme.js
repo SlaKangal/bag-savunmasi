@@ -140,7 +140,7 @@ function yagmurKorumasi(yagmur) {
 }
 function level4Tick() {
   const L = S.l4 || (S.l4 = { step: 0 }), bo = S.units.filter(u => u.k === 'bordo');
-  if (L.step === 0 && S.risk) { L.step = 1; S.tutPulse = cardRect(slotOf('bordo')); showTip('Bordo hastalıktan önce kurulursa korur. Damla işaretli sıralara yağmurdan önce koy.', 'low'); }
+  if (L.step === 0 && S.risk) { L.step = 1; S.tutPulse = cardRect(slotOf('bordo')); showTip('Sağdaki damlaya dokun: o sıraya bordo kurulur. Üstündeki sayı yağmura kalan saniye.', 'low'); }
   if (L.step === 1 && (S.weather === 'yağmurlu' || (S.risk && S.risk.every(r => bo.some(u => u.r === r))))) { L.step = 2; hideTip(); }
 }
 function startNight(n) {

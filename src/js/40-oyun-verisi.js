@@ -3,7 +3,7 @@ const CARDS = [
   { k: 'kompost', n: 'Kompost', cost: 50, cd: 6, hp: 200, desc: 'Toprağı besler, düzenli emek üretir.' },
   { k: 'ladybug', n: 'Uğur böceği', cost: 100, cd: 7, hp: 260, desc: 'Yaprak bitlerine uğur böceği salar. Güveye ve mantara etkisiz.' },
   { k: 'trap', n: 'Feromon tuzağı', cost: 25, cd: 6, hp: 300, desc: 'Erkek güveleri çeker ve sayar. Uçuşun yoğunluğunu gösterir.' },
-  { k: 'bordo', n: 'Bordo bulamacı', cost: 75, cd: 8, hp: 220, desc: 'Bakırlı ilaç: önündeki 3 karede mildiyöyü yok eder.' },
+  { k: 'bordo', n: 'Bordo bulamacı', cost: 75, cd: 5, hp: 220, desc: 'Bakırlı ilaç: önündeki 3 karede mildiyöyü yok eder.' },
   { k: 'kukurt', n: 'Kükürt', cost: 75, cd: 8, hp: 220, desc: 'Önündeki 3 karede küllemeyi yok eder. 32°C üstünde yaprağı yakar; dokunarak kapatıp açabilirsin.' },
   { k: 'bt', n: 'Bt (biyolojik)', cost: 75, cd: 0, desc: 'Hazırlanması 20 sn sürer. Hazır olunca bağa dokun: yalnızca açıktaki tırtılları öldürür.' },
   { k: 'ilac', n: 'Geniş spektrum ilaç', cost: 25, cd: 20, desc: '3×3 alandaki tüm böcekleri öldürür. Faydalı böcekler de ölür, direnç ve kalıntı artar.' },

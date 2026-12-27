@@ -21,7 +21,7 @@ function draw() {
   g.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
   const sh = S.shake; if (sh > 0.3) g.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
   const t = S.t;
-  if (R3) draw3D(t); else if (perde()) return; else { draw2D(t); if (S.risk) for (const r of S.risk) { g.fillStyle = S.units.some(u => u.k === 'bordo' && u.r === r) ? '#6b9a2e' : '#3f8fd0'; g.beginPath(); g.arc(W - 60, rowY(r), 13, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 16px system-ui'; g.textAlign = 'center'; g.fillText('!', W - 60, rowY(r) + 6); g.textAlign = 'left'; } }
+  if (R3) draw3D(t); else if (perde()) return; else { draw2D(t); damlaCiz(t); }
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);

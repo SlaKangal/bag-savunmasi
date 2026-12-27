@@ -107,3 +107,4 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - `src/js/76-gelistir.js`: kurulu araca dokununca "Geliştir" düğmesi. Her araç bir kez gelişir (İlk gece'de kapalı).
 - `src/js/84-gunun-bagi.js`: tarihten üretilen günlük bölüm (4 tema × 5 kural), puan, seri, paylaşım metni. İlk gece geçilince açılır.
 - `tests/gunun_bagi.py [gün sayısı]`: gelecek günleri insan benzeri botla dener. `tests/gunluk.py`: telefon ekranında dokunma testi.
+- v27: yağmur hazırlığı uzadı (4. bölüm ve sağanak günü), bordo bekleme 8→5 sn, damlaya dokununca bordo + geri sayım (77-damla.js, tests/damla.py).

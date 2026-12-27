@@ -225,7 +225,10 @@
   "3": {
     "name": "Yaz sıcağı",
     "emek": 150,
-    "skyEarly": { "until": 45, "every": 6 },
+    "skyEarly": {
+      "until": 45,
+      "every": 6
+    },
     "skyStart": 4,
     "sky": {
       "default": 10
@@ -397,14 +400,14 @@
         "type": "aphid"
       },
       {
-        "t": 20,
+        "t": 8,
         "ev": "fore",
         "text": "Tahmin: yağmur",
-        "sub": "Damla işaretli sıralarda mildiyö bekleniyor. Yağmurdan önce oraya bordo kur.",
+        "sub": "Damla işaretli sıralarda mildiyö bekleniyor. Damlaya dokun, oraya bordo kurulsun.",
         "risk": 2
       },
       {
-        "t": 56,
+        "t": 66,
         "ev": "day",
         "text": "Yağmur",
         "sub": "Yağmurda ilaç işlemez. Önceden kurduğun bordo sırayı koruyor.",
@@ -413,7 +416,7 @@
       },
       {
         "t": {
-          "from": 59,
+          "from": 69,
           "step": 5,
           "count": 6
         },
@@ -422,13 +425,13 @@
       },
       {
         "t": [
-          66,
-          80
+          76,
+          90
         ],
         "type": "aphid"
       },
       {
-        "t": 92,
+        "t": 102,
         "ev": "day",
         "text": "Güneş açtı",
         "sub": "Bordo makineleri yeniden çalışıyor. Sıradaki yağmura hazırlan.",
@@ -437,22 +440,22 @@
       },
       {
         "t": [
-          96,
-          108,
+          106,
           118,
-          128
+          128,
+          138
         ],
         "type": "aphid"
       },
       {
-        "t": 104,
+        "t": 108,
         "ev": "fore",
         "text": "Tahmin: sağanak",
         "sub": "Bu kez üç sırada mildiyö bekleniyor. Damlalara bak, bordoyu şimdiden kur.",
         "risk": 3
       },
       {
-        "t": 142,
+        "t": 158,
         "ev": "day",
         "text": "Sağanak",
         "sub": "Korunan sıralarda mildiyö zayıf gelecek.",
@@ -461,7 +464,7 @@
       },
       {
         "t": {
-          "from": 145,
+          "from": 161,
           "step": 3.5,
           "count": 11
         },
@@ -470,14 +473,14 @@
       },
       {
         "t": [
-          150,
-          162,
-          174
+          166,
+          178,
+          190
         ],
         "type": "aphid"
       },
       {
-        "t": 186,
+        "t": 202,
         "ev": "day",
         "text": "Gökkuşağı",
         "sub": "Yağmur dindi. Kalan mildiyöyü temizle.",
@@ -487,7 +490,7 @@
       },
       {
         "t": {
-          "from": 190,
+          "from": 206,
           "step": 5,
           "count": 6
         },

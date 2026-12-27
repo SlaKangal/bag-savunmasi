@@ -8,6 +8,7 @@ cv.addEventListener('pointerdown', e => {
   // kart seç
   { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (S.sel !== c.k) bilgi(c.k, true); else bilgiKapat(); if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { if (ilkBt()) return; prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { why(c); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
   if (p.x > 898 && p.x < 960 && p.y >= 0 && p.y < (R3 ? 72 : 52)) { pauseMenu(); return; }
+  if (damlaDokun(q)) return;
   if (!S.sel && gelDokun(q)) return;
   if (!S.sel && bilgiDokun(q, p)) return;
   if (!S.sel) { const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u && u.k === 'kukurt') { gelSec(u); u.off = !u.off; S.fx.push({ x: u.x, y: u.y - 50, t: 1.2, text: u.off ? 'kükürt kapandı' : 'kükürt açıldı', c: u.off ? '#7a6a52' : '#c79a00' }); tone(u.off ? 330 : 660, 0.08, 'square', 0.06); return; } }

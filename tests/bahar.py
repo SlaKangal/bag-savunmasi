@@ -14,7 +14,7 @@ JS = """([tip,seed,o])=>{ const B=window.__b; let a=seed; const R=Math.random; M
     if(komp<2){ koy('kompost',komp,[0]); continue; }
     if(tip==='hazir'&&S.risk&&!yag){ const r=S.risk.find(r=>!has('bordo',r)); if(r!=null){ if(bit&&bit.x<640){ koy('ladybug',bit.r,[1,2]); if(S.emek<175) continue; } koy('bordo',r,[2,3,1]); continue; } }
     if(tip==='gec'){ const m=S.pests.filter(p=>p.type==='mildew').sort((x,y)=>x.x-y.x).find(p=>!has('bordo',p.r)); if(m){ koy('bordo',m.r,[2,3,1]); if(!(bit&&bit.x<420)) continue; } }
-    if(tip==='kor'&&S.gt>20){ const r=plan.find(r=>!has('bordo',r)); if(r!=null&&S.units.filter(u=>u.k==='bordo').length<(S.gt>104?3:2)){ koy('bordo',r,[2,3,1]); } }
+    if(tip==='kor'&&S.gt>20){ const r=plan.find(r=>!has('bordo',r)); if(r!=null&&S.units.filter(u=>u.k==='bordo').length<(S.gt>108?3:2)){ koy('bordo',r,[2,3,1]); } }
     if(bit) koy('ladybug',bit.r,[1,2,3]);
     if(tip!=='yok'&&!S.risk||yag){ const m=S.pests.filter(p=>p.type==='mildew').sort((x,y)=>x.x-y.x).find(p=>say('bordo',p.r)<(tip==='yok'?0:tip==='kor'?1:2)); if(m) koy('bordo',m.r,[2,3,1]); }
     if(S.emek>150&&komp<5) koy('kompost',[0,1,2,3,4].find(r=>!has('kompost',r)),[0]); }
