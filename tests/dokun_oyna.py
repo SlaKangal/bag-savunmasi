@@ -8,7 +8,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         ctx = await b.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True, service_workers='block'); await ctx.route(lambda u: 'google' in u, lambda r: r.abort())
-        await ctx.add_init_script("localStorage.setItem('bag.hkOff','true')")
+        await ctx.add_init_script("localStorage.setItem('bag.hkOff','true');localStorage.setItem('bag.dikOk','true')")
         pg = await ctx.new_page(); await pg.goto(f'http://localhost:{srv.server_port}/?hepsi', wait_until='domcontentloaded'); await pg.wait_for_function('()=>window.__b && window.__b.R3', timeout=60000)
         await pg.set_viewport_size({'width': 844, 'height': 390}); await pg.wait_for_timeout(1200)
         for lv, el, cards in [x for x in [(1, '#l1', ['trap', 'ladybug']), (3, '#l3', ['kompost', 'kompost', 'kukurt', 'ladybug'])] if len(sys.argv) < 2 or str(x[0]) == sys.argv[1]]:
