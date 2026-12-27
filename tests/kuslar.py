@@ -14,7 +14,7 @@ async def main():
             def rep(t, ok, x=''): print('PASS' if ok else 'FAIL', ad, t, x, flush=True)
             sh = lambda n: pg.screenshot(path=f'{OUT}/kus_{ad}_{n}.png'); J = pg.evaluate
             await pg.goto(f'http://localhost:{s.server_port}/{q}', wait_until='domcontentloaded'); await pg.wait_for_function("()=>window.__b && !document.getElementById('yuk').classList.contains('on')", timeout=60000); await pg.wait_for_timeout(600); await sh('harita')
-            await pg.tap('#l6'); await pg.wait_for_timeout(1800); rep('bölüm açıldı', await J("()=>window.__b.S.level===6&&window.__b.S.state==='play'"))
+            await pg.tap('#l6'); await pg.tap('#alt3'); await pg.wait_for_timeout(1800); rep('bölüm açıldı', await J("()=>window.__b.S.level===6&&window.__b.S.state==='play'"))
             await J("()=>{ window.requestAnimationFrame=()=>0; window.ileri=n=>{const B=window.__b;for(let i=0;i<n*60;i++){B.update(1/60);}B.S.tokens=[];B.S.banner=null;B.draw();}; const S=window.__b.S; S.plan=S.plan.filter(e=>e.ev&&e.t<1).concat([{t:999,type:'aphid',r:0}]); S.pi=0; S.emek=900; S.tavuk=null; document.getElementById('tip').classList.remove('on'); }")
             bx = await J("()=>{const r=document.getElementById('cv').getBoundingClientRect();return [r.left,r.top,r.width/960]}")
             async def tap(q): await pg.touchscreen.tap(bx[0]+q['x']*bx[2], bx[1]+q['y']*bx[2])

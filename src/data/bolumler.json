@@ -646,5 +646,151 @@
         "type": "aphid"
       }
     ]
+  },
+  "61": {
+    "name": "İlk sürü",
+    "emek": 175,
+    "skyEarly": {
+      "until": 40,
+      "every": 6
+    },
+    "skyStart": 3,
+    "sky": {
+      "default": 8
+    },
+    "hatchDelay": 12,
+    "cards": [
+      "kompost",
+      "ladybug",
+      "korkuluk",
+      "kurek"
+    ],
+    "plan": [
+      {
+        "t": 0,
+        "ev": "day",
+        "text": "Ağustos",
+        "sub": "Üzüm tatlandı, sığırcıklar da fark etti.",
+        "weather": "güneşli",
+        "temp": 28
+      },
+      {
+        "t": [
+          16,
+          32,
+          46,
+          60,
+          74
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": [
+          20,
+          34,
+          46,
+          56,
+          64
+        ],
+        "type": "kus"
+      },
+      {
+        "t": 72,
+        "ev": "day",
+        "text": "Akşam sürüsü",
+        "sub": "Bugünün son sürüleri geliyor!",
+        "weather": "güneşli",
+        "temp": 28,
+        "fin": true
+      },
+      {
+        "t": [
+          77,
+          79,
+          88,
+          90
+        ],
+        "type": "kus"
+      },
+      {
+        "t": [
+          84
+        ],
+        "type": "aphid"
+      }
+    ]
+  },
+  "62": {
+    "name": "Alıştılar",
+    "emek": 225,
+    "skyEarly": {
+      "until": 40,
+      "every": 6
+    },
+    "skyStart": 3,
+    "sky": {
+      "default": 8
+    },
+    "hatchDelay": 12,
+    "cards": [
+      "kompost",
+      "ladybug",
+      "korkuluk",
+      "ag",
+      "kurek"
+    ],
+    "plan": [
+      {
+        "t": 0,
+        "ev": "day",
+        "text": "Ağustos ortası",
+        "sub": "Bu kuşlar korkuluğu tanıyor. Nereye konduklarını izle.",
+        "weather": "güneşli",
+        "temp": 28
+      },
+      {
+        "t": [
+          12,
+          22,
+          32,
+          41,
+          50,
+          58,
+          65
+        ],
+        "type": "kus"
+      },
+      {
+        "t": [
+          18,
+          34,
+          48,
+          62,
+          76,
+          88
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": 76,
+        "ev": "day",
+        "text": "Büyük sürüler",
+        "sub": "Hep birlikte aynı sıralara iniyorlar!",
+        "weather": "güneşli",
+        "temp": 28,
+        "fin": true
+      },
+      {
+        "t": [
+          81,
+          83,
+          85,
+          95,
+          97,
+          99
+        ],
+        "type": "kus"
+      }
+    ]
   }
 }

@@ -8,7 +8,10 @@ const MAP = [
   { id: 3, el: 'l3', month: 'Temmuz', icon: 'sicak', title: 'Yaz sıcağı', dur: '~3,5 dk', desc: 'Külleme ve kükürt: sıcakta yanık mı, külleme mi?', best: 'best3' },
   { id: 2, el: 'go', month: 'Eylül', icon: 'uzum', title: 'Dört günlük sezon', dur: '~5 dk', desc: 'Hepsi bir arada: yaprak biti, mildiyö, güve ve ilacın bedeli.', best: 'best' },
   { id: 4, el: 'l4', month: 'Nisan', icon: 'yagmur', title: 'Ertesi bahar', dur: '~4 dk', desc: 'Tahmini oku: yağmurdan önce doğru sıraları koru.', best: 'best4' },
-  { id: 6, el: 'l6', month: 'Ağustos', icon: 'kus', title: 'Sığırcık sürüsü', dur: '~4 dk', desc: 'Kuşlar üzüme göz dikti: kovala, korkut ya da ağ ger.', best: 'best6' }
+  { id: 6, el: 'l6', month: 'Ağustos', icon: 'kus', title: 'Sığırcık sürüsü', dur: '~4 dk', desc: 'Kuşlar üzüme göz dikti: kovala, korkut ya da ağ ger.', best: 'best6', alt: [
+    { a: 1, best: 'best61', title: 'İlk sürü', dur: '~1,5 dk', desc: 'Kovala ve korkuluğu doğru yere dik.' },
+    { a: 2, best: 'best62', title: 'Alıştılar', dur: '~2 dk', desc: 'Hep aynı sıralara geliyorlar. Ağı oraya ger.' },
+    { a: 3, best: 'best6', title: 'Son sürü', dur: '~3,5 dk', desc: 'Kuş, bit ve külleme bir arada.' }] }
 ];
 const MAP_ICON = {
   kus: '<svg viewBox="0 0 40 40"><path d="M7 22c2-8 9-12 16-10 3-4 9-4 11 0l4 2-4 2c0 9-7 15-16 14L6 34l5-6c-2-1-4-3-4-6z" fill="#3d3a52" stroke="#1f1d2c" stroke-width="2" stroke-linejoin="round"/><path d="M13 21c5-3 10-2 13 1-3 5-9 6-13-1z" fill="#68408c"/><circle cx="30" cy="14" r="1.7" fill="#fff"/><path d="M34 13l5 1.500-5 2z" fill="#e6a93c"/></svg>',
@@ -17,6 +20,9 @@ const MAP_ICON = {
   sicak: '<svg viewBox="0 0 40 40"><g stroke="#ff7a2a" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g><circle cx="20" cy="20" r="9" fill="#ff9a3c" stroke="#c2410c" stroke-width="2"/></svg>',
   uzum: '<svg viewBox="0 0 40 40"><path d="M22 4c6-4 13-2 15 3-5 0-9 3-11 7" fill="#7cb342" stroke="#3c6a1d" stroke-width="2"/><g stroke="#3b1048" stroke-width="1.6"><circle cx="13" cy="14" r="5" fill="#8a44a0"/><circle cx="23" cy="14" r="5" fill="#6b2d7e"/><circle cx="18" cy="22" r="5" fill="#8a44a0"/><circle cx="28" cy="22" r="5" fill="#6b2d7e"/><circle cx="8" cy="22" r="5" fill="#6b2d7e"/><circle cx="13" cy="30" r="5" fill="#8a44a0"/><circle cx="23" cy="30" r="5" fill="#8a44a0"/><circle cx="18" cy="37" r="4" fill="#6b2d7e"/></g></svg>'
 };
+// Bölüm yıldızı: kısa seviyeleri varsa toplamı. mTam: o bölümün en çok yıldızı.
+const mYildiz = m => m.alt ? m.alt.reduce((a, x) => a + store.get(x.best, 0), 0) : store.get(m.best, 0), mTam = m => m.alt ? m.alt.length * 3 : 3;
+const altOpen = (m, i) => i === 0 || unlockAll() || store.get(m.best, 0) >= 1 || store.get(m.alt[i - 1].best, 0) >= 1;
 const unlockAll = () => store.get('unlockAll', false) || /[?&]hepsi\b/.test(location.search);
 function levelOpen(i) { return i === 0 || unlockAll() || store.get(MAP[i - 1].best, 0) >= 1; }
 const swOk = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window;
@@ -24,7 +30,7 @@ let offState = swOk ? 'bekle' : '';
 function showOff() { not3(); const e = $('#offl'); if (e) { e.textContent = offState === 'hazir' ? '✓ İnternetsiz hazır' : offState === 'bekle' ? 'Kaydediliyor…' : offState === 'hata' ? 'İnternetsiz kayıt yapılamadı' : ''; } }
 const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#cbbf9e" stroke-width="3.5" stroke-linecap="round"/><rect x="9" y="18" width="22" height="16" rx="5" fill="#cbbf9e"/><circle cx="20" cy="26" r="2.6" fill="#4a4636"/></svg>';
 // Sıradaki bölüm: yıldızı olmayan ilk açık bölüm; hepsi oynandıysa yıldızı eksik ilk bölüm.
-function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
+function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => mYildiz(m) < mTam(m)) || null; }
 // Mevsim yolu: düğümler YOL noktalarında durur, son noktadan sonra patika tepelerin ardına kıvrılır (yeni bölümlere yer).
 const YOL = [[10, 40], [30, 37], [50, 46], [70, 37], [88.5, 46]], YOL_D = ['M-10 122C20 116 46 86 76 80', 'M76 80C126 70 178 70 228 74', 'M228 74C280 76 330 90 380 92', 'M380 92C432 94 480 76 532 74', 'M532 74C580 72 630 88 673 92', 'M673 92C704 94 736 84 770 66'];
 function yolCiz(acik, yeni) { // yeni: kilidi şimdi açılan düğümün sırası
@@ -40,12 +46,12 @@ function startScreen() {
   const sr = siradaki(), acik = MAP.reduce((a, m, i) => levelOpen(i) ? i + 1 : a, 0);
   // Kilidi yeni açılan bölüm bir kez, oyuncunun gözü önünde açılır
   const gor = store.get('acik', null), yeni = !unlockAll() && gor != null && acik > gor ? acik - 1 : -1; if (!unlockAll() && acik !== gor) store.set('acik', acik);
-  const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = store.get(m.best, 0), cur = m === sr;
+  const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = mYildiz(m), cur = m === sr;
     return `<button class="lv${open ? '' : ' locked'}${cur ? ' cur' : ''}${st ? ' ok' : ''}${i === yeni ? ' yeniac' : ''}" id="${m.el}" style="left:${YOL[i][0]}%;top:${YOL[i][1]}%" ${open ? '' : 'disabled'} aria-label="${i + 1}. bölüm, ${m.month}: ${m.title}${open ? `, ${st} yıldız` : ' (kilitli)'}">
       <span class="lvic">${open ? MAP_ICON[m.icon] : KILIT}<i class="lvno">${i + 1}</i>${i === yeni ? `<span class="kac">${KILIT}</span>` : ''}</span><span class="lvyz"><span class="lvmo">${i + 1}. Bölüm · ${m.month}</span><b>${m.title}</b>
-      ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${i}. bölümü bitir</span>`}</span></button>`; }).join('');
-  overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
-  <div class="map">${yolCiz(acik, yeni)}${nodes}<span id="gls"></span></div>
+      ${open && (st || !cur) ? `<span class="lvstars">${m.alt ? `${STAR(st > 0)}<em>${st} / ${mTam(m)}</em>` : [1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${m.alt ? 'Seviyeler' : st ? 'Tekrar' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${i}. bölümü bitir</span>`}</span></button>`; }).join('');
+  overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${topYildiz()} / ${MAP.reduce((a, m) => a + mTam(m), 0)}</span></div>
+  <div class="map">${yolCiz(acik, yeni)}${nodes}<span id="gls"${sr === MAP[0] && store.get('best1', 0) ? ' style="left:25%"' : ''}></span></div>
   <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm __SURUM6__</span><button id="gun"></button><span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
   $('#rehberAc').onclick = () => rehber(startScreen);
   { const t = topYildiz(), s = GELISIM.find(([n]) => n > t); $('#gls').textContent = s ? `Bağına sıradaki: ${s[1]} (${s[0] - t} yıldız kaldı)` : 'Bağın tamamlandı!'; if (R3) R3.gelisim(t); }
@@ -53,11 +59,20 @@ function startScreen() {
   gunKart();
   showOff();
   const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5) { store.set('unlockAll', !store.get('unlockAll', false)); SFX.drum(); startScreen(); } };
-  MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id); }; });
+  MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); if (m.alt) { SFX.count(); altEkran(m); return; } SFX.drum(); startLevel(m.id); }; });
 }
+// Bölümün kısa seviyeleri
+function altEkran(m) {
+  const no = MAP.indexOf(m) + 1, ilk = m.alt.findIndex((x, i) => altOpen(m, i) && !store.get(x.best, 0));
+  overlay(`<div class="hd ahd"><span class="alic">${MAP_ICON[m.icon]}</span><div><h1>${m.title}</h1><p>${no}. Bölüm · ${m.month}</p></div><button class="btn g" id="altGeri">Harita</button></div>
+  <div class="alts">${m.alt.map((x, i) => { const o = altOpen(m, i), st = store.get(x.best, 0); return `<button class="alt${o ? '' : ' kpl'}${i === ilk ? ' cur' : ''}" id="alt${x.a}" ${o ? '' : 'disabled'}><span class="altno">${no}-${x.a}</span><b>${x.title}</b><span class="altd">${o ? x.desc : `Önce ${no}-${x.a - 1}'${x.a === 2 ? 'i' : 'yi'} bitir`}</span><span class="alty">${o ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : KILIT}<i>${x.dur}</i></span></button>`; }).join('')}</div>`, 'hrt');
+  $('#altGeri').onclick = () => { ac(); startScreen(); };
+  m.alt.forEach(x => { const b = $('#alt' + x.a); if (!b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id, x.a); }; });
+}
+const altBul = () => { const m = MAP.find(m => m.id === S.level); return m && m.alt ? m.alt[(S.alt || 3) - 1] : null; };
 function nextOf(id) { const i = MAP.findIndex(m => m.id === id); return i < 0 ? null : MAP[i + 1] || null; }
 function endButtons(id, win) {
-  const nx = nextOf(id), canNext = nx && (win || unlockAll()) && levelOpen(MAP.indexOf(nx)), ileri = canNext && win;
+  const al = altBul(), an = al && al.a < 3 && MAP.find(m => m.id === id).alt[al.a], nx = an || nextOf(id), canNext = nx && (win || unlockAll()) && (an ? win || store.get(al.best, 0) >= 1 : levelOpen(MAP.indexOf(nx))), ileri = canNext && win;
   return `<div class="row"><button class="btn${ileri ? ' g' : ''}" id="again">Tekrar oyna</button>${canNext ? `<button class="btn${ileri ? '' : ' g'}" id="next" aria-label="Sonraki: ${nx.title}">Sonraki</button>` : ''}<button class="btn g" id="menu">Bölümler</button></div>`;
 }
 // ----- Sonuç ekranı -----
@@ -82,7 +97,7 @@ const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const durdu = tur => S.plan.slice(0, S.pi).some(e => e.type === tur) && !((S.lossBy || {})[tur]) && !S.pests.some(p => p.type === tur);
 // Bölümün bütün sonuç ekranı. o: { id, win, hv, stars, prev, title, alt, iyi, sonra, analiz }
 function sonuc(o) {
-  const { id, win, hv, stars, prev } = o, m = MAP.find(x => x.id === id) || { month: '', title: 'Günün Bağı' }, nx = nextOf(id), yeni = id === 5 ? 0 : Math.max(0, stars - prev), gec = win ? 0 : clamp(Math.round(100 * S.gt / Math.max(1, S.plan[S.plan.length - 1].t)), 1, 99);
+  const { id, win, hv, stars, prev } = o, m = MAP.find(x => x.id === id) || { month: '', title: 'Günün Bağı' }, al = altBul(), nx = al ? null : nextOf(id), yeni = id === 5 ? 0 : Math.max(0, stars - prev), gec = win ? 0 : clamp(Math.round(100 * S.gt / Math.max(1, S.plan[S.plan.length - 1].t)), 1, 99);
   const odul = [], ty = topYildiz(), yg = GELISIM.filter(([n]) => n <= ty && n > ty - yeni).pop(); if (R3) R3.gelisim(ty);
   if (yg) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M6 10v10h12V10" fill="none" stroke="#a9d873" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bağına geldi: ${yg[1]}</span>`);
   if (o.odul) odul.push(o.odul); else if (yeni) odul.push(`<span class="odl">${STAR(true)}${yeni} yeni yıldız</span>`); else if (prev) odul.push(`<span class="odl s">En iyi sonucun: ${prev} yıldız</span>`);
@@ -90,7 +105,7 @@ function sonuc(o) {
   if (!win) odul.push(`<span class="odl s">Bölümün %${gec} kadarını geçtin</span>`);
   const satir = (c, ic, b, t) => `<div class="krr ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><p><b>${b}</b>${t}</p></div>`;
   overlay(`<div class="son" id="son"><div class="sonsol">${win ? `<div class="stars" aria-label="${stars} yıldız">${[1, 2, 3].map(i => `<span class="yl">${STAR(false)}${i <= stars ? `<span class="yd" style="--y:${i}">${STAR(true)}</span>` : ''}</span>`).join('')}</div>` : ''}${sepet(hv)}<p class="hsy"><b id="sonYuzde" data-son="${hv}">%${hv}</b> hasat</p></div>
-    <div class="sonsag"><div class="sonhd"><div><h2>${o.title}</h2><p>${o.alt || `${m.month} · ${m.title}`}</p></div><button class="lnk" id="anaAc" aria-expanded="false" aria-controls="analiz">Ayrıntılı analiz</button></div>
+    <div class="sonsag"><div class="sonhd"><div><h2>${o.title}</h2><p>${o.alt || (al ? `${MAP.indexOf(m) + 1}-${al.a} · ${al.title}` : `${m.month} · ${m.title}`)}</p></div><button class="lnk" id="anaAc" aria-expanded="false" aria-controls="analiz">Ayrıntılı analiz</button></div>
     ${satir('iyi', '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>', 'En iyi kararın', o.iyi)}${satir('snr', '<path d="M12 21v-9M12 13C12 8 8 6 4 6c0 5 3 7 8 7zM12 11c0-4 3-7 8-7 0 5-3 7-8 7z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>', 'Bir dahaki sefere', o.sonra)}
     ${odul.length ? `<div class="odul">${odul.join('')}</div>` : ''}${endQuote(id, win)}${endButtons(id, win)}</div></div>
     <div class="analiz" id="analiz" hidden><div class="anahd"><h3>Ayrıntılı analiz</h3><button class="lnk" id="anaKap">Özete dön</button></div>${o.analiz}</div>`, 'snc');
@@ -108,8 +123,8 @@ function sonuc(o) {
   sonra(2300, bitir); sonra(60, () => { $('#ov').onclick = bitir; });
 }
 function wireEnd(id) {
-  $('#again').onclick = () => { ac(); SFX.drum(); if (id === 5) { gunBasla(); return; } closeOv(); newState(id); };
-  const n = $('#next'); if (n) n.onclick = () => { ac(); SFX.drum(); const nx = nextOf(id); if (!unlockAll() && MAP.indexOf(nx) + 1 > store.get('acik', 1)) startScreen(); else startLevel(nx.id); };
+  $('#again').onclick = () => { ac(); SFX.drum(); if (id === 5) { gunBasla(); return; } closeOv(); newState(id, S.alt); };
+  const n = $('#next'); if (n) n.onclick = () => { ac(); SFX.drum(); const al = altBul(); if (al && al.a < 3) { startLevel(id, al.a + 1); return; } const nx = nextOf(id); if (!unlockAll() && MAP.indexOf(nx) + 1 > store.get('acik', 1)) startScreen(); else startLevel(nx.id); };
   $('#menu').onclick = () => { ac(); startScreen(); };
 }
 // Yanlış yoksa verilecek makul hedef.
@@ -126,16 +141,16 @@ function endScreen4() {
 }
 function endScreen6() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), lb = S.lossBy || {}, ku = Math.round(lb.kus || 0), di = Math.round((lb.aphid || 0) + (lb.kulleme || 0)), ag = S.ag.filter(x => x).length, ko = S.korTut || 0, at = S.agTut || 0, kv = S.kusKov || 0;
-  const prev = store.get('best6', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best6', stars);
+  const bk = altBul().best, prev = store.get(bk, 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set(bk, stars);
   const iyi = at >= ko && at ? `Ağların ${at} sürüyü salkıma hiç değdirmeden geri çevirdi.` : ko ? `Korkuluğun ${ko} sürüyü ürküttü.` : kv ? `${kv} sürüyü kendi elinle kovaladın.` : 'Kuşların nasıl geldiğini gördün.';
-  const sonra = di > ku && di > 3 ? 'Kuşlara bakarken böcek ve küllemeyi unutma: o sıralara doğru aracı koy.' : ku > 3 ? (ag < 2 ? 'Korkuluğa alışacaklar: kazandırdığı sürede en az iki sıraya ağ ger.' : 'Sürü konar konmaz dokun; ikinci dokunuşta tamamen giderler.') : hedef(hv, stars, 88);
+  const sonra = di > ku && di > 3 ? 'Kuşlara bakarken böcek ve küllemeyi unutma: o sıralara doğru aracı koy.' : ku > 3 ? (S.alt === 1 ? 'Korkuluğu ortaya yakın dik: üç sırayı birden korur. Alışınca parlak bant tak.' : S.alt === 2 ? 'Sürülerin indiği üç sırayı bul ve ağları önce oraya ger.' : ag < 2 ? 'Korkuluğa alışacaklar: kazandırdığı sürede en az iki sıraya ağ ger.' : 'Sürü konar konmaz dokun; ikinci dokunuşta tamamen giderler.') : hedef(hv, stars, 88);
   sonuc({ id: 6, win, hv, stars, prev, title: !win ? 'Bu kez olmadı' : stars === 3 ? 'Salkımlar sapasağlam!' : 'Bağ sürüyü atlattı', alt: win ? '' : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<div class="stat"><div><b>${S.kusN || 0}</b><span>gelen sürü</span></div><div><b>${at} / ${ko}</b><span>ağ / korkuluk çevirdi</span></div><div><b>${kv}</b><span>elinle kovaladığın</span></div><div><b>%${ku}</b><span>kuş kaybı</span></div></div>
   <div class="facts"><div>Korkuluk ucuzdur ama üç uçuştan sonra kuşlar ona alışır. Ağ pahalıdır, bir kez gerilir ve hep korur.</div>
   <div><b>Gerçekte de böyle:</b> Sığırcık sürüleri olgun üzüme gelir. Korkuluk ve ses gibi ürkütücülerin etkisi, kuşlar alıştıkça azalır; bu yüzden yeri ve türü sık sık değiştirilir. En güvenilir yöntem ağdır.</div></div>` });
 }
 // ----- Bağın gelişimi: toplam yıldız arttıkça bağa yeni bir şey eklenir (yalnızca görünüm) -----
 const GELISIM = [[1, 'Arı kovanları'], [3, 'Onarılan kulübe'], [5, 'Eski kuyu'], [7, 'Korkuluk'], [9, 'Bağ ışıkları'], [12, 'Hasat sofrası'], [15, 'Şenlik bayrakları']];
-const topYildiz = () => MAP.reduce((a, m) => a + store.get(m.best, 0), 0);
+const topYildiz = () => MAP.reduce((a, m) => a + mYildiz(m), 0);
 function endScreen3() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};
   const prev = store.get('best3', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best3', stars);

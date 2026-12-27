@@ -111,3 +111,4 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - v28: 5. bölüm Sığırcık sürüsü (iç kimlik 6, best6; 78-kuslar.js; tests/kuslar.py, tests/kus_denge.py). Korkuluk 3 uçuşta alışılır, ağ kalıcı. Toplam 15 yıldız, 15'te Şenlik bayrakları. İpuçlarındaki <b> hatası düzeltildi.
 - v29: bölüm numaraları, haritada kilit açılışı (store 'acik'), logo 5 dokunuş = test kilidini aç/kapat; tests/seviye.py.
 - v30: kuş kovalamada soluklanma 1,8 sn ve yakınlık şartı; hızlı oyuncu yalnız dokunarak 1 yıldız alır (kus_denge.py 'HIZLI OYUNCU'). Sıla: 5. bölüm zevkli.
+- v31: DENEME: 5. bölüm 3 kısa seviye (5-1 LEVELS[61], 5-2 LEVELS[62], 5-3 = eski bölümün aynısı). Geri dönüş: commit 8458396 (yerel etiket bes-bolum-tek, stable_v30.html). Kayıt: best61, best62, best6. tests/kisa_seviye.py; kus_denge.py 1|2.

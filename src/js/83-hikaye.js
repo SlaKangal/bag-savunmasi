@@ -83,6 +83,10 @@ const STORY = {
     ['zeynep', 'Kuşlar alışır Rıza Abi. Korkuluk vakit kazandırır, ağ ise sırayı tamamen kapatır.'],
     ['zeynep', 'Kuşları öldürmek yok, onlar da bu tarlanın canlısı. Yalnızca salkımdan uzak tutacağız.']
   ] },
+  in62: { place: 'Ağustos ortası', lines: [
+    ['riza', 'Bu sürü benim bağdan geliyor. Korkuluğu tanıyorlar, bir kez ürküp geri konuyorlar!'],
+    ['zeynep', 'Ama hep aynı sıralara iniyorlar. Nereye konduklarını izle, ağı oraya ger.']
+  ] },
   out6: { place: 'Ağustos sonu', lines: [
     ['riza', 'Seninkiler salkım salkım duruyor. Benim korkuluğun şapkasına yuva yapmışlar!'],
     ['dede', 'Kuş da doysun, bağ da dursun. Ayarını bulmuşsun evlat.']
@@ -121,8 +125,8 @@ function playStory(key, done) {
   const finish = () => { store.set('hk_' + key, true); $('#ov').onclick = null; $('#card').classList.remove('stcard'); done(); };
   show();
 }
-function startLevel(id) { goFull(); newState(id); S.paused = true; playStory('in' + id, () => { closeOv(); }); }
-function finishLevel() { if (S.state === 'win') playStory('out' + S.level, () => { $('#card').classList.remove('stcard'); endScreen(); }); else endScreen(); }
+function startLevel(id, alt) { goFull(); newState(id, alt); S.paused = true; playStory(alt > 1 && seen('in' + id) ? 'in' + id + alt : 'in' + id, () => { closeOv(); }); }
+function finishLevel() { if (S.state === 'win' && !(S.alt && S.alt < 3)) playStory('out' + S.level, () => { $('#card').classList.remove('stcard'); endScreen(); }); else endScreen(); }
 function resetStory() { for (const k in STORY) store.set('hk_' + k, false); }
 
 // ================= DURAKLATMA =================
@@ -160,7 +164,7 @@ function pauseMenu() {
   isle(); const iv = setInterval(() => { if (!kart.isConnected || !$('#ov').classList.contains('on')) clearInterval(iv); else isle(); }, 500);
   $('#pResume').onclick = () => { ac(); closeOv(); };
   $('#pRehber').onclick = () => rehber(() => { closeOv(); pauseMenu(); });
-  $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); if (S.level === 5) { gunBasla(); return; } closeOv(); newState(S.level); };
+  $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); if (S.level === 5) { gunBasla(); return; } closeOv(); newState(S.level, S.alt); };
   $('#pMenu').onclick = () => { ac(); hideTip(); S.state = 'menu'; startScreen(); };
   setTimeout(() => { const b = $('#pResume'); if (b) b.focus({ preventScroll: true }); }, 0);
 }

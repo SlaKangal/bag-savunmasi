@@ -19,22 +19,25 @@ const PEST = {
 };
 const shown = () => CARDS.filter(c => S.avail.includes(c.k)), slotOf = k => shown().findIndex(c => c.k === k);
 let S; const THR = 1.5, THRs = '1,5', BT_PREP = 20; let BT_LIFE = 15;
-function newState(level) {
+// Kısa seviyeler: newState(6, 1) → LEVELS[61]. alt yoksa ya da 3 ise bölümün tamamı oynanır.
+const bolumV = (l, a) => LEVELS[a && a < 3 ? l * 10 + a : l];
+function newState(level, alt) {
   level = level || 2;
-  S = { level, dayLabel: '', t: 0, corpses: [], rowDmg: [0, 0, 0, 0, 0], wxv: null, gt: 0, emek: 150, units: [], pests: [], shots: [], sprays: [], tokens: [], parts: [], fx: [], harvest: 100, res: 0, residue: 0, killedGood: 0, ilacUsed: 0, sel: null, cd: {}, skyT: 4, plan: [], pi: 0, banner: null, weather: 'güneşli', day: 1, state: 'play', tut: store.get('tut', 0) ? 99 : 0, caught: 0, killed: 0, paused: false, shake: 0, hover: null, endT: 0, nightOn: false, nightA: 0, nightQ: [], nightCount: 0, nightN: 0, eggs: [0, 0, 0, 0, 0], hatchAt: null, hatchF: 0, larvae: [], flights: [], btFx: 0, btUsed: 0, larvaKilled: 0, btPrep: null, btReady: false, btPrepAt: null, btLife: 0, btSpoiled: 0 };
+  S = { level, alt: alt || 0, dayLabel: '', t: 0, corpses: [], rowDmg: [0, 0, 0, 0, 0], wxv: null, gt: 0, emek: 150, units: [], pests: [], shots: [], sprays: [], tokens: [], parts: [], fx: [], harvest: 100, res: 0, residue: 0, killedGood: 0, ilacUsed: 0, sel: null, cd: {}, skyT: 4, plan: [], pi: 0, banner: null, weather: 'güneşli', day: 1, state: 'play', tut: store.get('tut', 0) ? 99 : 0, caught: 0, killed: 0, paused: false, shake: 0, hover: null, endT: 0, nightOn: false, nightA: 0, nightQ: [], nightCount: 0, nightN: 0, eggs: [0, 0, 0, 0, 0], hatchAt: null, hatchF: 0, larvae: [], flights: [], btFx: 0, btUsed: 0, larvaKilled: 0, btPrep: null, btReady: false, btPrepAt: null, btLife: 0, btSpoiled: 0 };
   CARDS.forEach(c => S.cd[c.k] = 0);
-  const LV = LEVELS[level];
+  const LV = bolumV(level, alt);
   S.avail = LV.cards === 'all' ? CARDS.map(c => c.k) : LV.cards.slice(); S.emek = LV.emek; S.skyT = LV.skyStart;
   if (level === 3 || level === 4 || level === 6) S.tut = 99;
   S.kus = []; S.ag = [0, 0, 0, 0, 0];
   S.koru = [false, false, false, false, false]; S.risk = null; S.riskI = 0;
   if (level !== 1) S.tavuk = { st: 'bekle', r: 2, x: 0 }; // Pamuk: duvarda bekler, bağa ulaşan ilk böceğin sırasını temizler
   if (level === 1) { S.tut = 99; S.emek = window.__l1emek || LV.emek; S.l1 = { t0: 0, step: 0, firstOpen: null, btAt: null, endAt: null, prepAt: null, infoAt: null, morningAt: null, thrAt: null }; }
+  if (level === 6 && alt === 2) { const a = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5); S.kusSev = a.slice(0, 3); } // sürüler hep bu üç sıraya gelir
   if (level === 5) gunKur();
   buildPlan();
 }
 function buildPlan() {
-  const LV = LEVELS[S.level], P = [];
+  const LV = bolumV(S.level, S.alt), P = [];
   const pick = n => {
     if (typeof n === 'number') return n;
     if (n.choice) { let r = Math.random(), o = n.choice[n.choice.length - 1]; for (const c of n.choice) { if (r < c.p) { o = c; break; } r -= c.p; } return pick(o); }

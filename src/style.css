@@ -146,3 +146,11 @@ body.uc #cv{position:relative;border-radius:0;box-shadow:none}
 .yeniac .lvgo{animation:gelis .45s 1.5s cubic-bezier(.3,1.6,.5,1) both}@keyframes gelis{from{transform:scale(0)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.kac{display:none}.yolac,.yeniac .lvgo{animation:none}}
 .mapft{flex-wrap:nowrap;white-space:nowrap}.mapft .srm{min-width:0;overflow:hidden;text-overflow:ellipsis}.mapft>*{flex-shrink:0}.mapft .srm{flex-shrink:1}@media (max-width:760px){.mapft{flex-wrap:wrap}}
+/* Kısa seviyeler */
+.lvstars em{font:800 14px/18px system-ui,sans-serif;font-style:normal;margin-left:3px}
+.alic{flex:none!important;width:46px;height:46px;border-radius:50%;background:#fbf0d4;display:flex;align-items:center;justify-content:center}.alic svg{width:30px;height:30px}.hd .btn{flex:none;min-height:44px}
+.alts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:6px 0 8px}
+.alt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:176px;padding:14px 16px;border-radius:16px;background:var(--ic);color:var(--yz);text-align:left;border:2px solid transparent}
+.alt.cur{border-color:var(--isik)}.altno{font:800 26px/1 "Baloo 2",system-ui,sans-serif;color:var(--bs)}.alt b{font-size:18px}.altd{font-size:14px;line-height:1.35;color:var(--yz2)}
+.alty{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between}.alty i{font-style:normal;font-size:13px;color:var(--yz2)}.alty svg{width:22px;height:22px}.alt.kpl{opacity:.62}.alt.kpl .alty svg{width:26px;height:26px}
+.ahd h1{margin:0;line-height:1.15}.ahd p{margin:0}
