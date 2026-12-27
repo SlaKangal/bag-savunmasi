@@ -11,7 +11,6 @@ async def main():
         res = []
         for el, lv, n_in, n_out in [('l1', 1, 3, 2), ('l3', 3, 4, 2), ('go', 2, 4, 4), ('l4', 4, 3, 2), ('l6', 6, 4, 2)]:
             await pg.click('#' + el); await pg.wait_for_timeout(200)
-            if lv == 6: await pg.click('#alt3'); await pg.wait_for_timeout(200)
             gt0 = await pg.evaluate("()=>window.__b.S.gt"); await pg.wait_for_timeout(700); gt1 = await pg.evaluate("()=>window.__b.S.gt")
             k = 0
             while await pg.is_visible('#stNext'): await pg.click('#stNext'); k += 1; await pg.wait_for_timeout(120)

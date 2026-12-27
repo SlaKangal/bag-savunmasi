@@ -167,14 +167,6 @@ body.uc #cv{position:relative;border-radius:0;box-shadow:none}
 .yeniac .lvgo{animation:gelis .45s 1.5s cubic-bezier(.3,1.6,.5,1) both}@keyframes gelis{from{transform:scale(0)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.kac{display:none}.yolac,.yeniac .lvgo{animation:none}}
 .mapft{flex-wrap:nowrap;white-space:nowrap}.mapft .srm{min-width:0;overflow:hidden;text-overflow:ellipsis}.mapft>*{flex-shrink:0}.mapft .srm{flex-shrink:1}@media (max-width:760px){.mapft{flex-wrap:wrap}}
-/* Kısa seviyeler */
-.lvstars em{font:800 14px/18px system-ui,sans-serif;font-style:normal;margin-left:3px}
-.alic{flex:none!important;width:46px;height:46px;border-radius:50%;background:#fbf0d4;display:flex;align-items:center;justify-content:center}.alic svg{width:30px;height:30px}.hd .btn{flex:none;min-height:44px}
-.alts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:6px 0 8px}
-.alt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:176px;padding:14px 16px;border-radius:16px;background:var(--ic);color:var(--yz);text-align:left;border:2px solid transparent}
-.alt.cur{border-color:var(--isik)}.altno{font:800 26px/1 "Baloo 2",system-ui,sans-serif;color:var(--bs)}.alt b{font-size:18px}.altd{font-size:14px;line-height:1.35;color:var(--yz2)}
-.alty{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between}.alty i{font-style:normal;font-size:13px;color:var(--yz2)}.alty svg{width:22px;height:22px}.alt.kpl{opacity:.62}.alt.kpl .alty svg{width:26px;height:26px}
-.ahd h1{margin:0;line-height:1.15}.ahd p{margin:0}
 </style>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div id="yuk" class="on" role="status"><div class="yk"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g fill="#8a57b4"><circle cx="22" cy="24" r="8"/><circle cx="36" cy="24" r="8"/><circle cx="29" cy="36" r="8"/><circle cx="43" cy="35" r="7"/><circle cx="36" cy="47" r="7"/></g><path d="M31 16q0-8 8-11" stroke="#b77c4c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 12q12-8 18 2-10 6-18-2z" fill="#86b440"/></svg><b>Bağ hazırlanıyor…</b></div></div>
@@ -771,7 +763,7 @@ function buildBG() {
 buildBG();
 
 // ================= OYUN VERİSİ =================
-const LEVELS = {"1":{"name":"İlk gece","emek":200,"skyStart":6,"sky":{"default":6},"hatchDelay":8,"cards":["ladybug","trap","bt","kurek"],"plan":[{"t":0,"ev":"day","text":"İlk gece","sub":"Akşam oluyor. Bu gece salkım güvesi uçacak.","weather":"güneşli"},{"t":16,"ev":"night","n":{"choice":[{"p":0.5,"range":[20,26]},{"p":0.5,"range":[2,4]}]}},{"t":[5,28,34,40,46,52],"type":"aphid","fast":true}]},"2":{"name":"Dört günlük sezon","emek":150,"skyStart":4,"sky":{"default":12,"yağmurlu":14},"hatchDelay":12,"cards":["kompost","ladybug","trap","bordo","bt","ilac","kurek"],"plan":[{"t":0,"ev":"day","text":"1. gün","sub":"Güneşli. Yaprak bitleri uyanıyor.","weather":"güneşli"},{"t":[20,30,38,46,52,57],"type":"aphid"},{"t":50,"ev":"fore","text":"Tahmin: yarın yağmur","sub":"Nemli havada mildiyö yayılır. Bordo bulamacı hazırla."},{"t":62,"ev":"day","text":"2. gün","sub":"Yağmurlu ve nemli.","weather":"yağmurlu"},{"t":[68,76,86,94,100,108],"type":"mildew"},{"t":[70,74,82,86,92,96,104,110],"type":"aphid"},{"t":114,"ev":"fore","text":"Tuzaklarda ilk kelebekler","sub":"Bu gece salkım güvesi uçacak. Tuzak kur; sabah sayıma bak."},{"t":124,"ev":"day","text":"3. gün","sub":"Bu gece güve uçuşu var.","weather":"güneşli"},{"t":[126,132],"type":"aphid"},{"t":136,"ev":"night","n":{"range":[16,25]}},{"t":[164,170,176,182,188],"type":"aphid","big":[176]},{"t":192,"ev":"fore","text":"Hasada 3 gün","sub":"Güvenin 2. nesli bu gece uçacak. Ardından son dalga."},{"t":204,"ev":"day","text":"Hasat öncesi","sub":"2. nesil uçuşu ve son dalga!","weather":"nemli","fin":true},{"t":207,"ev":"night","n":{"range":[6,23]}},{"t":{"from":228,"step":2.6,"count":14},"type":"aphid","big":{"every":4,"offset":3}},{"t":[230,236,242,248,254],"type":"mildew"}]},"3":{"name":"Yaz sıcağı","emek":150,"skyEarly":{"until":45,"every":6},"skyStart":4,"sky":{"default":10},"hatchDelay":12,"cards":["kompost","ladybug","kukurt","kurek"],"plan":[{"t":0,"ev":"day","text":"1. gün","sub":"Yaz geldi: 26°C ve kuru. Külleme ılık havayı sever.","weather":"güneşli","temp":26},{"t":[10,24,36,50,62],"type":"aphid"},{"t":[18,30,42,54,64,72],"type":"kulleme"},{"t":68,"ev":"fore","text":"Tahmin: sıcak dalga","sub":"Yarın öğlen 36°C. 32°C üstünde kükürt yaprağı yakar."},{"t":80,"ev":"day","text":"2. gün","sub":"Sabah 29°C, öğlen 36°C'ye çıkacak. Kükürdü ne zaman kapatacağına sen karar ver.","weather":"sıcak","temp":29},{"t":[84,90,96,102,108,114,120],"type":"kulleme"},{"t":[86,94,102,110],"type":"aphid"},{"t":124,"ev":"fore","text":"Tahmin: serinliyor","sub":"Yarın 27°C. Kükürdü yeniden aç."},{"t":132,"ev":"day","text":"3. gün","sub":"27°C. Külleme yeniden hızlanıyor.","weather":"güneşli","temp":27,"fin":true},{"t":{"from":134,"step":4,"count":8},"type":"kulleme"},{"t":{"from":136,"step":5,"count":6},"type":"aphid","big":{"every":3,"offset":2}},{"t":86,"ev":"temp","temp":33},{"t":100,"ev":"temp","temp":36},{"t":112,"ev":"temp","temp":33},{"t":126,"ev":"temp","temp":29}]},"4":{"name":"Ertesi bahar","emek":175,"skyEarly":{"until":45,"every":6},"skyStart":3,"sky":{"default":10},"hatchDelay":12,"cards":["kompost","ladybug","bordo","kurek"],"onceden":true,"plan":[{"t":0,"ev":"day","text":"Nisan","sub":"Asmalar yeni sürdü. Taze yaprak mildiyöyü çok sever.","weather":"güneşli","temp":18},{"t":[14,28,40,52],"type":"aphid"},{"t":8,"ev":"fore","text":"Tahmin: yağmur","sub":"Damla işaretli sıralarda mildiyö bekleniyor. Damlaya dokun, oraya bordo kurulsun.","risk":2},{"t":66,"ev":"day","text":"Yağmur","sub":"Yağmurda ilaç işlemez. Önceden kurduğun bordo sırayı koruyor.","weather":"yağmurlu","temp":14},{"t":{"from":69,"step":5,"count":6},"type":"mildew","risk":true},{"t":[76,90],"type":"aphid"},{"t":102,"ev":"day","text":"Güneş açtı","sub":"Bordo makineleri yeniden çalışıyor. Sıradaki yağmura hazırlan.","weather":"güneşli","temp":17},{"t":[106,118,128,138],"type":"aphid"},{"t":108,"ev":"fore","text":"Tahmin: sağanak","sub":"Bu kez üç sırada mildiyö bekleniyor. Damlalara bak, bordoyu şimdiden kur.","risk":3},{"t":158,"ev":"day","text":"Sağanak","sub":"Korunan sıralarda mildiyö zayıf gelecek.","weather":"yağmurlu","temp":13},{"t":{"from":161,"step":3.5,"count":11},"type":"mildew","risk":true},{"t":[166,178,190],"type":"aphid"},{"t":202,"ev":"day","text":"Gökkuşağı","sub":"Yağmur dindi. Kalan mildiyöyü temizle.","weather":"güneşli","temp":19,"fin":true},{"t":{"from":206,"step":5,"count":6},"type":"aphid","big":{"every":3,"offset":2}}]},"6":{"name":"Sığırcık sürüsü","emek":175,"skyEarly":{"until":45,"every":6},"skyStart":3,"sky":{"default":9},"hatchDelay":12,"cards":["kompost","ladybug","kukurt","korkuluk","ag","kurek"],"plan":[{"t":0,"ev":"day","text":"Ağustos","sub":"Üzüm tatlandı, sığırcıklar da fark etti.","weather":"güneşli","temp":28},{"t":[16,30,42,54],"type":"aphid"},{"t":[24,46],"type":"kus"},{"t":58,"ev":"fore","text":"Sürüler büyüyor","sub":"Korkuluk ucuz ama alışırlar. Ağ pahalı ama kalıcı."},{"t":[68,78,88,98,106],"type":"kus"},{"t":[70,82,94,104],"type":"aphid"},{"t":[74,96],"type":"kulleme"},{"t":114,"ev":"day","text":"Hasada 3 gün","sub":"Üzüm bal gibi oldu, sürüler sıklaştı.","weather":"güneşli","temp":29},{"t":[120,127,135,142,150,157],"type":"kus"},{"t":[118,130,140,152],"type":"aphid","big":[140]},{"t":[122,146],"type":"kulleme"},{"t":166,"ev":"day","text":"Son sürü","sub":"Göç öncesi en kalabalık sürü geliyor!","weather":"güneşli","temp":28,"fin":true},{"t":[171,173,175,184,186,188],"type":"kus"},{"t":[172,180,188],"type":"aphid"}]},"61":{"name":"İlk sürü","emek":175,"skyEarly":{"until":40,"every":6},"skyStart":3,"sky":{"default":8},"hatchDelay":12,"cards":["kompost","ladybug","korkuluk","kurek"],"plan":[{"t":0,"ev":"day","text":"Ağustos","sub":"Üzüm tatlandı, sığırcıklar da fark etti.","weather":"güneşli","temp":28},{"t":[16,32,46,60,74],"type":"aphid"},{"t":[20,34,46,56,64],"type":"kus"},{"t":72,"ev":"day","text":"Akşam sürüsü","sub":"Bugünün son sürüleri geliyor!","weather":"güneşli","temp":28,"fin":true},{"t":[77,79,88,90],"type":"kus"},{"t":[84],"type":"aphid"}]},"62":{"name":"Alıştılar","emek":225,"skyEarly":{"until":40,"every":6},"skyStart":3,"sky":{"default":8},"hatchDelay":12,"cards":["kompost","ladybug","korkuluk","ag","kurek"],"plan":[{"t":0,"ev":"day","text":"Ağustos ortası","sub":"Bu kuşlar korkuluğu tanıyor. Nereye konduklarını izle.","weather":"güneşli","temp":28},{"t":[12,22,32,41,50,58,65],"type":"kus"},{"t":[18,34,48,62,76,88],"type":"aphid"},{"t":76,"ev":"day","text":"Büyük sürüler","sub":"Hep birlikte aynı sıralara iniyorlar!","weather":"güneşli","temp":28,"fin":true},{"t":[81,83,85,95,97,99],"type":"kus"}]}};
+const LEVELS = {"1":{"name":"İlk gece","emek":200,"skyStart":6,"sky":{"default":6},"hatchDelay":8,"cards":["ladybug","trap","bt","kurek"],"plan":[{"t":0,"ev":"day","text":"İlk gece","sub":"Akşam oluyor. Bu gece salkım güvesi uçacak.","weather":"güneşli"},{"t":16,"ev":"night","n":{"choice":[{"p":0.5,"range":[20,26]},{"p":0.5,"range":[2,4]}]}},{"t":[5,28,34,40,46,52],"type":"aphid","fast":true}]},"2":{"name":"Dört günlük sezon","emek":150,"skyStart":4,"sky":{"default":12,"yağmurlu":14},"hatchDelay":12,"cards":["kompost","ladybug","trap","bordo","bt","ilac","kurek"],"plan":[{"t":0,"ev":"day","text":"1. gün","sub":"Güneşli. Yaprak bitleri uyanıyor.","weather":"güneşli"},{"t":[20,30,38,46,52,57],"type":"aphid"},{"t":50,"ev":"fore","text":"Tahmin: yarın yağmur","sub":"Nemli havada mildiyö yayılır. Bordo bulamacı hazırla."},{"t":62,"ev":"day","text":"2. gün","sub":"Yağmurlu ve nemli.","weather":"yağmurlu"},{"t":[68,76,86,94,100,108],"type":"mildew"},{"t":[70,74,82,86,92,96,104,110],"type":"aphid"},{"t":114,"ev":"fore","text":"Tuzaklarda ilk kelebekler","sub":"Bu gece salkım güvesi uçacak. Tuzak kur; sabah sayıma bak."},{"t":124,"ev":"day","text":"3. gün","sub":"Bu gece güve uçuşu var.","weather":"güneşli"},{"t":[126,132],"type":"aphid"},{"t":136,"ev":"night","n":{"range":[16,25]}},{"t":[164,170,176,182,188],"type":"aphid","big":[176]},{"t":192,"ev":"fore","text":"Hasada 3 gün","sub":"Güvenin 2. nesli bu gece uçacak. Ardından son dalga."},{"t":204,"ev":"day","text":"Hasat öncesi","sub":"2. nesil uçuşu ve son dalga!","weather":"nemli","fin":true},{"t":207,"ev":"night","n":{"range":[6,23]}},{"t":{"from":228,"step":2.6,"count":14},"type":"aphid","big":{"every":4,"offset":3}},{"t":[230,236,242,248,254],"type":"mildew"}]},"3":{"name":"Yaz sıcağı","emek":150,"skyEarly":{"until":45,"every":6},"skyStart":4,"sky":{"default":10},"hatchDelay":12,"cards":["kompost","ladybug","kukurt","kurek"],"plan":[{"t":0,"ev":"day","text":"1. gün","sub":"Yaz geldi: 26°C ve kuru. Külleme ılık havayı sever.","weather":"güneşli","temp":26},{"t":[10,24,36,50,62],"type":"aphid"},{"t":[18,30,42,54,64,72],"type":"kulleme"},{"t":68,"ev":"fore","text":"Tahmin: sıcak dalga","sub":"Yarın öğlen 36°C. 32°C üstünde kükürt yaprağı yakar."},{"t":80,"ev":"day","text":"2. gün","sub":"Sabah 29°C, öğlen 36°C'ye çıkacak. Kükürdü ne zaman kapatacağına sen karar ver.","weather":"sıcak","temp":29},{"t":[84,90,96,102,108,114,120],"type":"kulleme"},{"t":[86,94,102,110],"type":"aphid"},{"t":124,"ev":"fore","text":"Tahmin: serinliyor","sub":"Yarın 27°C. Kükürdü yeniden aç."},{"t":132,"ev":"day","text":"3. gün","sub":"27°C. Külleme yeniden hızlanıyor.","weather":"güneşli","temp":27,"fin":true},{"t":{"from":134,"step":4,"count":8},"type":"kulleme"},{"t":{"from":136,"step":5,"count":6},"type":"aphid","big":{"every":3,"offset":2}},{"t":86,"ev":"temp","temp":33},{"t":100,"ev":"temp","temp":36},{"t":112,"ev":"temp","temp":33},{"t":126,"ev":"temp","temp":29}]},"4":{"name":"Ertesi bahar","emek":175,"skyEarly":{"until":45,"every":6},"skyStart":3,"sky":{"default":10},"hatchDelay":12,"cards":["kompost","ladybug","bordo","kurek"],"onceden":true,"plan":[{"t":0,"ev":"day","text":"Nisan","sub":"Asmalar yeni sürdü. Taze yaprak mildiyöyü çok sever.","weather":"güneşli","temp":18},{"t":[14,28,40,52],"type":"aphid"},{"t":8,"ev":"fore","text":"Tahmin: yağmur","sub":"Damla işaretli sıralarda mildiyö bekleniyor. Damlaya dokun, oraya bordo kurulsun.","risk":2},{"t":66,"ev":"day","text":"Yağmur","sub":"Yağmurda ilaç işlemez. Önceden kurduğun bordo sırayı koruyor.","weather":"yağmurlu","temp":14},{"t":{"from":69,"step":5,"count":6},"type":"mildew","risk":true},{"t":[76,90],"type":"aphid"},{"t":102,"ev":"day","text":"Güneş açtı","sub":"Bordo makineleri yeniden çalışıyor. Sıradaki yağmura hazırlan.","weather":"güneşli","temp":17},{"t":[106,118,128,138],"type":"aphid"},{"t":108,"ev":"fore","text":"Tahmin: sağanak","sub":"Bu kez üç sırada mildiyö bekleniyor. Damlalara bak, bordoyu şimdiden kur.","risk":3},{"t":158,"ev":"day","text":"Sağanak","sub":"Korunan sıralarda mildiyö zayıf gelecek.","weather":"yağmurlu","temp":13},{"t":{"from":161,"step":3.5,"count":11},"type":"mildew","risk":true},{"t":[166,178,190],"type":"aphid"},{"t":202,"ev":"day","text":"Gökkuşağı","sub":"Yağmur dindi. Kalan mildiyöyü temizle.","weather":"güneşli","temp":19,"fin":true},{"t":{"from":206,"step":5,"count":6},"type":"aphid","big":{"every":3,"offset":2}}]},"6":{"name":"Sığırcık sürüsü","emek":175,"skyEarly":{"until":45,"every":6},"skyStart":3,"sky":{"default":9},"hatchDelay":12,"cards":["kompost","ladybug","kukurt","korkuluk","ag","kurek"],"plan":[{"t":0,"ev":"day","text":"Ağustos","sub":"Üzüm tatlandı, sığırcıklar da fark etti.","weather":"güneşli","temp":28},{"t":[16,30,42,54],"type":"aphid"},{"t":[24,46],"type":"kus"},{"t":58,"ev":"fore","text":"Sürüler büyüyor","sub":"Korkuluk ucuz ama alışırlar. Ağ pahalı ama kalıcı."},{"t":[68,78,88,98,106],"type":"kus"},{"t":[70,82,94,104],"type":"aphid"},{"t":[74,96],"type":"kulleme"},{"t":114,"ev":"day","text":"Hasada 3 gün","sub":"Üzüm bal gibi oldu, sürüler sıklaştı.","weather":"güneşli","temp":29},{"t":[120,127,135,142,150,157],"type":"kus"},{"t":[118,130,140,152],"type":"aphid","big":[140]},{"t":[122,146],"type":"kulleme"},{"t":166,"ev":"day","text":"Son sürü","sub":"Göç öncesi en kalabalık sürü geliyor!","weather":"güneşli","temp":28,"fin":true},{"t":[171,173,175,184,186,188],"type":"kus"},{"t":[172,180,188],"type":"aphid"}]}};
 const CARDS = [
   { k: 'kompost', n: 'Kompost', cost: 50, cd: 6, hp: 200, desc: 'Toprağı besler, düzenli emek üretir.' },
   { k: 'ladybug', n: 'Uğur böceği', cost: 100, cd: 7, hp: 260, desc: 'Yaprak bitlerine uğur böceği salar. Güveye ve mantara etkisiz.' },
@@ -792,25 +784,22 @@ const PEST = {
 };
 const shown = () => CARDS.filter(c => S.avail.includes(c.k)), slotOf = k => shown().findIndex(c => c.k === k);
 let S; const THR = 1.5, THRs = '1,5', BT_PREP = 20; let BT_LIFE = 15;
-// Kısa seviyeler: newState(6, 1) → LEVELS[61]. alt yoksa ya da 3 ise bölümün tamamı oynanır.
-const bolumV = (l, a) => LEVELS[a && a < 3 ? l * 10 + a : l];
-function newState(level, alt) {
+function newState(level) {
   level = level || 2;
-  S = { level, alt: alt || 0, dayLabel: '', t: 0, corpses: [], rowDmg: [0, 0, 0, 0, 0], wxv: null, gt: 0, emek: 150, units: [], pests: [], shots: [], sprays: [], tokens: [], parts: [], fx: [], harvest: 100, res: 0, residue: 0, killedGood: 0, ilacUsed: 0, sel: null, cd: {}, skyT: 4, plan: [], pi: 0, banner: null, weather: 'güneşli', day: 1, state: 'play', tut: store.get('tut', 0) ? 99 : 0, caught: 0, killed: 0, paused: false, shake: 0, hover: null, endT: 0, nightOn: false, nightA: 0, nightQ: [], nightCount: 0, nightN: 0, eggs: [0, 0, 0, 0, 0], hatchAt: null, hatchF: 0, larvae: [], flights: [], btFx: 0, btUsed: 0, larvaKilled: 0, btPrep: null, btReady: false, btPrepAt: null, btLife: 0, btSpoiled: 0 };
+  S = { level, dayLabel: '', t: 0, corpses: [], rowDmg: [0, 0, 0, 0, 0], wxv: null, gt: 0, emek: 150, units: [], pests: [], shots: [], sprays: [], tokens: [], parts: [], fx: [], harvest: 100, res: 0, residue: 0, killedGood: 0, ilacUsed: 0, sel: null, cd: {}, skyT: 4, plan: [], pi: 0, banner: null, weather: 'güneşli', day: 1, state: 'play', tut: store.get('tut', 0) ? 99 : 0, caught: 0, killed: 0, paused: false, shake: 0, hover: null, endT: 0, nightOn: false, nightA: 0, nightQ: [], nightCount: 0, nightN: 0, eggs: [0, 0, 0, 0, 0], hatchAt: null, hatchF: 0, larvae: [], flights: [], btFx: 0, btUsed: 0, larvaKilled: 0, btPrep: null, btReady: false, btPrepAt: null, btLife: 0, btSpoiled: 0 };
   CARDS.forEach(c => S.cd[c.k] = 0);
-  const LV = bolumV(level, alt);
+  const LV = LEVELS[level];
   S.avail = LV.cards === 'all' ? CARDS.map(c => c.k) : LV.cards.slice(); S.emek = LV.emek; S.skyT = LV.skyStart;
   if (level === 3 || level === 4 || level === 6) S.tut = 99;
   S.kus = []; S.ag = [0, 0, 0, 0, 0];
   S.koru = [false, false, false, false, false]; S.risk = null; S.riskI = 0;
   if (level !== 1) S.tavuk = { st: 'bekle', r: 2, x: 0 }; // Pamuk: duvarda bekler, bağa ulaşan ilk böceğin sırasını temizler
   if (level === 1) { S.tut = 99; S.emek = window.__l1emek || LV.emek; S.l1 = { t0: 0, step: 0, firstOpen: null, btAt: null, endAt: null, prepAt: null, infoAt: null, morningAt: null, thrAt: null }; }
-  if (level === 6 && alt === 2) { const a = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5); S.kusSev = a.slice(0, 3); } // sürüler hep bu üç sıraya gelir
   if (level === 5) gunKur();
   buildPlan();
 }
 function buildPlan() {
-  const LV = bolumV(S.level, S.alt), P = [];
+  const LV = LEVELS[S.level], P = [];
   const pick = n => {
     if (typeof n === 'number') return n;
     if (n.choice) { let r = Math.random(), o = n.choice[n.choice.length - 1]; for (const c of n.choice) { if (r < c.p) { o = c; break; } r -= c.p; } return pick(o); }
@@ -849,7 +838,7 @@ function update(dt) {
     if (e.ev === 'night') { startNight(e.n); continue; }
     if (e.ev === 'temp') { const up = e.temp > S.temp; S.temp = e.temp; S.fx.push({ x: 800, y: R3 ? 92 : 120, t: 1.8, text: `${up ? 'Isınıyor' : 'Serinliyor'}: ${e.temp}°C`, c: e.temp >= 32 ? '#c0571f' : '#6b7a1e' }); tone(up ? 740 : 520, 0.12, 'triangle', 0.07); continue; }
     if (e.ev && e.risk) { const a = [0, 1, 2, 3, 4]; for (let i = 4; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } S.risk = Array.isArray(e.risk) ? e.risk.slice() : a.slice(0, e.risk).sort(); S.riskI = 0; }
-    if (e.ev === 'day' && bolumV(S.level, S.alt).onceden) yagmurKorumasi(e.weather === 'yağmurlu');
+    if (e.ev === 'day' && LEVELS[S.level].onceden) yagmurKorumasi(e.weather === 'yağmurlu');
     if (e.ev) { S.banner = { text: e.text, sub: e.sub, t: 0, fore: e.ev === 'fore', icon: e.ev === 'day' ? (e.weather || 'güneşli') : /yağmur/.test(e.text) ? 'yağmurlu' : /kelebek/.test(e.text) ? 'moth' : 'grape' }; if (e.ev === 'day') { SFX.drum(); S.dayLabel = e.text; S.weather = e.weather || 'güneşli'; S.final = !!e.fin; if (e.temp != null) S.temp = e.temp; } else tone(988, 0.2, 'sine', 0.08); }
     else spawn(e.type, e.r, e);
   }
@@ -868,7 +857,7 @@ function update(dt) {
   }
   S.larvae = S.larvae.filter(l => l.st !== 'done' && l.st !== 'dead');
   // gökten emek
-  S.skyT -= dt; if (S.skyT <= 0) { const sk = bolumV(S.level, S.alt).sky; S.skyT = (S.level === 1 ? window.__l1sky : window.__sky2) || (bolumV(S.level, S.alt).skyEarly && S.gt < bolumV(S.level, S.alt).skyEarly.until ? bolumV(S.level, S.alt).skyEarly.every : 0) || sk[S.weather] || sk.default; const x = X0 + 40 + Math.random() * (CW * COLS - 80); S.tokens.push({ x, y: -20, ty: Y0 + 40 + Math.random() * (CH * ROWS - 80), v: S.yv || 25, life: window.__tl || 12, sky: true }); }
+  S.skyT -= dt; if (S.skyT <= 0) { const sk = LEVELS[S.level].sky; S.skyT = (S.level === 1 ? window.__l1sky : window.__sky2) || (LEVELS[S.level].skyEarly && S.gt < LEVELS[S.level].skyEarly.until ? LEVELS[S.level].skyEarly.every : 0) || sk[S.weather] || sk.default; const x = X0 + 40 + Math.random() * (CW * COLS - 80); S.tokens.push({ x, y: -20, ty: Y0 + 40 + Math.random() * (CH * ROWS - 80), v: S.yv || 25, life: window.__tl || 12, sky: true }); }
   for (const tk of S.tokens) { if (tk.y < tk.ty) tk.y = Math.min(tk.ty, tk.y + 70 * dt); else tk.life -= dt; if (tk.fly) { tk.x += (60 - tk.x) * dt * 6; tk.y += (40 - tk.y) * dt * 6; if (Math.abs(tk.x - 60) < 8) { tk.dead = true; } } }
   for (const tk of S.tokens) if (tk.oto && !tk.fly && tk.y >= tk.ty) { tk.ot = (tk.ot || 0) + dt; if (tk.ot > 0.7) { tk.fly = true; S.emek += tk.v; } }
   S.tokens = S.tokens.filter(t => !t.dead && t.life > 0);
@@ -878,7 +867,7 @@ function update(dt) {
     if (u.k === 'kompost' && u.t >= u.rate) { u.t = 0; S.tokens.push({ x: u.x + (Math.random() - 0.5) * 20, y: u.y - 30, ty: u.y + 10, v: S.yv || 25, oto: !!u.sv, life: window.__tl || 12 }); tone(1046, 0.08, 'sine', 0.05); }
     if (u.k === 'ladybug' && u.t >= (u.sv ? 0.65 : 1.3)) { const tgt = S.pests.some(p => p.r === u.r && p.type === 'aphid' && p.x > u.x - 10 && p.x < W + 10); if (tgt) { u.t = 0; u.fire = 1; S.shots.push({ x: u.x + 16, y: u.y - 20, r: u.r, ph: Math.random() * 6 }); SFX.shoot(); } }
     if (u.k === 'kukurt' && !u.off && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'kulleme' && p.x > u.x && p.x < u.x + CW * (u.sv ? 5.2 : 3.4)); if (tg.length) { u.t = 0; u.fire = 1; const p0 = tg.reduce((a, b) => (a.x < b.x ? a : b)); p0.hp -= 45; p0.hit = 0.15; if (u.sv && tg.length > 1) { const p1 = tg.filter(z => z !== p0).reduce((a, b) => (a.x < b.x ? a : b)); p1.hp -= 45; p1.hit = 0.15; } S.sprays.push({ x: u.x + 30, y: u.y - 12, r: u.r, t: 0.5, uz: !!u.sv, sulfur: true }); SFX.spray(); if (S.temp >= 32) { const b = 0.8; S.harvest -= b; S.lossBurn = (S.lossBurn || 0) + b; S.rowDmg[u.r] += b; S.fx.push({ x: u.x, y: u.y - 46, t: 1.2, text: 'yaprak yanığı', c: '#c0571f' }); } } }
-    if (u.k === 'bordo' && u.t >= 1.8 && !(bolumV(S.level, S.alt).onceden && S.weather === 'yağmurlu')) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'mildew' && p.x > u.x && p.x < u.x + CW * (u.sv ? 5.2 : 3.4)); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= u.sv ? 63 : 42; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 9, r: u.r, uz: !!u.sv, t: 0.5 }); SFX.spray(); } }
+    if (u.k === 'bordo' && u.t >= 1.8 && !(LEVELS[S.level].onceden && S.weather === 'yağmurlu')) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'mildew' && p.x > u.x && p.x < u.x + CW * (u.sv ? 5.2 : 3.4)); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= u.sv ? 63 : 42; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 9, r: u.r, uz: !!u.sv, t: 0.5 }); SFX.spray(); } }
   }
   if (S.tavuk && S.tavuk.st === 'kos') { const k = S.tavuk; k.x += 330 * dt; for (const p of S.pests) if (p.r === k.r && p.type === 'aphid' && p.x < k.x + 26 && p.hp > 0) { p.hp = 0; S.tavukYedi = (S.tavukYedi || 0) + 1; } if (k.x > W + 40) k.st = 'gitti'; }
   // atışlar
@@ -897,7 +886,7 @@ function update(dt) {
     } else {
       const u = S.units.find(u => u.r === p.r && u.k !== 'trap' && p.x - u.x < 34 && p.x - u.x > -6);
       if (u) { p.eat = u; u.hurt = 0.15; u.hp -= PEST[p.type].dps * (lateRush ? 4 : 1) * dt; if (Math.random() < dt * 4) SFX.munch(); if (u.hp <= 0) { u.dead = true; burst(u.x, u.y, 14, '#8a5a34'); SFX.pop(); } }
-      else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1) * (p.type === 'kulleme' && S.temp >= 35 ? 0.35 : 1) * (p.type === 'mildew' && S.weather === 'yağmurlu' && bolumV(S.level, S.alt).onceden && !S.koru[p.r] ? (window.__yh || YAG_HIZ) : 1); }
+      else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1) * (p.type === 'kulleme' && S.temp >= 35 ? 0.35 : 1) * (p.type === 'mildew' && S.weather === 'yağmurlu' && LEVELS[S.level].onceden && !S.koru[p.r] ? (window.__yh || YAG_HIZ) : 1); }
     }
     if (p.x < 150 && p.night) { p.hp = 0; p.reached = true; if (!p.male) { S.eggs[p.r]++; S.larvae.push({ r: p.r, f: S.flights.length, slot: Math.floor(Math.random() * 3), ox: Math.random() * 2 - 1, oy: Math.random(), hatch: null, st: 'egg', t: 0, acc: 0, ph: Math.random() * 6 }); } }
     else if (p.x < 150 && p.type === 'aphid' && S.tavuk && S.tavuk.st === 'bekle' && S.tut >= 99) { tavukKos(p.r); p.x = 151; }
@@ -983,7 +972,7 @@ function startNight(n) {
 }
 function morning() {
   S.nightOn = false; const traps = S.units.filter(u => u.k === 'trap'), k = traps.length, per = k ? S.nightCount / k : null;
-  const fi = S.flights.length, mine = S.larvae.filter(l => l.f === fi), delay = bolumV(S.level, S.alt).hatchDelay;
+  const fi = S.flights.length, mine = S.larvae.filter(l => l.f === fi), delay = LEVELS[S.level].hatchDelay;
   mine.forEach(l => l.hatch = S.gt + delay + Math.random() * 6);
   S.flights.push({ n: S.nightN, k, count: S.nightCount, per, larvae: mine.length, bt: 0, bored: 0 }); S.hatchF = fi;
   traps.forEach(u => { u.last = u.caught; u.caught = 0; }); S.hatchAt = S.gt + delay;
@@ -1557,10 +1546,10 @@ function damlaDokun(q) {
 // Sürü araçların üstünden uçup doğrudan salkıma konar. Dokununca ürker: ilkinde başka sıraya geçer, ikincisinde gider.
 // Korkuluk kendi sırasını ve komşu sıraları korur ama kuşlar 3 kez sonra alışır (parlak bant sıfırlar). Ağ bir sırayı kalıcı kapatır.
 const KUS = { gel: 5.2, gec: 1.5, gaga: 9, zarar: 0.8, konma: 92, yakin: 300, soluk: 1.8 }, ALIS = 3;
-const alisSinir = u => S.alt === 2 ? (u.sv ? 2 : 1) : u.sv ? 4 : ALIS; // 5-2'de kuşlar korkuluğu zaten tanıyor
+const alisSinir = u => u.sv ? 4 : ALIS;
 const korkulukVar = r => S.units.find(u => u.k === 'korkuluk' && !u.dead && Math.abs(u.r - r) <= 1 && (u.alis || 0) < alisSinir(u));
 function kusGel(r) {
-  if (r == null || r < 0) { const dolu = S.kus.filter(k => k.st !== 'kac').map(k => k.r), tum = S.kusSev || [0, 1, 2, 3, 4], a = tum.filter(i => !dolu.includes(i)); r = a.length ? a[Math.floor(Math.random() * a.length)] : tum[Math.floor(Math.random() * tum.length)]; }
+  if (r == null || r < 0) { const dolu = S.kus.filter(k => k.st !== 'kac').map(k => k.r), a = [0, 1, 2, 3, 4].filter(i => !dolu.includes(i)); r = a.length ? a[Math.floor(Math.random() * a.length)] : Math.floor(Math.random() * 5); }
   S.kus.push({ r, r0: r, st: 'gel', t: 0, x: W + 60, h: 2.2, kez: 0, ph: Math.random() * 6 }); S.kusN = (S.kusN || 0) + 1; SFX.kus();
 }
 function kusKac(k, neden) { k.st = 'kac'; k.t = 0; k.r0 = k.r; k.x0 = k.x; SFX.kanat(); if (neden) S.fx.push({ x: 230, y: Math.max(130, rowY(k.r) - 10), t: 1.7, text: neden, c: '#2f7a4c' }); }
@@ -1618,16 +1607,11 @@ function kusCiz(t) {
 }
 function level6Tick() {
   const L = S.l6 || (S.l6 = { step: 0 }), kv = S.units.some(u => u.k === 'korkuluk'), son = (ms, st) => setTimeout(() => { if (S.l6 === L && L.step === st) hideTip(); }, ms);
-  if (S.alt === 2) {
-    if (L.step === 0 && S.kusN >= 3 && S.gt > 20) { L.step = 3; showTip('Dikkat et: sürüler hep aynı üç sıraya geliyor. Ağı o sıralara ger.', 'low'); son(9000, 3); }
-    if (L.step === 3 && S.units.some(u => u.k === 'korkuluk' && u.alis >= alisSinir(u))) { L.step = 6; showTip('Bu kuşlar korkuluğu tanıyor, bir kez ürküyorlar. Kalıcı çözüm ağ.', 'low'); son(8000, 6); }
-    return;
-  }
   if (L.step === 0 && S.kus.some(k => k.st === 'gaga')) { L.step = 1; showTip('Sığırcıklar üzümü yiyor! Dokun, el çırpıp kovala. Halka dolunca yeniden çırpabilirsin.', 'low'); }
   if (L.step === 1 && !S.kus.length && S.gt > 34) { L.step = 2; hideTip(); }
   if (L.step <= 2 && S.gt > 36 && !S.kus.length) { L.step = 3; if (!kv) { S.tutPulse = cardRect(slotOf('korkuluk')); showTip('Hep peşlerinde koşamazsın. Korkuluk kendi sırasını ve iki komşusunu korur.', 'low'); son(9000, 3); } }
   if (L.step === 3 && kv) { L.step = 4; S.tutPulse = null; hideTip(); }
-  if (L.step >= 3 && L.step < 6 && S.units.some(u => u.k === 'korkuluk' && u.alis >= alisSinir(u) && !u.sv)) { L.step = 6; showTip('Kuşlar korkuluğa alıştı. Ona dokunup parlak bant tak' + (S.avail.includes('ag') ? ' ya da sırayı ağ ile kapat.' : '.') + '', 'low'); son(9000, 6); }
+  if (L.step >= 3 && L.step < 6 && S.units.some(u => u.k === 'korkuluk' && u.alis >= alisSinir(u) && !u.sv)) { L.step = 6; showTip('Kuşlar korkuluğa alıştı. Ona dokunup parlak bant tak ya da sırayı ağ ile kapat.', 'low'); son(9000, 6); }
 }
 // ================= ÖĞRETİCİ =================
 // Tek satırlık ipucu şeridi: en altta, son sıranın toprağının altında durur; dokunuşlar altındaki bağa geçer.
@@ -1742,10 +1726,6 @@ const STORY = {
     ['zeynep', 'Kuşlar alışır Rıza Abi. Korkuluk vakit kazandırır, ağ ise sırayı tamamen kapatır.'],
     ['zeynep', 'Kuşları öldürmek yok, onlar da bu tarlanın canlısı. Yalnızca salkımdan uzak tutacağız.']
   ] },
-  in62: { place: 'Ağustos ortası', lines: [
-    ['riza', 'Bu sürü benim bağdan geliyor. Korkuluğu tanıyorlar, bir kez ürküp geri konuyorlar!'],
-    ['zeynep', 'Ama hep aynı sıralara iniyorlar. Nereye konduklarını izle, ağı oraya ger.']
-  ] },
   out6: { place: 'Ağustos sonu', lines: [
     ['riza', 'Seninkiler salkım salkım duruyor. Benim korkuluğun şapkasına yuva yapmışlar!'],
     ['dede', 'Kuş da doysun, bağ da dursun. Ayarını bulmuşsun evlat.']
@@ -1784,8 +1764,8 @@ function playStory(key, done) {
   const finish = () => { store.set('hk_' + key, true); $('#ov').onclick = null; $('#card').classList.remove('stcard'); done(); };
   show();
 }
-function startLevel(id, alt) { goFull(); newState(id, alt); S.paused = true; playStory(alt > 1 && seen('in' + id) ? 'in' + id + alt : 'in' + id, () => { closeOv(); }); }
-function finishLevel() { if (S.state === 'win' && !(S.alt && S.alt < 3)) playStory('out' + S.level, () => { $('#card').classList.remove('stcard'); endScreen(); }); else endScreen(); }
+function startLevel(id) { goFull(); newState(id); S.paused = true; playStory('in' + id, () => { closeOv(); }); }
+function finishLevel() { if (S.state === 'win') playStory('out' + S.level, () => { $('#card').classList.remove('stcard'); endScreen(); }); else endScreen(); }
 function resetStory() { for (const k in STORY) store.set('hk_' + k, false); }
 
 // ================= DURAKLATMA =================
@@ -1823,7 +1803,7 @@ function pauseMenu() {
   isle(); const iv = setInterval(() => { if (!kart.isConnected || !$('#ov').classList.contains('on')) clearInterval(iv); else isle(); }, 500);
   $('#pResume').onclick = () => { ac(); closeOv(); };
   $('#pRehber').onclick = () => rehber(() => { closeOv(); pauseMenu(); });
-  $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); if (S.level === 5) { gunBasla(); return; } closeOv(); newState(S.level, S.alt); };
+  $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); if (S.level === 5) { gunBasla(); return; } closeOv(); newState(S.level); };
   $('#pMenu').onclick = () => { ac(); hideTip(); S.state = 'menu'; startScreen(); };
   setTimeout(() => { const b = $('#pResume'); if (b) b.focus({ preventScroll: true }); }, 0);
 }
@@ -1896,10 +1876,7 @@ const MAP = [
   { id: 3, el: 'l3', month: 'Temmuz', icon: 'sicak', title: 'Yaz sıcağı', dur: '~3,5 dk', desc: 'Külleme ve kükürt: sıcakta yanık mı, külleme mi?', best: 'best3' },
   { id: 2, el: 'go', month: 'Eylül', icon: 'uzum', title: 'Dört günlük sezon', dur: '~5 dk', desc: 'Hepsi bir arada: yaprak biti, mildiyö, güve ve ilacın bedeli.', best: 'best' },
   { id: 4, el: 'l4', month: 'Nisan', icon: 'yagmur', title: 'Ertesi bahar', dur: '~4 dk', desc: 'Tahmini oku: yağmurdan önce doğru sıraları koru.', best: 'best4' },
-  { id: 6, el: 'l6', month: 'Ağustos', icon: 'kus', title: 'Sığırcık sürüsü', dur: '~4 dk', desc: 'Kuşlar üzüme göz dikti: kovala, korkut ya da ağ ger.', best: 'best6', alt: [
-    { a: 1, best: 'best61', title: 'İlk sürü', dur: '~1,5 dk', desc: 'Kovala ve korkuluğu doğru yere dik.' },
-    { a: 2, best: 'best62', title: 'Alıştılar', dur: '~2 dk', desc: 'Hep aynı sıralara geliyorlar. Ağı oraya ger.' },
-    { a: 3, best: 'best6', title: 'Son sürü', dur: '~3,5 dk', desc: 'Kuş, bit ve külleme bir arada.' }] }
+  { id: 6, el: 'l6', month: 'Ağustos', icon: 'kus', title: 'Sığırcık sürüsü', dur: '~4 dk', desc: 'Kuşlar üzüme göz dikti: kovala, korkut ya da ağ ger.', best: 'best6' }
 ];
 const MAP_ICON = {
   kus: '<svg viewBox="0 0 40 40"><path d="M7 22c2-8 9-12 16-10 3-4 9-4 11 0l4 2-4 2c0 9-7 15-16 14L6 34l5-6c-2-1-4-3-4-6z" fill="#3d3a52" stroke="#1f1d2c" stroke-width="2" stroke-linejoin="round"/><path d="M13 21c5-3 10-2 13 1-3 5-9 6-13-1z" fill="#68408c"/><circle cx="30" cy="14" r="1.7" fill="#fff"/><path d="M34 13l5 1.500-5 2z" fill="#e6a93c"/></svg>',
@@ -1908,9 +1885,6 @@ const MAP_ICON = {
   sicak: '<svg viewBox="0 0 40 40"><g stroke="#ff7a2a" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g><circle cx="20" cy="20" r="9" fill="#ff9a3c" stroke="#c2410c" stroke-width="2"/></svg>',
   uzum: '<svg viewBox="0 0 40 40"><path d="M22 4c6-4 13-2 15 3-5 0-9 3-11 7" fill="#7cb342" stroke="#3c6a1d" stroke-width="2"/><g stroke="#3b1048" stroke-width="1.6"><circle cx="13" cy="14" r="5" fill="#8a44a0"/><circle cx="23" cy="14" r="5" fill="#6b2d7e"/><circle cx="18" cy="22" r="5" fill="#8a44a0"/><circle cx="28" cy="22" r="5" fill="#6b2d7e"/><circle cx="8" cy="22" r="5" fill="#6b2d7e"/><circle cx="13" cy="30" r="5" fill="#8a44a0"/><circle cx="23" cy="30" r="5" fill="#8a44a0"/><circle cx="18" cy="37" r="4" fill="#6b2d7e"/></g></svg>'
 };
-// Bölüm yıldızı: kısa seviyeleri varsa toplamı. mTam: o bölümün en çok yıldızı.
-const mYildiz = m => m.alt ? m.alt.reduce((a, x) => a + store.get(x.best, 0), 0) : store.get(m.best, 0), mTam = m => m.alt ? m.alt.length * 3 : 3;
-const altOpen = (m, i) => i === 0 || unlockAll() || store.get(m.best, 0) >= 1 || store.get(m.alt[i - 1].best, 0) >= 1;
 const unlockAll = () => store.get('unlockAll', false) || /[?&]hepsi\b/.test(location.search);
 function levelOpen(i) { return i === 0 || unlockAll() || store.get(MAP[i - 1].best, 0) >= 1; }
 const swOk = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window;
@@ -1918,7 +1892,7 @@ let offState = swOk ? 'bekle' : '';
 function showOff() { not3(); const e = $('#offl'); if (e) { e.textContent = offState === 'hazir' ? '✓ İnternetsiz hazır' : offState === 'bekle' ? 'Kaydediliyor…' : offState === 'hata' ? 'İnternetsiz kayıt yapılamadı' : ''; } }
 const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#cbbf9e" stroke-width="3.5" stroke-linecap="round"/><rect x="9" y="18" width="22" height="16" rx="5" fill="#cbbf9e"/><circle cx="20" cy="26" r="2.6" fill="#4a4636"/></svg>';
 // Sıradaki bölüm: yıldızı olmayan ilk açık bölüm; hepsi oynandıysa yıldızı eksik ilk bölüm.
-function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => mYildiz(m) < mTam(m)) || null; }
+function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
 // Mevsim yolu: düğümler YOL noktalarında durur, son noktadan sonra patika tepelerin ardına kıvrılır (yeni bölümlere yer).
 const YOL = [[10, 40], [30, 37], [50, 46], [70, 37], [88.5, 46]], YOL_D = ['M-10 122C20 116 46 86 76 80', 'M76 80C126 70 178 70 228 74', 'M228 74C280 76 330 90 380 92', 'M380 92C432 94 480 76 532 74', 'M532 74C580 72 630 88 673 92', 'M673 92C704 94 736 84 770 66'];
 function yolCiz(acik, yeni) { // yeni: kilidi şimdi açılan düğümün sırası
@@ -1934,33 +1908,24 @@ function startScreen() {
   const sr = siradaki(), acik = MAP.reduce((a, m, i) => levelOpen(i) ? i + 1 : a, 0);
   // Kilidi yeni açılan bölüm bir kez, oyuncunun gözü önünde açılır
   const gor = store.get('acik', null), yeni = !unlockAll() && gor != null && acik > gor ? acik - 1 : -1; if (!unlockAll() && acik !== gor) store.set('acik', acik);
-  const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = mYildiz(m), cur = m === sr;
+  const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = store.get(m.best, 0), cur = m === sr;
     return `<button class="lv${open ? '' : ' locked'}${cur ? ' cur' : ''}${st ? ' ok' : ''}${i === yeni ? ' yeniac' : ''}" id="${m.el}" style="left:${YOL[i][0]}%;top:${YOL[i][1]}%" ${open ? '' : 'disabled'} aria-label="${i + 1}. bölüm, ${m.month}: ${m.title}${open ? `, ${st} yıldız` : ' (kilitli)'}">
       <span class="lvic">${open ? MAP_ICON[m.icon] : KILIT}<i class="lvno">${i + 1}</i>${i === yeni ? `<span class="kac">${KILIT}</span>` : ''}</span><span class="lvyz"><span class="lvmo">${i + 1}. Bölüm · ${m.month}</span><b>${m.title}</b>
-      ${open && (st || !cur) ? `<span class="lvstars">${m.alt ? `${STAR(st > 0)}<em>${st} / ${mTam(m)}</em>` : [1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${m.alt ? 'Seviyeler' : st ? 'Tekrar' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${i}. bölümü bitir</span>`}</span></button>`; }).join('');
-  overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${topYildiz()} / ${MAP.reduce((a, m) => a + mTam(m), 0)}</span></div>
-  <div class="map">${yolCiz(acik, yeni)}${nodes}<span id="gls"${sr === MAP[0] && store.get('best1', 0) ? ' style="left:25%"' : ''}></span></div>
-  <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm 9f1c23</span><button id="gun"></button><span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
+      ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${i}. bölümü bitir</span>`}</span></button>`; }).join('');
+  overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
+  <div class="map">${yolCiz(acik, yeni)}${nodes}<span id="gls"></span></div>
+  <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm cfddca</span><button id="gun"></button><span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
   $('#rehberAc').onclick = () => rehber(startScreen);
   { const t = topYildiz(), s = GELISIM.find(([n]) => n > t); $('#gls').textContent = s ? `Bağına sıradaki: ${s[1]} (${s[0] - t} yıldız kaldı)` : 'Bağın tamamlandı!'; if (R3) R3.gelisim(t); }
   if (yeni > 0) { const c = $('#card'); setTimeout(() => { if (c.querySelector('.yeniac')) { SFX.ready(); buzz(25); } }, 1050); }
   gunKart();
   showOff();
   const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5) { store.set('unlockAll', !store.get('unlockAll', false)); SFX.drum(); startScreen(); } };
-  MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); if (m.alt) { SFX.count(); altEkran(m); return; } SFX.drum(); startLevel(m.id); }; });
+  MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id); }; });
 }
-// Bölümün kısa seviyeleri
-function altEkran(m) {
-  const no = MAP.indexOf(m) + 1, ilk = m.alt.findIndex((x, i) => altOpen(m, i) && !store.get(x.best, 0));
-  overlay(`<div class="hd ahd"><span class="alic">${MAP_ICON[m.icon]}</span><div><h1>${m.title}</h1><p>${no}. Bölüm · ${m.month}</p></div><button class="btn g" id="altGeri">Harita</button></div>
-  <div class="alts">${m.alt.map((x, i) => { const o = altOpen(m, i), st = store.get(x.best, 0); return `<button class="alt${o ? '' : ' kpl'}${i === ilk ? ' cur' : ''}" id="alt${x.a}" ${o ? '' : 'disabled'}><span class="altno">${no}-${x.a}</span><b>${x.title}</b><span class="altd">${o ? x.desc : `Önce ${no}-${x.a - 1}'${x.a === 2 ? 'i' : 'yi'} bitir`}</span><span class="alty">${o ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : KILIT}<i>${x.dur}</i></span></button>`; }).join('')}</div>`, 'hrt');
-  $('#altGeri').onclick = () => { ac(); startScreen(); };
-  m.alt.forEach(x => { const b = $('#alt' + x.a); if (!b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id, x.a); }; });
-}
-const altBul = () => { const m = MAP.find(m => m.id === S.level); return m && m.alt ? m.alt[(S.alt || 3) - 1] : null; };
 function nextOf(id) { const i = MAP.findIndex(m => m.id === id); return i < 0 ? null : MAP[i + 1] || null; }
 function endButtons(id, win) {
-  const al = altBul(), an = al && al.a < 3 && MAP.find(m => m.id === id).alt[al.a], nx = an || nextOf(id), canNext = nx && (win || unlockAll()) && (an ? win || store.get(al.best, 0) >= 1 : levelOpen(MAP.indexOf(nx))), ileri = canNext && win;
+  const nx = nextOf(id), canNext = nx && (win || unlockAll()) && levelOpen(MAP.indexOf(nx)), ileri = canNext && win;
   return `<div class="row"><button class="btn${ileri ? ' g' : ''}" id="again">Tekrar oyna</button>${canNext ? `<button class="btn${ileri ? '' : ' g'}" id="next" aria-label="Sonraki: ${nx.title}">Sonraki</button>` : ''}<button class="btn g" id="menu">Bölümler</button></div>`;
 }
 // ----- Sonuç ekranı -----
@@ -1985,7 +1950,7 @@ const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const durdu = tur => S.plan.slice(0, S.pi).some(e => e.type === tur) && !((S.lossBy || {})[tur]) && !S.pests.some(p => p.type === tur);
 // Bölümün bütün sonuç ekranı. o: { id, win, hv, stars, prev, title, alt, iyi, sonra, analiz }
 function sonuc(o) {
-  const { id, win, hv, stars, prev } = o, m = MAP.find(x => x.id === id) || { month: '', title: 'Günün Bağı' }, al = altBul(), nx = al ? null : nextOf(id), yeni = id === 5 ? 0 : Math.max(0, stars - prev), gec = win ? 0 : clamp(Math.round(100 * S.gt / Math.max(1, S.plan[S.plan.length - 1].t)), 1, 99);
+  const { id, win, hv, stars, prev } = o, m = MAP.find(x => x.id === id) || { month: '', title: 'Günün Bağı' }, nx = nextOf(id), yeni = id === 5 ? 0 : Math.max(0, stars - prev), gec = win ? 0 : clamp(Math.round(100 * S.gt / Math.max(1, S.plan[S.plan.length - 1].t)), 1, 99);
   const odul = [], ty = topYildiz(), yg = GELISIM.filter(([n]) => n <= ty && n > ty - yeni).pop(); if (R3) R3.gelisim(ty);
   if (yg) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M6 10v10h12V10" fill="none" stroke="#a9d873" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bağına geldi: ${yg[1]}</span>`);
   if (o.odul) odul.push(o.odul); else if (yeni) odul.push(`<span class="odl">${STAR(true)}${yeni} yeni yıldız</span>`); else if (prev) odul.push(`<span class="odl s">En iyi sonucun: ${prev} yıldız</span>`);
@@ -1993,7 +1958,7 @@ function sonuc(o) {
   if (!win) odul.push(`<span class="odl s">Bölümün %${gec} kadarını geçtin</span>`);
   const satir = (c, ic, b, t) => `<div class="krr ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><p><b>${b}</b>${t}</p></div>`;
   overlay(`<div class="son" id="son"><div class="sonsol">${win ? `<div class="stars" aria-label="${stars} yıldız">${[1, 2, 3].map(i => `<span class="yl">${STAR(false)}${i <= stars ? `<span class="yd" style="--y:${i}">${STAR(true)}</span>` : ''}</span>`).join('')}</div>` : ''}${sepet(hv)}<p class="hsy"><b id="sonYuzde" data-son="${hv}">%${hv}</b> hasat</p></div>
-    <div class="sonsag"><div class="sonhd"><div><h2>${o.title}</h2><p>${o.alt || (al ? `${MAP.indexOf(m) + 1}-${al.a} · ${al.title}` : `${m.month} · ${m.title}`)}</p></div><button class="lnk" id="anaAc" aria-expanded="false" aria-controls="analiz">Ayrıntılı analiz</button></div>
+    <div class="sonsag"><div class="sonhd"><div><h2>${o.title}</h2><p>${o.alt || `${m.month} · ${m.title}`}</p></div><button class="lnk" id="anaAc" aria-expanded="false" aria-controls="analiz">Ayrıntılı analiz</button></div>
     ${satir('iyi', '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>', 'En iyi kararın', o.iyi)}${satir('snr', '<path d="M12 21v-9M12 13C12 8 8 6 4 6c0 5 3 7 8 7zM12 11c0-4 3-7 8-7 0 5-3 7-8 7z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>', 'Bir dahaki sefere', o.sonra)}
     ${odul.length ? `<div class="odul">${odul.join('')}</div>` : ''}${endQuote(id, win)}${endButtons(id, win)}</div></div>
     <div class="analiz" id="analiz" hidden><div class="anahd"><h3>Ayrıntılı analiz</h3><button class="lnk" id="anaKap">Özete dön</button></div>${o.analiz}</div>`, 'snc');
@@ -2011,8 +1976,8 @@ function sonuc(o) {
   sonra(2300, bitir); sonra(60, () => { $('#ov').onclick = bitir; });
 }
 function wireEnd(id) {
-  $('#again').onclick = () => { ac(); SFX.drum(); if (id === 5) { gunBasla(); return; } closeOv(); newState(id, S.alt); };
-  const n = $('#next'); if (n) n.onclick = () => { ac(); SFX.drum(); const al = altBul(); if (al && al.a < 3) { startLevel(id, al.a + 1); return; } const nx = nextOf(id); if (!unlockAll() && MAP.indexOf(nx) + 1 > store.get('acik', 1)) startScreen(); else startLevel(nx.id); };
+  $('#again').onclick = () => { ac(); SFX.drum(); if (id === 5) { gunBasla(); return; } closeOv(); newState(id); };
+  const n = $('#next'); if (n) n.onclick = () => { ac(); SFX.drum(); const nx = nextOf(id); if (!unlockAll() && MAP.indexOf(nx) + 1 > store.get('acik', 1)) startScreen(); else startLevel(nx.id); };
   $('#menu').onclick = () => { ac(); startScreen(); };
 }
 // Yanlış yoksa verilecek makul hedef.
@@ -2029,16 +1994,16 @@ function endScreen4() {
 }
 function endScreen6() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), lb = S.lossBy || {}, ku = Math.round(lb.kus || 0), di = Math.round((lb.aphid || 0) + (lb.kulleme || 0)), ag = S.ag.filter(x => x).length, ko = S.korTut || 0, at = S.agTut || 0, kv = S.kusKov || 0;
-  const bk = altBul().best, prev = store.get(bk, 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set(bk, stars);
+  const prev = store.get('best6', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best6', stars);
   const iyi = at >= ko && at ? `Ağların ${at} sürüyü salkıma hiç değdirmeden geri çevirdi.` : ko ? `Korkuluğun ${ko} sürüyü ürküttü.` : kv ? `${kv} sürüyü kendi elinle kovaladın.` : 'Kuşların nasıl geldiğini gördün.';
-  const sonra = di > ku && di > 3 ? 'Kuşlara bakarken böcek ve küllemeyi unutma: o sıralara doğru aracı koy.' : ku > 3 ? (S.alt === 1 ? 'Korkuluğu ortaya yakın dik: üç sırayı birden korur. Alışınca parlak bant tak.' : S.alt === 2 ? 'Sürülerin indiği üç sırayı bul ve ağları önce oraya ger.' : ag < 2 ? 'Korkuluğa alışacaklar: kazandırdığı sürede en az iki sıraya ağ ger.' : 'Sürü konar konmaz dokun; ikinci dokunuşta tamamen giderler.') : hedef(hv, stars, 88);
+  const sonra = di > ku && di > 3 ? 'Kuşlara bakarken böcek ve küllemeyi unutma: o sıralara doğru aracı koy.' : ku > 3 ? (ag < 2 ? 'Korkuluğa alışacaklar: kazandırdığı sürede en az iki sıraya ağ ger.' : 'Sürü konar konmaz dokun; ikinci dokunuşta tamamen giderler.') : hedef(hv, stars, 88);
   sonuc({ id: 6, win, hv, stars, prev, title: !win ? 'Bu kez olmadı' : stars === 3 ? 'Salkımlar sapasağlam!' : 'Bağ sürüyü atlattı', alt: win ? '' : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<div class="stat"><div><b>${S.kusN || 0}</b><span>gelen sürü</span></div><div><b>${at} / ${ko}</b><span>ağ / korkuluk çevirdi</span></div><div><b>${kv}</b><span>elinle kovaladığın</span></div><div><b>%${ku}</b><span>kuş kaybı</span></div></div>
   <div class="facts"><div>Korkuluk ucuzdur ama üç uçuştan sonra kuşlar ona alışır. Ağ pahalıdır, bir kez gerilir ve hep korur.</div>
   <div><b>Gerçekte de böyle:</b> Sığırcık sürüleri olgun üzüme gelir. Korkuluk ve ses gibi ürkütücülerin etkisi, kuşlar alıştıkça azalır; bu yüzden yeri ve türü sık sık değiştirilir. En güvenilir yöntem ağdır.</div></div>` });
 }
 // ----- Bağın gelişimi: toplam yıldız arttıkça bağa yeni bir şey eklenir (yalnızca görünüm) -----
 const GELISIM = [[1, 'Arı kovanları'], [3, 'Onarılan kulübe'], [5, 'Eski kuyu'], [7, 'Korkuluk'], [9, 'Bağ ışıkları'], [12, 'Hasat sofrası'], [15, 'Şenlik bayrakları']];
-const topYildiz = () => MAP.reduce((a, m) => a + mYildiz(m), 0);
+const topYildiz = () => MAP.reduce((a, m) => a + store.get(m.best, 0), 0);
 function endScreen3() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};
   const prev = store.get('best3', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best3', stars);
@@ -2139,7 +2104,7 @@ if (swOk) {
   const fail = () => { if (offState !== 'hazir') { offState = 'hata'; showOff(); } };
   navigator.serviceWorker.register('sw.js').catch(fail); check().catch(fail); // kayıt güncellemesi ağda takılsa da eldeki kopya "hazır" sayılır
   // Sayfa eski sürümden açıldıysa, yenisi hazır olunca haritadayken kendiliğinden yenilenir (oyun ortasında asla).
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-9f1c23857f')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-cfddcacb69')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
   try { navigator.storage.persist().catch(() => {}); } catch (e) {}
 }
 showOff();

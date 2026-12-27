@@ -2,10 +2,10 @@
 // Sürü araçların üstünden uçup doğrudan salkıma konar. Dokununca ürker: ilkinde başka sıraya geçer, ikincisinde gider.
 // Korkuluk kendi sırasını ve komşu sıraları korur ama kuşlar 3 kez sonra alışır (parlak bant sıfırlar). Ağ bir sırayı kalıcı kapatır.
 const KUS = { gel: 5.2, gec: 1.5, gaga: 9, zarar: 0.8, konma: 92, yakin: 300, soluk: 1.8 }, ALIS = 3;
-const alisSinir = u => S.alt === 2 ? (u.sv ? 2 : 1) : u.sv ? 4 : ALIS; // 5-2'de kuşlar korkuluğu zaten tanıyor
+const alisSinir = u => u.sv ? 4 : ALIS;
 const korkulukVar = r => S.units.find(u => u.k === 'korkuluk' && !u.dead && Math.abs(u.r - r) <= 1 && (u.alis || 0) < alisSinir(u));
 function kusGel(r) {
-  if (r == null || r < 0) { const dolu = S.kus.filter(k => k.st !== 'kac').map(k => k.r), tum = S.kusSev || [0, 1, 2, 3, 4], a = tum.filter(i => !dolu.includes(i)); r = a.length ? a[Math.floor(Math.random() * a.length)] : tum[Math.floor(Math.random() * tum.length)]; }
+  if (r == null || r < 0) { const dolu = S.kus.filter(k => k.st !== 'kac').map(k => k.r), a = [0, 1, 2, 3, 4].filter(i => !dolu.includes(i)); r = a.length ? a[Math.floor(Math.random() * a.length)] : Math.floor(Math.random() * 5); }
   S.kus.push({ r, r0: r, st: 'gel', t: 0, x: W + 60, h: 2.2, kez: 0, ph: Math.random() * 6 }); S.kusN = (S.kusN || 0) + 1; SFX.kus();
 }
 function kusKac(k, neden) { k.st = 'kac'; k.t = 0; k.r0 = k.r; k.x0 = k.x; SFX.kanat(); if (neden) S.fx.push({ x: 230, y: Math.max(130, rowY(k.r) - 10), t: 1.7, text: neden, c: '#2f7a4c' }); }
@@ -63,14 +63,9 @@ function kusCiz(t) {
 }
 function level6Tick() {
   const L = S.l6 || (S.l6 = { step: 0 }), kv = S.units.some(u => u.k === 'korkuluk'), son = (ms, st) => setTimeout(() => { if (S.l6 === L && L.step === st) hideTip(); }, ms);
-  if (S.alt === 2) {
-    if (L.step === 0 && S.kusN >= 3 && S.gt > 20) { L.step = 3; showTip('Dikkat et: sürüler hep aynı üç sıraya geliyor. Ağı o sıralara ger.', 'low'); son(9000, 3); }
-    if (L.step === 3 && S.units.some(u => u.k === 'korkuluk' && u.alis >= alisSinir(u))) { L.step = 6; showTip('Bu kuşlar korkuluğu tanıyor, bir kez ürküyorlar. Kalıcı çözüm ağ.', 'low'); son(8000, 6); }
-    return;
-  }
   if (L.step === 0 && S.kus.some(k => k.st === 'gaga')) { L.step = 1; showTip('Sığırcıklar üzümü yiyor! Dokun, el çırpıp kovala. Halka dolunca yeniden çırpabilirsin.', 'low'); }
   if (L.step === 1 && !S.kus.length && S.gt > 34) { L.step = 2; hideTip(); }
   if (L.step <= 2 && S.gt > 36 && !S.kus.length) { L.step = 3; if (!kv) { S.tutPulse = cardRect(slotOf('korkuluk')); showTip('Hep peşlerinde koşamazsın. Korkuluk kendi sırasını ve iki komşusunu korur.', 'low'); son(9000, 3); } }
   if (L.step === 3 && kv) { L.step = 4; S.tutPulse = null; hideTip(); }
-  if (L.step >= 3 && L.step < 6 && S.units.some(u => u.k === 'korkuluk' && u.alis >= alisSinir(u) && !u.sv)) { L.step = 6; showTip('Kuşlar korkuluğa alıştı. Ona dokunup parlak bant tak' + (S.avail.includes('ag') ? ' ya da sırayı ağ ile kapat.' : '.') + '', 'low'); son(9000, 6); }
+  if (L.step >= 3 && L.step < 6 && S.units.some(u => u.k === 'korkuluk' && u.alis >= alisSinir(u) && !u.sv)) { L.step = 6; showTip('Kuşlar korkuluğa alıştı. Ona dokunup parlak bant tak ya da sırayı ağ ile kapat.', 'low'); son(9000, 6); }
 }
