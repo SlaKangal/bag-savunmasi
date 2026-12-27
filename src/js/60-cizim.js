@@ -21,7 +21,7 @@ function draw() {
   g.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
   const sh = S.shake; if (sh > 0.3) g.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
   const t = S.t;
-  if (R3) draw3D(t); else draw2D(t);
+  if (R3) draw3D(t); else if (perde()) return; else draw2D(t);
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);

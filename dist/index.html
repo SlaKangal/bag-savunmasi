@@ -143,7 +143,7 @@ body.uc #cv{position:relative;border-radius:0;box-shadow:none}
 @media (prefers-reduced-motion:reduce){#yuk svg{animation:none}}
 </style>
 <div id="wrap"><canvas id="cv"></canvas></div>
-<div id="yuk" role="status"><div class="yk"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g fill="#8a57b4"><circle cx="22" cy="24" r="8"/><circle cx="36" cy="24" r="8"/><circle cx="29" cy="36" r="8"/><circle cx="43" cy="35" r="7"/><circle cx="36" cy="47" r="7"/></g><path d="M31 16q0-8 8-11" stroke="#b77c4c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 12q12-8 18 2-10 6-18-2z" fill="#86b440"/></svg><b>Bağ hazırlanıyor…</b></div></div>
+<div id="yuk" class="on" role="status"><div class="yk"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g fill="#8a57b4"><circle cx="22" cy="24" r="8"/><circle cx="36" cy="24" r="8"/><circle cx="29" cy="36" r="8"/><circle cx="43" cy="35" r="7"/><circle cx="36" cy="47" r="7"/></g><path d="M31 16q0-8 8-11" stroke="#b77c4c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 12q12-8 18 2-10 6-18-2z" fill="#86b440"/></svg><b>Bağ hazırlanıyor…</b></div></div>
 <div id="dik"><div class="yk"><svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><rect x="14" y="30" width="68" height="38" rx="7" fill="none" stroke="#e6bc68" stroke-width="5"/><circle cx="73" cy="49" r="2.6" fill="#e6bc68"/><path d="M30 20q18-13 36 0m0 0l-1-10m1 10l-10 0" stroke="#a9d873" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Telefonu yan çevir</b><p>Dönmüyorsa Denetim Merkezi'ni aç ve dikey yön kilidini kapat.</p><button class="btn g" id="dikTamam">Dikey devam et</button></div></div>
 <div id="tip"><span id="tipF"></span><span id="tipT"></span><button id="tipX">Geç</button></div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
@@ -961,7 +961,7 @@ function draw() {
   g.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
   const sh = S.shake; if (sh > 0.3) g.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
   const t = S.t;
-  if (R3) draw3D(t); else draw2D(t);
+  if (R3) draw3D(t); else if (perde()) return; else draw2D(t);
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);
@@ -1206,19 +1206,22 @@ function evre(dt) {
 // Her karede arayüz tuvalinin yeri 3B kamerayla karşılaştırılır; kaydıysa kamera hemen yeniden hizalanır.
 function sync3() { const r = cv.getBoundingClientRect(), w = $('#wrap').getBoundingClientRect(), k = [r.left, r.top, r.width, r.height, w.width, w.height].join(); if (k !== view3) { view3 = k; R3.resize({ left: r.left - w.left, top: r.top - w.top, width: r.width, height: r.height }, w.width, w.height); } }
 let kayip3 = 0;
+const perde = () => $('#yuk').classList.contains('on');
 function yukle(on) { $('#yuk').classList.toggle('on', on); }
 // Haritanın altında: sürüm ve gerçekten çalışan görünüm; 3B değilse tek dokunuşla açma.
 function not3() { const e = $('#gor3'); if (!e) return; e.innerHTML = R3 ? '3B' : /^https?:$/.test(location.protocol) ? `<button class="lnk" id="ac3">${hata3 ? '3B açılamadı, yeniden dene' : '3B görünüme geç'}</button>` : 'Çizgi'; e.title = hata3; const b = $('#ac3'); if (b) b.onclick = async () => { deneme3 = 0; kayip3 = 0; await gorunumKur('3b'); not3(); }; }
 async function start3D() {
-  if (busy3 || !want3() || !/^https?:$/.test(location.protocol)) return;
+  if (busy3) return; if (!want3() || !/^https?:$/.test(location.protocol)) { yukle(false); return; }
   busy3 = true; hata3 = ''; yukle(true); const bek = setTimeout(() => yukle(false), 20000); try {
     const m = await import(new URL('uc/sahne.js?v=6d94fba592' + (deneme3 ? '&d=' + deneme3 : ''), location.href).href); await new Promise(ok => setTimeout(ok, 60)); const c = document.createElement('canvas'); c.id = 'cv3'; $('#wrap').prepend(c);
     const r3 = m.init(c, { W, H, X0, Y0, CW, CH, ROWS, COLS, larvaPos, rowY });
     R3 = old3 = r3; kaliteUygula(); document.body.classList.add('uc'); for (const k in SPC) delete SPC[k];
     deneme3 = 0;
     // iPhone arka plandaki oyunun grafik belleğini geri alabiliyor: 2B'de kalmak yerine 3B yeniden kurulur.
-    c.addEventListener('webglcontextlost', () => { if (old3 !== r3) return; R3 = old3 = null; c.remove(); document.body.classList.remove('uc'); for (const k in SPC) delete SPC[k]; if (kayip3++ < 4) { const yine = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', yine); setTimeout(() => start3D(), 300); }; document.addEventListener('visibilitychange', yine); yine(); } else { hata3 = 'grafik belleği yetmedi'; not3(); } });
+    c.addEventListener('webglcontextlost', () => { if (old3 !== r3) return; if (R3) yukle(true); R3 = old3 = null; c.remove(); document.body.classList.remove('uc'); for (const k in SPC) delete SPC[k]; if (kayip3++ < 4) { const yine = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', yine); setTimeout(() => start3D(), 300); }; document.addEventListener('visibilitychange', yine); yine(); } else { hata3 = 'grafik belleği yetmedi'; yukle(false); not3(); } });
   } catch (e) { console.warn('3B açılamadı, 2B sürüyor', e); const c = $('#cv3'); if (c) c.remove(); R3 = old3 = null; hata3 = String(e && e.message || e).slice(0, 120); deneme3++; if (deneme3 < 3) { busy3 = false; clearTimeout(bek); setTimeout(() => start3D(), 700); return; } }
+  // Perde ancak ilk 3B kare gerçekten çizildikten sonra kalkar; eski çizim hiç görünmez.
+  if (R3) { try { draw(); } catch (e) { console.warn(e); } await new Promise(ok => { let n = 0; const f = () => ++n > 2 ? ok() : requestAnimationFrame(f); requestAnimationFrame(f); setTimeout(ok, 1500); }); }
   clearTimeout(bek); busy3 = false; yukle(false); not3();
 }
 // Ekran noktasını oyun alanına çevirir: önce emek yaprakları, sonra zemin.
@@ -1515,7 +1518,7 @@ function startScreen() {
       ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${MAP[i - 1].title}</span>`}</span></button>`; }).join('');
   overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
   <div class="map">${yolCiz(acik)}${nodes}</div>
-  <div class="mapft"><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm 80739a79bd</span>
+  <div class="mapft"><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm bae4ef76e3</span>
   ${store.get('hk_in1', false) ? '<button class="lnk" id="storyAgain">Hikâyeyi baştan göster</button>' : ''}
   ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Sezon öğreticisini oyna</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
   showOff();
@@ -1683,7 +1686,7 @@ if (swOk) {
   const fail = () => { if (offState !== 'hazir') { offState = 'hata'; showOff(); } };
   navigator.serviceWorker.register('sw.js').catch(fail); check().catch(fail); // kayıt güncellemesi ağda takılsa da eldeki kopya "hazır" sayılır
   // Sayfa eski sürümden açıldıysa, yenisi hazır olunca haritadayken kendiliğinden yenilenir (oyun ortasında asla).
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-80739a79bd')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-bae4ef76e3')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
   try { navigator.storage.persist().catch(() => {}); } catch (e) {}
 }
 showOff();

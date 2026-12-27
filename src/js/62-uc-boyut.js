@@ -28,19 +28,22 @@ function evre(dt) {
 // Her karede arayüz tuvalinin yeri 3B kamerayla karşılaştırılır; kaydıysa kamera hemen yeniden hizalanır.
 function sync3() { const r = cv.getBoundingClientRect(), w = $('#wrap').getBoundingClientRect(), k = [r.left, r.top, r.width, r.height, w.width, w.height].join(); if (k !== view3) { view3 = k; R3.resize({ left: r.left - w.left, top: r.top - w.top, width: r.width, height: r.height }, w.width, w.height); } }
 let kayip3 = 0;
+const perde = () => $('#yuk').classList.contains('on');
 function yukle(on) { $('#yuk').classList.toggle('on', on); }
 // Haritanın altında: sürüm ve gerçekten çalışan görünüm; 3B değilse tek dokunuşla açma.
 function not3() { const e = $('#gor3'); if (!e) return; e.innerHTML = R3 ? '3B' : /^https?:$/.test(location.protocol) ? `<button class="lnk" id="ac3">${hata3 ? '3B açılamadı, yeniden dene' : '3B görünüme geç'}</button>` : 'Çizgi'; e.title = hata3; const b = $('#ac3'); if (b) b.onclick = async () => { deneme3 = 0; kayip3 = 0; await gorunumKur('3b'); not3(); }; }
 async function start3D() {
-  if (busy3 || !want3() || !/^https?:$/.test(location.protocol)) return;
+  if (busy3) return; if (!want3() || !/^https?:$/.test(location.protocol)) { yukle(false); return; }
   busy3 = true; hata3 = ''; yukle(true); const bek = setTimeout(() => yukle(false), 20000); try {
     const m = await import(new URL('uc/sahne.js?v=__SAHNE__' + (deneme3 ? '&d=' + deneme3 : ''), location.href).href); await new Promise(ok => setTimeout(ok, 60)); const c = document.createElement('canvas'); c.id = 'cv3'; $('#wrap').prepend(c);
     const r3 = m.init(c, { W, H, X0, Y0, CW, CH, ROWS, COLS, larvaPos, rowY });
     R3 = old3 = r3; kaliteUygula(); document.body.classList.add('uc'); for (const k in SPC) delete SPC[k];
     deneme3 = 0;
     // iPhone arka plandaki oyunun grafik belleğini geri alabiliyor: 2B'de kalmak yerine 3B yeniden kurulur.
-    c.addEventListener('webglcontextlost', () => { if (old3 !== r3) return; R3 = old3 = null; c.remove(); document.body.classList.remove('uc'); for (const k in SPC) delete SPC[k]; if (kayip3++ < 4) { const yine = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', yine); setTimeout(() => start3D(), 300); }; document.addEventListener('visibilitychange', yine); yine(); } else { hata3 = 'grafik belleği yetmedi'; not3(); } });
+    c.addEventListener('webglcontextlost', () => { if (old3 !== r3) return; if (R3) yukle(true); R3 = old3 = null; c.remove(); document.body.classList.remove('uc'); for (const k in SPC) delete SPC[k]; if (kayip3++ < 4) { const yine = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', yine); setTimeout(() => start3D(), 300); }; document.addEventListener('visibilitychange', yine); yine(); } else { hata3 = 'grafik belleği yetmedi'; yukle(false); not3(); } });
   } catch (e) { console.warn('3B açılamadı, 2B sürüyor', e); const c = $('#cv3'); if (c) c.remove(); R3 = old3 = null; hata3 = String(e && e.message || e).slice(0, 120); deneme3++; if (deneme3 < 3) { busy3 = false; clearTimeout(bek); setTimeout(() => start3D(), 700); return; } }
+  // Perde ancak ilk 3B kare gerçekten çizildikten sonra kalkar; eski çizim hiç görünmez.
+  if (R3) { try { draw(); } catch (e) { console.warn(e); } await new Promise(ok => { let n = 0; const f = () => ++n > 2 ? ok() : requestAnimationFrame(f); requestAnimationFrame(f); setTimeout(ok, 1500); }); }
   clearTimeout(bek); busy3 = false; yukle(false); not3();
 }
 // Ekran noktasını oyun alanına çevirir: önce emek yaprakları, sonra zemin.
