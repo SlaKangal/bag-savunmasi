@@ -117,6 +117,8 @@ const STATIC = {
 };
 const spr = k => sprite('u_' + k, -50, -62, 104, 102, STATIC[k]);
 const DRAW = {
+  korkuluk(x, y) { g.strokeStyle = '#8d6c47'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y + 32); g.lineTo(x, y - 20); g.moveTo(x - 26, y - 6); g.lineTo(x + 26, y - 6); g.stroke(); g.fillStyle = '#4d78a0'; g.fillRect(x - 13, y - 12, 26, 28); g.fillRect(x - 24, y - 11, 48, 10); blob(x, y - 24, 11, 11, '#e8cf9a', '#a07a3a', 2); g.fillStyle = '#cfa24e'; g.fillRect(x - 18, y - 34, 36, 5); g.fillRect(x - 9, y - 45, 18, 12); },
+  ag(x, y) { g.strokeStyle = '#6f8a6a'; g.lineWidth = 2; g.beginPath(); for (let i = -3; i <= 3; i++) { g.moveTo(x + i * 9, y - 28); g.lineTo(x + i * 9, y + 26); g.moveTo(x - 27, y - 1 + i * 9); g.lineTo(x + 27, y - 1 + i * 9); } g.stroke(); },
   kompost(x, y, t, u) {
     blit(spr('kompost'), x, y);
     g.save(); g.translate(x - 11, y - 24); g.rotate(Math.sin(t * 2) * 0.18); blob(-5, -1, 5, 2.6, '#8bc34a', '#4f7f22', 1.2); blob(5, -2, 5, 2.6, '#a5d36b', '#4f7f22', 1.2); g.restore();

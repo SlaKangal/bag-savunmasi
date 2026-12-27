@@ -7,6 +7,8 @@ const CARDS = [
   { k: 'kukurt', n: 'Kükürt', cost: 75, cd: 8, hp: 220, desc: 'Önündeki 3 karede küllemeyi yok eder. 32°C üstünde yaprağı yakar; dokunarak kapatıp açabilirsin.' },
   { k: 'bt', n: 'Bt (biyolojik)', cost: 75, cd: 0, desc: 'Hazırlanması 20 sn sürer. Hazır olunca bağa dokun: yalnızca açıktaki tırtılları öldürür.' },
   { k: 'ilac', n: 'Geniş spektrum ilaç', cost: 25, cd: 20, desc: '3×3 alandaki tüm böcekleri öldürür. Faydalı böcekler de ölür, direnç ve kalıntı artar.' },
+  { k: 'korkuluk', n: 'Korkuluk', cost: 50, cd: 8, hp: 240, desc: 'Kendi sırasını ve komşu sıraları kuşlardan korur. Kuşlar zamanla alışır.' },
+  { k: 'ag', n: 'Kuş ağı', cost: 125, cd: 6, desc: 'Bir sıranın asmalarını kalıcı olarak kapatır.' },
   { k: 'kurek', n: 'Kürek', cost: 0, cd: 0, desc: 'Bir birimi kaldırır.' }
 ];
 const PEST = {
@@ -23,7 +25,8 @@ function newState(level) {
   CARDS.forEach(c => S.cd[c.k] = 0);
   const LV = LEVELS[level];
   S.avail = LV.cards === 'all' ? CARDS.map(c => c.k) : LV.cards.slice(); S.emek = LV.emek; S.skyT = LV.skyStart;
-  if (level === 3 || level === 4) S.tut = 99;
+  if (level === 3 || level === 4 || level === 6) S.tut = 99;
+  S.kus = []; S.ag = [0, 0, 0, 0, 0];
   S.koru = [false, false, false, false, false]; S.risk = null; S.riskI = 0;
   if (level !== 1) S.tavuk = { st: 'bekle', r: 2, x: 0 }; // Pamuk: duvarda bekler, bağa ulaşan ilk böceğin sırasını temizler
   if (level === 1) { S.tut = 99; S.emek = window.__l1emek || LV.emek; S.l1 = { t0: 0, step: 0, firstOpen: null, btAt: null, endAt: null, prepAt: null, infoAt: null, morningAt: null, thrAt: null }; }

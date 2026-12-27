@@ -7,7 +7,7 @@ function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real)
 newState(); S.paused = true; startScreen(); requestAnimationFrame(loop); start3D();
 const fpsShow = /[?&]fps\b/.test(location.search);
 function drawFps() { const i = R3 ? R3.info() : null; g.font = '700 12px system-ui'; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(4, H - 22, 330, 18); g.fillStyle = '#fff'; g.fillText(`${Math.round(fpsA)} FPS · ${R3 ? '3B ' + R3.q + ' ×' + R3.pr.toFixed(2) + ' · ' + i.calls + ' çağrı · ' + Math.round(i.triangles / 1000) + 'b üçgen' : '2B'}`, 8, H - 9); }
-window.__b = { get fps() { return fpsA; }, evre, get R3() { return R3; }, gunBolumu, gunKur, gelistir, gunPuan, gunMetin, endScreen, damlaYer, yagmuraKalan, get view3() { return view3; }, LEVELS, finishLevel, STORY, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
+window.__b = { get fps() { return fpsA; }, evre, get R3() { return R3; }, gunBolumu, gunKur, gelistir, gunPuan, gunMetin, endScreen, damlaYer, yagmuraKalan, kusYer, kusDokun, agKur, spawn, rowY, get view3() { return view3; }, LEVELS, finishLevel, STORY, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
 // Çevrimdışı önbellek: yalnızca kendi adresinde (GitHub Pages gibi) çalışırken; Claude önizlemesinde ve dosyadan açınca kapalı.
 // Kayıt bitince haritada "İnternetsiz oynamaya hazır" yazar; yazı ancak oyun dosyası gerçekten önbellekteyse çıkar.
 if (swOk) {

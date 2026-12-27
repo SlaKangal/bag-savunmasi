@@ -20,7 +20,7 @@ function evre(dt) {
   if (S.fl0 == null) S.fl0 = S.flights.length; if (S.flights.length > S.fl0) { S.fl0 = S.flights.length; S.dawnT = S.t; S.dusk = 0; }
   const w = S.dawnT != null ? clamp(1 - (S.t - S.dawnT - 7) / 12, 0, 1) : 0, k = Math.min(1, dt * 1.2); S.dawn = (S.dawn || 0) + (w - (S.dawn || 0)) * Math.min(1, dt * 3); S.dusk = S.dusk == null ? d : S.dusk + ((w > 0 ? 0 : d) - S.dusk) * k;
   // hasat kaybının nedeni: kısa etiket
-  const lb = S.lossBy || {}, now = { 'yaprak biti': lb.aphid || 0, 'mildiyö': lb.mildew || 0, 'külleme': lb.kulleme || 0, 'güve': lb.moth || 0, 'tırtıl': S.lossLarva || 0, 'kükürt yanığı': S.lossBurn || 0 };
+  const lb = S.lossBy || {}, now = { 'yaprak biti': lb.aphid || 0, 'mildiyö': lb.mildew || 0, 'külleme': lb.kulleme || 0, 'güve': lb.moth || 0, 'tırtıl': S.lossLarva || 0, 'kükürt yanığı': S.lossBurn || 0, 'sığırcık': lb.kus || 0 };
   if (!S.lsN) S.lsN = now; else { let bk = null, bv = 1.9; for (const k in now) if (now[k] - S.lsN[k] > bv) { bv = now[k] - S.lsN[k]; bk = k; } if (bk) { S.fx.push({ x: 800, y: R3 ? 92 : 121, t: 1.9, text: `−%${Math.round(bv)} hasat · ${bk}`, c: '#b0452f' }); S.lsN[bk] = now[bk]; } }
   if (S.btReady && !S.btSaid) { S.btSaid = true; if (SFX.ready) SFX.ready(); } if (!S.btReady) S.btSaid = false; if (S.flights.length && !S.dawnSaid) { S.dawnSaid = true; if (SFX.dawn) SFX.dawn(); }
   if (d > 0.55 && !S.duskSaid && !S.nightOn) { S.duskSaid = true; if (SFX.dusk) SFX.dusk(); } if (S.nightOn) S.duskSaid = false;
@@ -63,7 +63,7 @@ function draw3D(t) {
   const bar = (q, f, w, c) => { g.fillStyle = 'rgba(10,12,10,.6)'; g.beginPath(); g.roundRect(q.x - w / 2, q.y, w, 5, 2.5); g.fill(); g.fillStyle = c; g.beginPath(); g.roundRect(q.x - w / 2 + 1, q.y + 1, Math.max(0, (w - 2) * f), 3, 1.5); g.fill(); };
   for (const u of S.units) if (u.hp < u.max) { const f = clamp(u.hp / u.max, 0, 1); bar(R3.proj(R3.wx(u.x), 0, R3.zRow(u.r) + 0.5), f, 46, f > 0.4 ? '#9ad05a' : '#ff6a4d'); }
   for (const p of S.pests) if (p.hp < p.max && p.hp > 0 && p.type !== 'moth') bar(R3.proj(R3.wx(p.x), 0.72, R3.zRow(p.r)), clamp(p.hp / p.max, 0, 1), 34, '#ffb35c');
-  damlaCiz(t);
+  damlaCiz(t); kusCiz(t);
   // açıktaki tırtıl halkaları
   for (const l of S.larvae) if (l.st === 'open') { const lp = larvaPos(l), q = R3.proj(...R3.vineP(lp.x, lp.y, l.r)); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 5; g.beginPath(); g.arc(q.x, q.y, 14, 0, 7); g.stroke(); g.strokeStyle = `rgba(255,214,80,${0.75 + 0.25 * Math.sin(t * 8)})`; g.lineWidth = 3; g.beginPath(); g.arc(q.x, q.y, 14, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - l.t / 9)); g.stroke(); }
   if (S.sel === 'bt') { const a = R3.proj(-0.05, 0, 0.05), b = R3.proj(1.8, 0, 0.05), c = R3.proj(1.8, 0, R3.zMax - 0.05), d = R3.proj(-0.05, 0, R3.zMax - 0.05); g.beginPath(); g.moveTo(a.x, a.y); for (const q of [b, c, d]) g.lineTo(q.x, q.y); g.closePath(); g.fillStyle = 'rgba(120,230,160,.14)'; g.fill(); g.strokeStyle = 'rgba(150,240,180,.9)'; g.lineWidth = 2; g.stroke(); }

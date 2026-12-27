@@ -1,5 +1,6 @@
 // ================= GÜNCELLEME =================
 function spawn(type, r, extra) {
+  if (type === 'kus') { kusGel(r); return; }
   if (r < 0) { // şeritleri dengeli dağıt
     const cnt = [0, 0, 0, 0, 0]; S.pests.forEach(p => cnt[p.r]++); const min = Math.min(...cnt); const opts = [0, 1, 2, 3, 4].filter(i => cnt[i] === min); r = opts[Math.floor(Math.random() * opts.length)];
   }
@@ -80,14 +81,15 @@ function update(dt) {
   for (const f of S.fx) f.t -= dt; S.fx = S.fx.filter(f => f.t > 0);
   if (S.banner) { S.banner.t += dt; if (S.banner.t > (S.banner.dur || 4.2)) S.banner = null; }
   S.shake *= 0.88;
+  if (S.kus.length) kusTick(dt);
   // öğretici
   thrAlert();
   gelIpucu(dt);
-  if (S.level === 1) level1Tick(); else if (S.level === 3) level3Tick(); else if (S.level === 4) level4Tick(); else if (S.level === 5) gunTick(); else tutTick();
+  if (S.level === 1) level1Tick(); else if (S.level === 3) level3Tick(); else if (S.level === 4) level4Tick(); else if (S.level === 5) gunTick(); else if (S.level === 6) level6Tick(); else tutTick();
   // son
   if (S.level === 1) return;
   if (S.harvest < 70 && S.state === 'play') { S.state = 'lose'; setTimeout(finishLevel, 900); SFX.lose(); }
-  if (S.state === 'play' && S.pi >= S.plan.length && !S.pests.length && !S.larvae.length && !S.nightOn && !S.nightQ.length && S.hatchAt == null && S.tut >= 99) { S.state = 'win'; setTimeout(finishLevel, 1200); SFX.win(); burst(480, 300, 60, '#ffb627'); }
+  if (S.state === 'play' && S.pi >= S.plan.length && !S.pests.length && !S.kus.length && !S.larvae.length && !S.nightOn && !S.nightQ.length && S.hatchAt == null && S.tut >= 99) { S.state = 'win'; setTimeout(finishLevel, 1200); SFX.win(); burst(480, 300, 60, '#ffb627'); }
 }
 function burst(x, y, n, c) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 40 + Math.random() * 140; S.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 0.5 + Math.random() * 0.5, c, s: 2 + Math.random() * 3 }); } }
 

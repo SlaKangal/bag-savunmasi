@@ -8,6 +8,8 @@ cv.addEventListener('pointerdown', e => {
   // kart seç
   { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (S.sel !== c.k) bilgi(c.k, true); else bilgiKapat(); if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { if (ilkBt()) return; prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { why(c); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
   if (p.x > 898 && p.x < 960 && p.y >= 0 && p.y < (R3 ? 72 : 52)) { pauseMenu(); return; }
+  if (S.kus.length && kusDokun(q)) return;
+  if (S.sel === 'ag' && p.y > Y0 && p.y < Y0 + ROWS * CH) { agKur(Math.floor((p.y - Y0) / CH)); return; }
   if (damlaDokun(q)) return;
   if (!S.sel && gelDokun(q)) return;
   if (!S.sel && bilgiDokun(q, p)) return;
@@ -16,7 +18,7 @@ cv.addEventListener('pointerdown', e => {
   const cell = cellAtP(p); if (cell && S.sel) place(cell);
 });
 cv.addEventListener('pointermove', e => { const p = toLogical(e); S.ptr = p; S.hover = cellAtP(R3 && p.y > 74 ? R3.toField(p) : p); });
-cv.addEventListener('pointerup', e => { const p0 = toLogical(e), p = R3 && p0.y > 74 ? R3.toField(p0) : p0; const cell = cellAtP(p); if (S.dragCard && S.sel === 'bt' && p.y > Y0) useBt(); else if (S.dragCard && cell && S.sel) place(cell); S.dragCard = false; });
+cv.addEventListener('pointerup', e => { const p0 = toLogical(e), p = R3 && p0.y > 74 ? R3.toField(p0) : p0; const cell = cellAtP(p); if (S.dragCard && S.sel === 'bt' && p.y > Y0) useBt(); else if (S.dragCard && S.sel === 'ag' && p.y > Y0 && p.y < Y0 + ROWS * CH) agKur(Math.floor((p.y - Y0) / CH)); else if (S.dragCard && cell && S.sel) place(cell); S.dragCard = false; });
 // Kart kullanılamıyorsa nedenini kartın altında yazar (telefon sessizdeyse ses yetmez).
 function why(c) {
   SFX.no(); const i = slotOf(c.k), r = cardRect(Math.max(0, i)), eksik = c.cost - S.emek;
@@ -31,6 +33,7 @@ function place(cell) {
   const card = CARDS.find(c => c.k === S.sel); if (!card) return;
   if (card.k === 'kurek') { const u = unitAt(cell.c, cell.r); if (u) { u.dead = true; SFX.plant(); burst(u.x, u.y, 10, '#8a5a34'); } S.sel = null; return; }
   if (card.k === 'bt') { useBt(); return; }
+  if (card.k === 'ag') { agKur(cell.r); return; }
   if (S.emek < card.cost || S.cd[card.k] > 0) { why(card); S.sel = null; return; }
   if (card.k === 'ilac') { spray(cell); S.emek -= card.cost; S.cd.ilac = card.cd; S.sel = null; return; }
   if (unitAt(cell.c, cell.r)) { SFX.no(); S.fx.push({ x: colX(cell.c), y: rowY(cell.r) - 30, t: 1.4, text: 'Bu kare dolu', c: '#b0452f' }); return; }

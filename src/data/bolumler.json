@@ -501,5 +501,150 @@
         }
       }
     ]
+  },
+  "6": {
+    "name": "Sığırcık sürüsü",
+    "emek": 175,
+    "skyEarly": {
+      "until": 45,
+      "every": 6
+    },
+    "skyStart": 3,
+    "sky": {
+      "default": 9
+    },
+    "hatchDelay": 12,
+    "cards": [
+      "kompost",
+      "ladybug",
+      "kukurt",
+      "korkuluk",
+      "ag",
+      "kurek"
+    ],
+    "plan": [
+      {
+        "t": 0,
+        "ev": "day",
+        "text": "Ağustos",
+        "sub": "Üzüm tatlandı, sığırcıklar da fark etti.",
+        "weather": "güneşli",
+        "temp": 28
+      },
+      {
+        "t": [
+          16,
+          30,
+          42,
+          54
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": [
+          24,
+          46
+        ],
+        "type": "kus"
+      },
+      {
+        "t": 58,
+        "ev": "fore",
+        "text": "Sürüler büyüyor",
+        "sub": "Korkuluk ucuz ama alışırlar. Ağ pahalı ama kalıcı."
+      },
+      {
+        "t": [
+          68,
+          78,
+          88,
+          98,
+          106
+        ],
+        "type": "kus"
+      },
+      {
+        "t": [
+          70,
+          82,
+          94,
+          104
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": [
+          74,
+          96
+        ],
+        "type": "kulleme"
+      },
+      {
+        "t": 114,
+        "ev": "day",
+        "text": "Hasada 3 gün",
+        "sub": "Üzüm bal gibi oldu, sürüler sıklaştı.",
+        "weather": "güneşli",
+        "temp": 29
+      },
+      {
+        "t": [
+          120,
+          127,
+          135,
+          142,
+          150,
+          157
+        ],
+        "type": "kus"
+      },
+      {
+        "t": [
+          118,
+          130,
+          140,
+          152
+        ],
+        "type": "aphid",
+        "big": [
+          140
+        ]
+      },
+      {
+        "t": [
+          122,
+          146
+        ],
+        "type": "kulleme"
+      },
+      {
+        "t": 166,
+        "ev": "day",
+        "text": "Son sürü",
+        "sub": "Göç öncesi en kalabalık sürü geliyor!",
+        "weather": "güneşli",
+        "temp": 28,
+        "fin": true
+      },
+      {
+        "t": [
+          171,
+          173,
+          175,
+          184,
+          186,
+          188
+        ],
+        "type": "kus"
+      },
+      {
+        "t": [
+          172,
+          180,
+          188
+        ],
+        "type": "aphid"
+      }
+    ]
   }
 }

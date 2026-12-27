@@ -7,9 +7,11 @@ const MAP = [
   { id: 1, el: 'l1', month: 'Haziran', icon: 'gece', title: 'İlk gece', dur: '~1 dk', desc: 'Tuzakla gece uçuşunu izle, Bt\'yi tam zamanında kullan.', best: 'best1' },
   { id: 3, el: 'l3', month: 'Temmuz', icon: 'sicak', title: 'Yaz sıcağı', dur: '~3,5 dk', desc: 'Külleme ve kükürt: sıcakta yanık mı, külleme mi?', best: 'best3' },
   { id: 2, el: 'go', month: 'Eylül', icon: 'uzum', title: 'Dört günlük sezon', dur: '~5 dk', desc: 'Hepsi bir arada: yaprak biti, mildiyö, güve ve ilacın bedeli.', best: 'best' },
-  { id: 4, el: 'l4', month: 'Nisan', icon: 'yagmur', title: 'Ertesi bahar', dur: '~4 dk', desc: 'Tahmini oku: yağmurdan önce doğru sıraları koru.', best: 'best4' }
+  { id: 4, el: 'l4', month: 'Nisan', icon: 'yagmur', title: 'Ertesi bahar', dur: '~4 dk', desc: 'Tahmini oku: yağmurdan önce doğru sıraları koru.', best: 'best4' },
+  { id: 6, el: 'l6', month: 'Ağustos', icon: 'kus', title: 'Sığırcık sürüsü', dur: '~4 dk', desc: 'Kuşlar üzüme göz dikti: kovala, korkut ya da ağ ger.', best: 'best6' }
 ];
 const MAP_ICON = {
+  kus: '<svg viewBox="0 0 40 40"><path d="M7 22c2-8 9-12 16-10 3-4 9-4 11 0l4 2-4 2c0 9-7 15-16 14L6 34l5-6c-2-1-4-3-4-6z" fill="#3d3a52" stroke="#1f1d2c" stroke-width="2" stroke-linejoin="round"/><path d="M13 21c5-3 10-2 13 1-3 5-9 6-13-1z" fill="#68408c"/><circle cx="30" cy="14" r="1.7" fill="#fff"/><path d="M34 13l5 1.500-5 2z" fill="#e6a93c"/></svg>',
   yagmur: '<svg viewBox="0 0 40 40"><path d="M11 24a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 0 12z" fill="#b9c9d6" stroke="#6f8596" stroke-width="2"/><g stroke="#4a90c2" stroke-width="3" stroke-linecap="round"><path d="M14 29l-2 5M21 29l-2 5M28 29l-2 5"/></g></svg>',
   gece: '<svg viewBox="0 0 40 40"><path d="M25 6a14 14 0 1 0 9 22A12 12 0 0 1 25 6z" fill="#ffe9a8" stroke="#c9a24a" stroke-width="2"/></svg>',
   sicak: '<svg viewBox="0 0 40 40"><g stroke="#ff7a2a" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g><circle cx="20" cy="20" r="9" fill="#ff9a3c" stroke="#c2410c" stroke-width="2"/></svg>',
@@ -24,7 +26,7 @@ const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fil
 // Sıradaki bölüm: yıldızı olmayan ilk açık bölüm; hepsi oynandıysa yıldızı eksik ilk bölüm.
 function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
 // Mevsim yolu: düğümler YOL noktalarında durur, son noktadan sonra patika tepelerin ardına kıvrılır (yeni bölümlere yer).
-const YOL = [[13, 46], [38, 37], [63, 46], [87, 37]], YOL_D = ['M-10 132C34 130 66 104 99 94', 'M99 94C160 84 220 72 289 74', 'M289 74C360 76 410 92 479 94', 'M479 94C550 96 600 78 661 74', 'M661 74C700 70 740 58 770 50'];
+const YOL = [[10, 40], [30, 37], [50, 46], [70, 37], [88.5, 46]], YOL_D = ['M-10 122C20 116 46 86 76 80', 'M76 80C126 70 178 70 228 74', 'M228 74C280 76 330 90 380 92', 'M380 92C432 94 480 76 532 74', 'M532 74C580 72 630 88 673 92', 'M673 92C704 94 736 84 770 66'];
 function yolCiz(acik) {
   // telli asma sırası: direkler, yaprak kümesi, birkaç salkım
   const sira = (x, y, n, k, c, c2) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${Array.from({ length: Math.floor(n / 2) + 1 }, (_, i) => `M${i * 24} 0v-22`).join('')}" stroke="#5f4029" stroke-width="2.6" stroke-linecap="round"/>${Array.from({ length: n * 2 + 1 }, (_, i) => `<ellipse cx="${i * 6}" cy="${-17 - (i * 5 % 4)}" rx="6.5" ry="${6 + i * 3 % 3}" fill="${i % 3 ? c : c2}"/>`).join('')}${Array.from({ length: n }, (_, i) => `<path d="M${i * 12 + 3}-12h6l-3 8z" fill="#5a3479" stroke="#5a3479" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}</g>`;
@@ -109,7 +111,7 @@ function wireEnd(id) {
 }
 // Yanlış yoksa verilecek makul hedef.
 const hedef = (hv, stars, esik) => stars < 3 ? `3 yıldız için hasadı en az %${esik} ile bitir.` : hv < 100 ? 'Hedefi büyüt: hasadı hiç kayıpsız bitirmeyi dene.' : 'Aynı sonucu daha az araçla almayı dene.';
-function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); if (S.level === 4) return endScreen4(); if (S.level === 5) return endScreen5(); endScreen2(); }
+function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); if (S.level === 4) return endScreen4(); if (S.level === 5) return endScreen5(); if (S.level === 6) return endScreen6(); endScreen2(); }
 function endScreen4() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), lb = S.lossBy || {}, mil = Math.round(lb.mildew || 0), bit = Math.round(lb.aphid || 0), ok = S.riskOk || 0, al = S.riskAll || 0;
   const prev = store.get('best4', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best4', stars);
@@ -119,8 +121,17 @@ function endScreen4() {
   <div class="facts"><div>Yağmur başladığında bordosu olan sıraya mildiyö yarıdan zayıf gelir. Yağmur sırasında kurulan bordo ise güneş açana kadar işe yaramaz.</div>
   <div><b>Gerçekte de böyle:</b> Bordo bulamacı koruyucudur, yaprağın içine yerleşmiş hastalığı iyileştirmez. Bu yüzden bağcılar yağmur tahminine göre önceden uygular; yağmurla yıkanan ilaç da yenilenir.</div></div>` });
 }
+function endScreen6() {
+  const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), lb = S.lossBy || {}, ku = Math.round(lb.kus || 0), di = Math.round((lb.aphid || 0) + (lb.kulleme || 0)), ag = S.ag.filter(x => x).length, ko = S.korTut || 0, at = S.agTut || 0, kv = S.kusKov || 0;
+  const prev = store.get('best6', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best6', stars);
+  const iyi = at >= ko && at ? `Ağların ${at} sürüyü salkıma hiç değdirmeden geri çevirdi.` : ko ? `Korkuluğun ${ko} sürüyü ürküttü.` : kv ? `${kv} sürüyü kendi elinle kovaladın.` : 'Kuşların nasıl geldiğini gördün.';
+  const sonra = di > ku && di > 3 ? 'Kuşlara bakarken böcek ve küllemeyi unutma: o sıralara doğru aracı koy.' : ku > 3 ? (ag < 2 ? 'Korkuluğa alışacaklar: kazandırdığı sürede en az iki sıraya ağ ger.' : 'Sürü konar konmaz dokun; ikinci dokunuşta tamamen giderler.') : hedef(hv, stars, 88);
+  sonuc({ id: 6, win, hv, stars, prev, title: !win ? 'Bu kez olmadı' : stars === 3 ? 'Salkımlar sapasağlam!' : 'Bağ sürüyü atlattı', alt: win ? '' : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<div class="stat"><div><b>${S.kusN || 0}</b><span>gelen sürü</span></div><div><b>${at} / ${ko}</b><span>ağ / korkuluk çevirdi</span></div><div><b>${kv}</b><span>elinle kovaladığın</span></div><div><b>%${ku}</b><span>kuş kaybı</span></div></div>
+  <div class="facts"><div>Korkuluk ucuzdur ama üç uçuştan sonra kuşlar ona alışır. Ağ pahalıdır, bir kez gerilir ve hep korur.</div>
+  <div><b>Gerçekte de böyle:</b> Sığırcık sürüleri olgun üzüme gelir. Korkuluk ve ses gibi ürkütücülerin etkisi, kuşlar alıştıkça azalır; bu yüzden yeri ve türü sık sık değiştirilir. En güvenilir yöntem ağdır.</div></div>` });
+}
 // ----- Bağın gelişimi: toplam yıldız arttıkça bağa yeni bir şey eklenir (yalnızca görünüm) -----
-const GELISIM = [[1, 'Arı kovanları'], [3, 'Onarılan kulübe'], [5, 'Eski kuyu'], [7, 'Korkuluk'], [9, 'Bağ ışıkları'], [12, 'Hasat sofrası']];
+const GELISIM = [[1, 'Arı kovanları'], [3, 'Onarılan kulübe'], [5, 'Eski kuyu'], [7, 'Korkuluk'], [9, 'Bağ ışıkları'], [12, 'Hasat sofrası'], [15, 'Şenlik bayrakları']];
 const topYildiz = () => MAP.reduce((a, m) => a + store.get(m.best, 0), 0);
 function endScreen3() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};

@@ -9,7 +9,7 @@ async def main():
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto(URL); await pg.evaluate("()=>localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(300)
         res = []
-        for el, lv, n_in, n_out in [('l1', 1, 3, 2), ('l3', 3, 4, 2), ('go', 2, 4, 4), ('l4', 4, 3, 2)]:
+        for el, lv, n_in, n_out in [('l1', 1, 3, 2), ('l3', 3, 4, 2), ('go', 2, 4, 4), ('l4', 4, 3, 2), ('l6', 6, 4, 2)]:
             await pg.click('#' + el); await pg.wait_for_timeout(200)
             gt0 = await pg.evaluate("()=>window.__b.S.gt"); await pg.wait_for_timeout(700); gt1 = await pg.evaluate("()=>window.__b.S.gt")
             k = 0

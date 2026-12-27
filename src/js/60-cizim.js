@@ -21,7 +21,7 @@ function draw() {
   g.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
   const sh = S.shake; if (sh > 0.3) g.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
   const t = S.t;
-  if (R3) draw3D(t); else if (perde()) return; else { draw2D(t); damlaCiz(t); }
+  if (R3) draw3D(t); else if (perde()) return; else { draw2D(t); damlaCiz(t); kusCiz(t); }
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);
@@ -42,7 +42,7 @@ function draw2D(t) {
   if (S.sel && S.hover && S.sel !== 'kurek') { const { c, r } = S.hover; const ok = S.sel === 'ilac' || !unitAt(c, r);
     if (S.sel === 'ilac') { g.fillStyle = 'rgba(214,69,53,.22)'; g.strokeStyle = 'rgba(214,69,53,.8)'; g.lineWidth = 2; g.setLineDash([8, 6]); g.beginPath(); g.roundRect(X0 + (c - 1) * CW + 2, Y0 + (r - 1) * CH + 2, CW * 3 - 4, CH * 3 - 4, 12); g.fill(); g.stroke(); g.setLineDash([]); }
     g.fillStyle = ok ? 'rgba(255,255,220,.28)' : 'rgba(214,69,53,.3)'; g.strokeStyle = ok ? 'rgba(255,255,230,.8)' : 'rgba(214,69,53,.8)'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(X0 + c * CW + 3, Y0 + r * CH + 3, CW - 6, CH - 6, 10); g.fill(); g.stroke();
-    if (ok && S.sel !== 'ilac') { g.globalAlpha = 0.5; DRAW[S.sel](colX(c), rowY(r) + 4, t); g.globalAlpha = 1; } }
+    if (ok && S.sel !== 'ilac' && S.sel !== 'ag') { g.globalAlpha = 0.5; DRAW[S.sel](colX(c), rowY(r) + 4, t); g.globalAlpha = 1; } }
   if (S.sel === 'kurek' && S.hover) { g.strokeStyle = '#d64535'; g.lineWidth = 3; g.setLineDash([7, 5]); g.beginPath(); g.roundRect(X0 + S.hover.c * CW + 4, Y0 + S.hover.r * CH + 4, CW - 8, CH - 8, 10); g.stroke(); g.setLineDash([]); }
   // birimler, zararlılar (satır sırasıyla)
   for (let r = 0; r < ROWS; r++) {

@@ -76,6 +76,16 @@ const STORY = {
   out4: { place: 'Mayıs', lines: [
     ['riza', 'Tahmine bakıp önceden ilaçladım, ilk kez bağım hastalanmadı! Usta dedim ben sana.'],
     ['dede', 'Bağ eskisinden güzel oldu evlat. Akşama masayı asmanın altına kuralım.']
+  ] },
+  in6: { place: 'Ağustos · üzüm tatlanıyor', lines: [
+    ['dede', 'Üzüm tatlandı ya, sığırcıklar bizden önce tadına bakmaya geliyor!'],
+    ['riza', 'Ben bağın ortasına bir korkuluk diktim. Üçüncü gün üstüne kondular.'],
+    ['zeynep', 'Kuşlar alışır Rıza Abi. Korkuluk vakit kazandırır, ağ ise sırayı tamamen kapatır.'],
+    ['zeynep', 'Kuşları öldürmek yok, onlar da bu tarlanın canlısı. Yalnızca salkımdan uzak tutacağız.']
+  ] },
+  out6: { place: 'Ağustos sonu', lines: [
+    ['riza', 'Seninkiler salkım salkım duruyor. Benim korkuluğun şapkasına yuva yapmışlar!'],
+    ['dede', 'Kuş da doysun, bağ da dursun. Ayarını bulmuşsun evlat.']
   ] }
 };
 // Bölüm sonu ekranında görünen kısa söz (her oynayışta)
@@ -83,6 +93,7 @@ function endQuote(level, win) {
   const q = !win ? ['dede', 'Olsun evlat. Bağ bir yere kaçmıyor, yine deneriz.']
     : level === 1 ? ['zeynep', S.flights[0] && S.flights[0].bored > 2 ? 'Taneye giren tırtıla artık bir şey işlemez.' : 'Tuzak sayımı ile salkım kontrolü en iyi ikilidir.']
     : level === 3 ? ['riza', (S.lossBurn || 0) > 5 ? 'Bak, senin yapraklar da kavruldu. Demek bir ben değilmişim!' : S.offHeat ? 'Kükürdü kapatmak da varmış, hiç aklıma gelmemişti.' : 'Bu sıcakta bağı ayakta tuttun ya, helal olsun.']
+    : level === 6 ? ['riza', S.ag.some(x => x) ? 'Ağı pahalı diye almamıştım, meğer asıl pahalısı almamakmış.' : 'Benim korkuluğa üç günde alıştılar, seninkine de alışırlar bak.']
     : level === 5 ? ['dede', S.harvest >= 95 ? 'Bugünü de tertemiz bitirdin. Yarın da beklerim!' : 'Bugün de bağ ayakta. Yarın başka bir hava var.']
     : level === 4 ? ['zeynep', S.riskAll && S.riskOk === S.riskAll ? 'Bütün riskli sıralar hazırdı. Tahmini okumak budur!' : 'Yağmurdan önce kurulan bordo, sonra kurulandan kıymetlidir.']
     : ['dede', S.killedGood ? 'İlaç işi çözdü ama uğur böcekleri de gitti.' : S.ilacUsed ? 'Hasat tamam. Seneye o ilacı da bırakırız.' : 'İlaçsız da oluyormuş evlat. Usulün tuttu.'];

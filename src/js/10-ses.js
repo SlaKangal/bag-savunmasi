@@ -75,6 +75,8 @@ const SFX = {
   dusk() { [659, 523, 494, 440].forEach((f, i) => tel(f / 2, 0.14, i * 0.32)); tone(220, 1.6, 'sine', 0.06, 0.6, 208); },
   ready() { [0, 0.07, 0.13].forEach((w, i) => tone(380 + i * 90, 0.06, 'sine', 0.08, w, 760 + i * 120)); tone(988, 0.16, 'triangle', 0.1, 0.24); tone(1319, 0.34, 'triangle', 0.1, 0.36); },
   count() { tone(1400, 0.03, 'triangle', 0.045, 0, 1100); },
+  kus() { if (!sik('kus', 300)) return; for (let i = 0; i < 6; i++) { const f = sesR(2300, 3400); tone(f, 0.07, 'sine', 0.035, i * 0.09 + sesR(0, 0.03), f * sesR(0.75, 1.3)); } },
+  kanat() { if (!sik('kanat', 80)) return; for (let i = 0; i < 6; i++) nz(0.05, 0.12, 900 + i * 120, 'bandpass', i * 0.065, 500, 0.01, 1.5); tone(2600, 0.09, 'sine', 0.04, 0.05, 3300); },
   warn() { [0, 0.16, 0.42, 0.58].forEach((w, i) => tone(i % 2 ? 1047 : 784, 0.13, 'triangle', 0.12, w)); }
 };
 // Ses ayarları: 'efekt' eski `muted` değişkeninin tersidir (başka kod onu doğrudan okuyup yazar); diğer ikisi ayrı saklanır.
