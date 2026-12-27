@@ -96,3 +96,9 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 ## Bilgi şeridi ve Bağ Rehberi
 - `src/js/75-bilgi.js`: `BILGI` tablosu (araç → etkili olduğu zararlı, zararlı → çözüm). Kart/zararlı/araç/asma/HUD dokunuşunda alt şerit; ilk karşılaşmada etiket (`bag.gor_<tür>`); harita ve duraklatmada rehber.
 - Yeni araç ya da zararlı eklerken `BILGI` satırı da eklenmeli. Test: `tests/bilgi.py`.
+
+## Ertesi bahar, Pamuk ve bağın gelişimi
+- Bölüm 4 (`onceden: true`): `risk` alanı olan tahmin riskli sıraları seçer (`S.risk`), yağmur başlarken bordosu olan sıralar korunur (`S.koru`). Korumasız sırada mildiyö yağmurda `YAG_HIZ` kat hızlıdır; bordo yağmurda çalışmaz.
+- Pamuk (`S.tavuk`): İlk gece dışında her bölümde bir kez, asmaya ulaşan ilk bitin sırasını temizler.
+- `GELISIM` (85-ekranlar.js): toplam yıldıza göre bağa eklenen parçalar; modeller `sahne.js` içinde `GP`.
+- Testler: `tests/bahar.py` (denge), `tests/pamuk.py`.

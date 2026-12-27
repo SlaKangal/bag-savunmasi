@@ -67,6 +67,15 @@ const STORY = {
     ['zeynep', 'Kayıtlarını kooperatife getir, seneye komşulara da anlatalım.'],
     ['riza', 'Seneye benim bağa da bir tuzak kursak mı... Sadece bakmak için ama!'],
     ['dede', 'Bağ artık senin evlat. Satmıyoruz.']
+  ] },
+  in4: { place: 'Ertesi yıl · Nisan', lines: [
+    ['dede', 'Bak hele, asmalar sürmüş! Kışın bağı satmadık ya, içim nasıl rahat.'],
+    ['zeynep', 'Yağmur geliyor. Mildiyö yağmurla yayılır; bordo ancak önceden kurulursa korur.'],
+    ['riza', 'Ben yağmurdan sonra basıyordum hep... Ondan mı işe yaramıyormuş?']
+  ] },
+  out4: { place: 'Mayıs', lines: [
+    ['riza', 'Tahmine bakıp önceden ilaçladım, ilk kez bağım hastalanmadı! Usta dedim ben sana.'],
+    ['dede', 'Bağ eskisinden güzel oldu evlat. Akşama masayı asmanın altına kuralım.']
   ] }
 };
 // Bölüm sonu ekranında görünen kısa söz (her oynayışta)
@@ -74,6 +83,7 @@ function endQuote(level, win) {
   const q = !win ? ['dede', 'Olsun evlat. Bağ bir yere kaçmıyor, yine deneriz.']
     : level === 1 ? ['zeynep', S.flights[0] && S.flights[0].bored > 2 ? 'Taneye giren tırtıla artık bir şey işlemez.' : 'Tuzak sayımı ile salkım kontrolü en iyi ikilidir.']
     : level === 3 ? ['riza', (S.lossBurn || 0) > 5 ? 'Bak, senin yapraklar da kavruldu. Demek bir ben değilmişim!' : S.offHeat ? 'Kükürdü kapatmak da varmış, hiç aklıma gelmemişti.' : 'Bu sıcakta bağı ayakta tuttun ya, helal olsun.']
+    : level === 4 ? ['zeynep', S.riskAll && S.riskOk === S.riskAll ? 'Bütün riskli sıralar hazırdı. Tahmini okumak budur!' : 'Yağmurdan önce kurulan bordo, sonra kurulandan kıymetlidir.']
     : ['dede', S.killedGood ? 'İlaç işi çözdü ama uğur böcekleri de gitti.' : S.ilacUsed ? 'Hasat tamam. Seneye o ilacı da bırakırız.' : 'İlaçsız da oluyormuş evlat. Usulün tuttu.'];
   const f = FACE[q[0]];
   return `<div class="quote"><span class="qf" style="background:${f.bg}">${f.svg}</span><p><b>${f.name}:</b> ${q[1]}</p></div>`;

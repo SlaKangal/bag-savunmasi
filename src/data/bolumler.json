@@ -358,5 +358,145 @@
         "temp": 29
       }
     ]
+  },
+  "4": {
+    "name": "Ertesi bahar",
+    "emek": 175,
+    "skyEarly": {
+      "until": 45,
+      "every": 6
+    },
+    "skyStart": 3,
+    "sky": {
+      "default": 10
+    },
+    "hatchDelay": 12,
+    "cards": [
+      "kompost",
+      "ladybug",
+      "bordo",
+      "kurek"
+    ],
+    "onceden": true,
+    "plan": [
+      {
+        "t": 0,
+        "ev": "day",
+        "text": "Nisan",
+        "sub": "Asmalar yeni sürdü. Taze yaprak mildiyöyü çok sever.",
+        "weather": "güneşli",
+        "temp": 18
+      },
+      {
+        "t": [
+          14,
+          28,
+          40,
+          52
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": 20,
+        "ev": "fore",
+        "text": "Tahmin: yağmur",
+        "sub": "Damla işaretli sıralarda mildiyö bekleniyor. Yağmurdan önce oraya bordo kur.",
+        "risk": 2
+      },
+      {
+        "t": 56,
+        "ev": "day",
+        "text": "Yağmur",
+        "sub": "Yağmurda ilaç işlemez. Önceden kurduğun bordo sırayı koruyor.",
+        "weather": "yağmurlu",
+        "temp": 14
+      },
+      {
+        "t": {
+          "from": 59,
+          "step": 5,
+          "count": 6
+        },
+        "type": "mildew",
+        "risk": true
+      },
+      {
+        "t": [
+          66,
+          80
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": 92,
+        "ev": "day",
+        "text": "Güneş açtı",
+        "sub": "Bordo makineleri yeniden çalışıyor. Sıradaki yağmura hazırlan.",
+        "weather": "güneşli",
+        "temp": 17
+      },
+      {
+        "t": [
+          96,
+          108,
+          118,
+          128
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": 104,
+        "ev": "fore",
+        "text": "Tahmin: sağanak",
+        "sub": "Bu kez üç sırada mildiyö bekleniyor. Damlalara bak, bordoyu şimdiden kur.",
+        "risk": 3
+      },
+      {
+        "t": 142,
+        "ev": "day",
+        "text": "Sağanak",
+        "sub": "Korunan sıralarda mildiyö zayıf gelecek.",
+        "weather": "yağmurlu",
+        "temp": 13
+      },
+      {
+        "t": {
+          "from": 145,
+          "step": 3.5,
+          "count": 11
+        },
+        "type": "mildew",
+        "risk": true
+      },
+      {
+        "t": [
+          150,
+          162,
+          174
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": 186,
+        "ev": "day",
+        "text": "Gökkuşağı",
+        "sub": "Yağmur dindi. Kalan mildiyöyü temizle.",
+        "weather": "güneşli",
+        "temp": 19,
+        "fin": true
+      },
+      {
+        "t": {
+          "from": 190,
+          "step": 5,
+          "count": 6
+        },
+        "type": "aphid",
+        "big": {
+          "every": 3,
+          "offset": 2
+        }
+      }
+    ]
   }
 }

@@ -17,7 +17,7 @@ L1 = "Object.assign(S.l1,{thrAt:22,morningAt:30,firstOpen:39,prepAt:23,btAt:44})
 EK = [
   ('harita_ilk', BAS + "for(const k of ['best','best1','best3','hk_in1','tut'])localStorage.removeItem('bag.'+k); B.newState(1);__menu();", 0),
   ('harita_orta', BAS + "localStorage.setItem('bag.best1','2');localStorage.setItem('bag.hk_in1','true');localStorage.setItem('bag.tut','1');B.newState(1);__menu();", 0),
-  ('harita_dolu', BAS + "localStorage.setItem('bag.best1','3');localStorage.setItem('bag.best3','3');localStorage.setItem('bag.best','2');B.newState(1);__menu();", 0),
+  ('harita_dolu', BAS + "localStorage.setItem('bag.best4','1');localStorage.setItem('bag.best1','3');localStorage.setItem('bag.best3','3');localStorage.setItem('bag.best','2');B.newState(1);__menu();", 0),
   ('hikaye_1', BAS + "localStorage.setItem('bag.hkOff','false');localStorage.removeItem('bag.hk_in1');B.newState(1);__menu();document.querySelector('#l1').click();", 0),
   ('hikaye_2', "document.querySelector('#stNext').click()", 0),
   ('hikaye_3', "document.querySelector('#stNext').click()", 0),
@@ -29,6 +29,7 @@ EK = [
   ('duraklat', BAS + "localStorage.setItem('bag.hkOff','true');B.newState(3);B.S.paused=false;dispatchEvent(new KeyboardEvent('keydown',{key:'p'}));", 0),
   ('son1_iyi', "localStorage.setItem('bag.best1','0');" + son(1, L1 + "S.harvest=93.2;S.lossPest=4;S.killed=5;S.caught=7;S.flights=[{n:23,k:2,count:7,per:3.5,larvae:11,bt:11,bored:0}]"), 1),
   ('son1_kotu', "localStorage.setItem('bag.best1','2');" + son(1, "Object.assign(S.l1,{morningAt:30,firstOpen:39});S.harvest=71;S.lossLarva=21;S.lossPest=8;S.lossBy={aphid:8};S.killed=4;S.flights=[{n:23,k:0,count:0,per:null,larvae:12,bt:0,bored:12}]"), 1),
+  ('son4', "localStorage.setItem('bag.best4','0');" + son(4, "S.harvest=91;S.riskOk=5;S.riskAll=5;S.lossBy={mildew:9};S.killed=22"), 1),
   ('son3_iki', "localStorage.setItem('bag.best3','0');" + son(3, "S.harvest=82;S.lossBurn=10.4;S.lossBy={kulleme:8};S.killed=14"), 1),
   ('son3_kayip', son(3, "S.pi=20;S.gt=120;S.harvest=66;S.lossBurn=2;S.offHeat=24;S.lossBy={kulleme:32};S.killed=6", 'lose'), 1),
   ('son2_usta', "localStorage.setItem('bag.best','0');" + son(2, "S.harvest=100;S.killed=41;S.caught=9;S.larvaKilled=14;S.flights=[{k:3,per:2.3,larvae:7,bt:7,bored:0},{k:3,per:1,larvae:3,bt:0,bored:3}]"), 1),

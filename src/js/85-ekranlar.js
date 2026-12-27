@@ -6,9 +6,11 @@ function closeOv() { $('#ov').classList.remove('on'); document.body.classList.re
 const MAP = [
   { id: 1, el: 'l1', month: 'Haziran', icon: 'gece', title: 'İlk gece', dur: '~1 dk', desc: 'Tuzakla gece uçuşunu izle, Bt\'yi tam zamanında kullan.', best: 'best1' },
   { id: 3, el: 'l3', month: 'Temmuz', icon: 'sicak', title: 'Yaz sıcağı', dur: '~3,5 dk', desc: 'Külleme ve kükürt: sıcakta yanık mı, külleme mi?', best: 'best3' },
-  { id: 2, el: 'go', month: 'Eylül', icon: 'uzum', title: 'Dört günlük sezon', dur: '~5 dk', desc: 'Hepsi bir arada: yaprak biti, mildiyö, güve ve ilacın bedeli.', best: 'best' }
+  { id: 2, el: 'go', month: 'Eylül', icon: 'uzum', title: 'Dört günlük sezon', dur: '~5 dk', desc: 'Hepsi bir arada: yaprak biti, mildiyö, güve ve ilacın bedeli.', best: 'best' },
+  { id: 4, el: 'l4', month: 'Nisan', icon: 'yagmur', title: 'Ertesi bahar', dur: '~4 dk', desc: 'Tahmini oku: yağmurdan önce doğru sıraları koru.', best: 'best4' }
 ];
 const MAP_ICON = {
+  yagmur: '<svg viewBox="0 0 40 40"><path d="M11 24a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 0 12z" fill="#b9c9d6" stroke="#6f8596" stroke-width="2"/><g stroke="#4a90c2" stroke-width="3" stroke-linecap="round"><path d="M14 29l-2 5M21 29l-2 5M28 29l-2 5"/></g></svg>',
   gece: '<svg viewBox="0 0 40 40"><path d="M25 6a14 14 0 1 0 9 22A12 12 0 0 1 25 6z" fill="#ffe9a8" stroke="#c9a24a" stroke-width="2"/></svg>',
   sicak: '<svg viewBox="0 0 40 40"><g stroke="#ff7a2a" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g><circle cx="20" cy="20" r="9" fill="#ff9a3c" stroke="#c2410c" stroke-width="2"/></svg>',
   uzum: '<svg viewBox="0 0 40 40"><path d="M22 4c6-4 13-2 15 3-5 0-9 3-11 7" fill="#7cb342" stroke="#3c6a1d" stroke-width="2"/><g stroke="#3b1048" stroke-width="1.6"><circle cx="13" cy="14" r="5" fill="#8a44a0"/><circle cx="23" cy="14" r="5" fill="#6b2d7e"/><circle cx="18" cy="22" r="5" fill="#8a44a0"/><circle cx="28" cy="22" r="5" fill="#6b2d7e"/><circle cx="8" cy="22" r="5" fill="#6b2d7e"/><circle cx="13" cy="30" r="5" fill="#8a44a0"/><circle cx="23" cy="30" r="5" fill="#8a44a0"/><circle cx="18" cy="37" r="4" fill="#6b2d7e"/></g></svg>'
@@ -22,13 +24,13 @@ const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fil
 // Sıradaki bölüm: yıldızı olmayan ilk açık bölüm; hepsi oynandıysa yıldızı eksik ilk bölüm.
 function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
 // Mevsim yolu: düğümler YOL noktalarında durur, son noktadan sonra patika tepelerin ardına kıvrılır (yeni bölümlere yer).
-const YOL = [[17, 46], [47, 37], [77, 46]], YOL_D = ['M-10 132C44 130 84 104 129 94', 'M129 94C200 84 280 72 357 74', 'M357 74C440 76 510 92 585 94', 'M585 94C650 96 690 82 712 66C728 56 746 52 770 50'];
+const YOL = [[13, 46], [38, 37], [63, 46], [87, 37]], YOL_D = ['M-10 132C34 130 66 104 99 94', 'M99 94C160 84 220 72 289 74', 'M289 74C360 76 410 92 479 94', 'M479 94C550 96 600 78 661 74', 'M661 74C700 70 740 58 770 50'];
 function yolCiz(acik) {
   // telli asma sırası: direkler, yaprak kümesi, birkaç salkım
   const sira = (x, y, n, k, c, c2) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${Array.from({ length: Math.floor(n / 2) + 1 }, (_, i) => `M${i * 24} 0v-22`).join('')}" stroke="#5f4029" stroke-width="2.6" stroke-linecap="round"/>${Array.from({ length: n * 2 + 1 }, (_, i) => `<ellipse cx="${i * 6}" cy="${-17 - (i * 5 % 4)}" rx="6.5" ry="${6 + i * 3 % 3}" fill="${i % 3 ? c : c2}"/>`).join('')}${Array.from({ length: n }, (_, i) => `<path d="M${i * 12 + 3}-12h6l-3 8z" fill="#5a3479" stroke="#5a3479" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}</g>`;
   return `<svg class="yolsvg" viewBox="0 0 760 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mvs"><stop offset="0" stop-color="#557f3e"/><stop offset=".5" stop-color="#a08a3f"/><stop offset="1" stop-color="#8a5148"/></linearGradient><linearGradient id="gky"><stop offset="0" stop-color="#3b5583"/><stop offset=".28" stop-color="#8b86a0"/><stop offset=".5" stop-color="#f0c67c"/><stop offset=".74" stop-color="#e09a78"/><stop offset="1" stop-color="#8f648f"/></linearGradient><linearGradient id="glg" x2="0" y2="1"><stop offset="0" stop-color="#1d2a20" stop-opacity="0"/><stop offset="1" stop-color="#1d2a20" stop-opacity=".62"/></linearGradient></defs>
     <rect width="760" height="200" fill="url(#gky)"/><path d="M0 50Q110 16 230 40T470 30T760 34V200H0z" fill="url(#mvs)" opacity=".5"/><path d="M0 74Q150 42 330 60T760 54V200H0z" fill="url(#mvs)" opacity=".75"/><path d="M0 118Q200 92 400 106T760 102V200H0z" fill="url(#mvs)"/>
-    ${sira(212, 62, 5, 0.8, '#6d9a46', '#86b058')}${sira(430, 58, 5, 0.8, '#a99a42', '#c4b257')}${sira(14, 84, 5, 0.8, '#6d9a46', '#86b058')}${sira(206, 142, 7, 1, '#78a24c', '#93bb62')}${sira(436, 142, 6, 1, '#b39a45', '#ceb65c')}${sira(664, 146, 7, 1, '#a4603f', '#bf7a50')}
+    ${sira(212, 62, 5, 0.8, '#6d9a46', '#86b058')}${sira(430, 58, 5, 0.8, '#a99a42', '#c4b257')}${sira(14, 84, 5, 0.8, '#6d9a46', '#86b058')}${sira(158, 150, 6, 0.9, '#78a24c', '#93bb62')}${sira(352, 150, 5, 0.9, '#b39a45', '#ceb65c')}${sira(546, 150, 5, 0.85, '#a4603f', '#bf7a50')}
     <path d="M0 60H760V200H0z" fill="url(#glg)"/>
     <g fill="none" stroke-linecap="round"><path d="${YOL_D.join('')}" stroke="#3a2416" stroke-opacity=".4" stroke-width="19"/><path d="${YOL_D.join('')}" stroke="#b77c4c" stroke-width="14"/><path d="${YOL_D.join('')}" stroke="#d9a878" stroke-width="3" stroke-dasharray="1 13"/>${YOL_D.map((d, i) => i < acik ? `<path d="${d}" stroke="#f0ca7c" stroke-width="6"/>` : '').join('')}</g></svg>`;
 }
@@ -39,11 +41,12 @@ function startScreen() {
       <span class="lvic">${open ? MAP_ICON[m.icon] : KILIT}</span><span class="lvyz"><span class="lvmo">${m.month}</span><b>${m.title}</b>
       ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${MAP[i - 1].title}</span>`}</span></button>`; }).join('');
   overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
-  <div class="map">${yolCiz(acik)}${nodes}</div>
+  <div class="map">${yolCiz(acik)}${nodes}<span id="gls"></span></div>
   <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm __SURUM6__</span>
   ${store.get('hk_in1', false) ? '<button class="lnk" id="storyAgain">Hikâyeyi yinele</button>' : ''}
   ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Öğretici</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
   $('#rehberAc').onclick = () => rehber(startScreen);
+  { const t = topYildiz(), s = GELISIM.find(([n]) => n > t); $('#gls').textContent = s ? `Bağına sıradaki: ${s[1]} (${s[0] - t} yıldız kaldı)` : 'Bağın tamamlandı!'; if (R3) R3.gelisim(t); }
   showOff();
   const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5 && !unlockAll()) { store.set('unlockAll', true); SFX.drum(); startScreen(); } };
   MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id); }; });
@@ -78,7 +81,8 @@ const durdu = tur => S.plan.slice(0, S.pi).some(e => e.type === tur) && !((S.los
 // Bölümün bütün sonuç ekranı. o: { id, win, hv, stars, prev, title, alt, iyi, sonra, analiz }
 function sonuc(o) {
   const { id, win, hv, stars, prev } = o, m = MAP.find(x => x.id === id), nx = nextOf(id), yeni = Math.max(0, stars - prev), gec = win ? 0 : clamp(Math.round(100 * S.gt / Math.max(1, S.plan[S.plan.length - 1].t)), 1, 99);
-  const odul = [];
+  const odul = [], ty = topYildiz(), yg = GELISIM.filter(([n]) => n <= ty && n > ty - yeni).pop(); if (R3) R3.gelisim(ty);
+  if (yg) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M6 10v10h12V10" fill="none" stroke="#a9d873" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bağına geldi: ${yg[1]}</span>`);
   if (yeni) odul.push(`<span class="odl">${STAR(true)}${yeni} yeni yıldız</span>`); else if (prev) odul.push(`<span class="odl s">En iyi sonucun: ${prev} yıldız</span>`);
   if (nx && !unlockAll() && prev < 1 && stars >= 1) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="#e6bc68" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="3" fill="#e6bc68"/></svg>Yeni bölüm: ${nx.title}</span>`);
   if (!win) odul.push(`<span class="odl s">Bölümün %${gec} kadarını geçtin</span>`);
@@ -108,7 +112,19 @@ function wireEnd(id) {
 }
 // Yanlış yoksa verilecek makul hedef.
 const hedef = (hv, stars, esik) => stars < 3 ? `3 yıldız için hasadı en az %${esik} ile bitir.` : hv < 100 ? 'Hedefi büyüt: hasadı hiç kayıpsız bitirmeyi dene.' : 'Aynı sonucu daha az araçla almayı dene.';
-function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); endScreen2(); }
+function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); if (S.level === 4) return endScreen4(); endScreen2(); }
+function endScreen4() {
+  const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), lb = S.lossBy || {}, mil = Math.round(lb.mildew || 0), bit = Math.round(lb.aphid || 0), ok = S.riskOk || 0, al = S.riskAll || 0;
+  const prev = store.get('best4', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best4', stars);
+  const iyi = al && ok === al ? 'Yağmur gelmeden bütün riskli sıraları korudun.' : ok ? `Riskli ${al} sıranın ${ok} tanesine bordoyu zamanında kurdun.` : S.killed ? `${S.killed} zararlıyı bağa ulaşmadan durdurdun.` : 'Tahminin nasıl çalıştığını gördün.';
+  const sonra = ok < al ? 'Tahmin çıkınca damla işaretli her sıraya, yağmur başlamadan bordo kur.' : mil >= bit && mil > 3 ? 'Riskli sıraya ikinci bir bordo ekle; güneş açınca ikisi birden temizler.' : bit > 3 ? 'Yağmura hazırlanırken yaprak bitini unutma: o sıralara uğur böceği koy.' : hedef(hv, stars, 88);
+  sonuc({ id: 4, win, hv, stars, prev, title: !win ? 'Bu kez olmadı' : stars === 3 ? 'Baharı kusursuz karşıladın!' : 'Bağ baharı atlattı', alt: win ? '' : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<div class="stat"><div><b>%${hv}</b><span>hasat</span></div><div><b>${ok}/${al}</b><span>zamanında korunan sıra</span></div><div><b>%${mil}</b><span>mildiyö kaybı</span></div><div><b>%${bit}</b><span>yaprak biti kaybı</span></div></div>
+  <div class="facts"><div>Yağmur başladığında bordosu olan sıraya mildiyö yarıdan zayıf gelir. Yağmur sırasında kurulan bordo ise güneş açana kadar işe yaramaz.</div>
+  <div><b>Gerçekte de böyle:</b> Bordo bulamacı koruyucudur, yaprağın içine yerleşmiş hastalığı iyileştirmez. Bu yüzden bağcılar yağmur tahminine göre önceden uygular; yağmurla yıkanan ilaç da yenilenir.</div></div>` });
+}
+// ----- Bağın gelişimi: toplam yıldız arttıkça bağa yeni bir şey eklenir (yalnızca görünüm) -----
+const GELISIM = [[1, 'Arı kovanları'], [3, 'Onarılan kulübe'], [5, 'Eski kuyu'], [7, 'Korkuluk'], [9, 'Bağ ışıkları'], [12, 'Hasat sofrası']];
+const topYildiz = () => MAP.reduce((a, m) => a + store.get(m.best, 0), 0);
 function endScreen3() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};
   const prev = store.get('best3', 0), stars = win ? (hv >= 88 ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best3', stars);

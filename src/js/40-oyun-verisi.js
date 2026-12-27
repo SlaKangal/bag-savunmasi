@@ -23,7 +23,9 @@ function newState(level) {
   CARDS.forEach(c => S.cd[c.k] = 0);
   const LV = LEVELS[level];
   S.avail = LV.cards === 'all' ? CARDS.map(c => c.k) : LV.cards.slice(); S.emek = LV.emek; S.skyT = LV.skyStart;
-  if (level === 3) S.tut = 99;
+  if (level === 3 || level === 4) S.tut = 99;
+  S.koru = [false, false, false, false, false]; S.risk = null; S.riskI = 0;
+  if (level !== 1) S.tavuk = { st: 'bekle', r: 2, x: 0 }; // Pamuk: duvarda bekler, bağa ulaşan ilk böceğin sırasını temizler
   if (level === 1) { S.tut = 99; S.emek = window.__l1emek || LV.emek; S.l1 = { t0: 0, step: 0, firstOpen: null, btAt: null, endAt: null, prepAt: null, infoAt: null, morningAt: null, thrAt: null }; }
   buildPlan();
 }
@@ -37,9 +39,9 @@ function buildPlan() {
   const times = t => typeof t === 'number' ? [t] : Array.isArray(t) ? t : Array.from({ length: t.count }, (_, i) => t.from + i * t.step);
   for (const e of LV.plan) {
     if (e.ev === 'night') { const forced = S.level === 1 && window.__forceN; P.push({ t: e.t, ev: 'night', n: forced ? (e.n.choice && Math.random(), forced) : pick(e.n) }); continue; }
-    if (e.ev) { P.push({ t: e.t, ev: e.ev, text: e.text, sub: e.sub, weather: e.weather, fin: e.fin, temp: e.temp }); continue; }
+    if (e.ev) { P.push({ t: e.t, ev: e.ev, text: e.text, sub: e.sub, weather: e.weather, fin: e.fin, temp: e.temp, risk: e.risk }); continue; }
     const ts = (S.level === 1 && e.type === 'aphid' && window.__l1aphids) || times(e.t);
-    ts.forEach((t, i) => { const x = { t, type: e.type, r: e.r == null ? -1 : e.r }; if (e.fast) x.fast = true; if (e.big) x.big = Array.isArray(e.big) ? e.big.includes(t) : i % e.big.every === e.big.offset; P.push(x); });
+    ts.forEach((t, i) => { const x = { t, type: e.type, r: e.r == null ? -1 : e.r }; if (e.risk) x.risk = true; if (e.fast) x.fast = true; if (e.big) x.big = Array.isArray(e.big) ? e.big.includes(t) : i % e.big.every === e.big.offset; P.push(x); });
   }
   P.sort((a, b) => a.t - b.t); S.plan = P;
 }

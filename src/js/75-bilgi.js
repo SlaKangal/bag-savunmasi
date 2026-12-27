@@ -14,6 +14,7 @@ const BILGI = {
   larva: { tur: 'zararli', n: 'Tırtıl', kisa: 'Yumurtadan çıkınca birkaç saniye açıkta kalır, sonra taneye girip üzümü yer.', cozum: ['bt'] },
   mildew: { tur: 'zararli', n: 'Mildiyö', kisa: 'Yağmurdan sonra yayılan mantar hastalığı. Yaprağı ve salkımı hasta eder.', cozum: ['bordo'] },
   kulleme: { tur: 'zararli', n: 'Külleme', kisa: 'Ilık ve kuru havada yayılan beyaz, unlu mantar.', cozum: ['kukurt'] },
+  tavuk: { tur: 'diger', n: 'Pamuk', kisa: 'Bağın tavuğu. Asmalara ulaşan ilk böceği görünce o sırayı baştan sona temizler. Bölümde bir kez koşar, mantara karışmaz.' },
   bag: { tur: 'diger', n: 'Asmaların', kisa: 'Koruman gereken yer. Zararlı buraya ulaşırsa hasat düşer, yapraklar sararır.' },
   emek: { tur: 'diger', n: 'Emek', kisa: 'Araçların bedeli. Düşen altın yapraklara dokundukça artar.' },
   hasat: { tur: 'diger', n: 'Hasat', kisa: 'Bağın durumu. Bayrağın altına, yani %70\'e düşerse verim kaybedersin.' }
@@ -45,8 +46,9 @@ function bilgiDokun(q, p) {
   let en = null, ed = 40; const bak = (y, k) => { const d = Math.hypot(y.x - q.x, y.y - q.y); if (d < ed) { ed = d; en = k; } };
   for (const z of S.pests) if (z.hp > 0 && gorunur(z)) bak(yerP(z), z.type);
   for (const l of S.larvae) if (l.st !== 'dead' && !(l.st === 'egg' && (S.nightOn || l.hatch == null))) { const d = yerL(l); if (Math.hypot(d.x - q.x, d.y - q.y) < 24) bak(d, 'larva'); }
+  if (R3 && S.tavuk && S.tavuk.st === 'bekle') { const d = R3.proj(1.9, 0.35, R3.zRow(2) + 0.8); if (Math.hypot(d.x - q.x, d.y - q.y) < 32) { bilgi('tavuk'); return true; } }
   if (en) { bilgi(en); return true; }
-  if (q.y < 100) { if (q.x < 140) { bilgi('emek'); return true; } if (q.x > 630 && q.x < 900) { bilgi('hasat'); return true; } return false; }
+  if (q.y < (R3 ? 72 : 100)) { if (q.x < 140) { bilgi('emek'); return true; } if (q.x > 630 && q.x < 900) { bilgi('hasat'); return true; } return false; }
   const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u) { if (u.k === 'kukurt') return false; bilgi(u.k); return true; }
   if (p.x > 0 && p.x < X0 - 6 && p.y > Y0) { bilgi('bag'); return true; }
   bilgiKapat(); return false;
@@ -65,7 +67,7 @@ function bilgiCiz(t) {
   if (!S || S.state !== 'play') return; tanitTick(); const n = performance.now();
   if (n < vurguT) for (const k of vurgu) { const i = slotOf(k); if (i < 0) continue; const r = cardRect(i), a = 0.55 + 0.45 * Math.sin(t * 7); g.strokeStyle = `rgba(230,188,104,${a})`; g.lineWidth = 4; g.beginPath(); g.roundRect(r.x - 3, r.y - 3, r.w + 6, r.h + 6, 11); g.stroke(); }
   if (!tanit) return; const y = tanit.p ? yerP(tanit.p) : yerL(tanit.l), b = BILGI[tanit.k], c = b.cozum.filter(k => S.avail.includes(k)).map(k => BILGI[k].n).join(' + ');
-  g.font = `800 17px ${F3}`; const w1 = g.measureText(b.n).width; g.font = `600 15px ${F3}`; const tx = 'Çözüm: ' + c, w = Math.max(w1, g.measureText(tx).width) + 24, x = clamp(y.x, w / 2 + 8, W - w / 2 - 8), alt = y.y - 104 < (S.banner ? 190 : 104), ty = alt ? y.y + 34 : y.y - 88;
+  g.font = `800 17px ${F3}`; const w1 = g.measureText(b.n).width; g.font = `600 15px ${F3}`; const tx = 'Çözüm: ' + c, w = Math.max(w1, g.measureText(tx).width) + 24, x = clamp(y.x, w / 2 + 8, W - w / 2 - 8), alt = y.y - 104 < (S.banner ? 160 : 76), ty = alt ? y.y + 34 : y.y - 88;
   g.fillStyle = 'rgba(32,44,35,.95)'; g.beginPath(); g.roundRect(x - w / 2, ty, w, 48, 11); g.fill(); g.strokeStyle = '#e6bc68'; g.lineWidth = 1.5; g.stroke();
   g.fillStyle = '#e6bc68'; g.beginPath(); const oy = alt ? ty : ty + 48, d = alt ? -9 : 9; g.moveTo(y.x - 8, oy); g.lineTo(y.x + 8, oy); g.lineTo(y.x, oy + d); g.fill();
   g.textAlign = 'center'; g.font = `800 17px ${F3}`; g.fillStyle = '#ffd98a'; g.fillText(b.n, x, ty + 20); g.font = `600 15px ${F3}`; g.fillStyle = '#fff4d8'; g.fillText(tx, x, ty + 39); g.textAlign = 'left';

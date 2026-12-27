@@ -3,7 +3,8 @@ function spawn(type, r, extra) {
   if (r < 0) { // şeritleri dengeli dağıt
     const cnt = [0, 0, 0, 0, 0]; S.pests.forEach(p => cnt[p.r]++); const min = Math.min(...cnt); const opts = [0, 1, 2, 3, 4].filter(i => cnt[i] === min); r = opts[Math.floor(Math.random() * opts.length)];
   }
-  const d = PEST[type], mult = type === 'mildew' ? 1 : 1 + S.res * 0.3; const big = extra && extra.big;
+  if (extra && extra.risk && S.risk) r = S.risk[S.riskI++ % S.risk.length];
+  const d = PEST[type], mult = type === 'mildew' ? (S.koru[r] ? 0.4 : 1) : 1 + S.res * 0.3; const big = extra && extra.big;
   S.pests.push({ type, r, x: W + 30, y: rowY(r) + (type === 'moth' ? 0 : 6), hp: d.hp * mult * (big ? 2.6 : 1), max: d.hp * mult * (big ? 2.6 : 1), spd: d.spd * (big ? 0.8 : 1) * (extra && extra.night ? 1.5 : 1) * (extra && extra.fast ? 2.2 : 1), ph: Math.random() * 6, hit: 0, eat: null, big, night: !!(extra && extra.night), male: !!(extra && extra.male) });
 }
 function update(dt) {
@@ -16,7 +17,9 @@ function update(dt) {
   while (S.pi < S.plan.length && S.plan[S.pi].t <= S.gt && S.tut >= 99) {
     const e = S.plan[S.pi++];
     if (e.ev === 'night') { startNight(e.n); continue; }
-    if (e.ev === 'temp') { const up = e.temp > S.temp; S.temp = e.temp; S.fx.push({ x: 820, y: 120, t: 1.8, text: `${up ? 'Isınıyor' : 'Serinliyor'}: ${e.temp}°C`, c: e.temp >= 32 ? '#c0571f' : '#6b7a1e' }); tone(up ? 740 : 520, 0.12, 'triangle', 0.07); continue; }
+    if (e.ev === 'temp') { const up = e.temp > S.temp; S.temp = e.temp; S.fx.push({ x: 800, y: R3 ? 92 : 120, t: 1.8, text: `${up ? 'Isınıyor' : 'Serinliyor'}: ${e.temp}°C`, c: e.temp >= 32 ? '#c0571f' : '#6b7a1e' }); tone(up ? 740 : 520, 0.12, 'triangle', 0.07); continue; }
+    if (e.ev && e.risk) { const a = [0, 1, 2, 3, 4]; for (let i = 4; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } S.risk = a.slice(0, e.risk).sort(); S.riskI = 0; }
+    if (e.ev === 'day' && LEVELS[S.level].onceden) yagmurKorumasi(e.weather === 'yağmurlu');
     if (e.ev) { S.banner = { text: e.text, sub: e.sub, t: 0, fore: e.ev === 'fore', icon: e.ev === 'day' ? (e.weather || 'güneşli') : /yağmur/.test(e.text) ? 'yağmurlu' : /kelebek/.test(e.text) ? 'moth' : 'grape' }; if (e.ev === 'day') { SFX.drum(); S.dayLabel = e.text; S.weather = e.weather || 'güneşli'; S.final = !!e.fin; if (e.temp != null) S.temp = e.temp; } else tone(988, 0.2, 'sine', 0.08); }
     else spawn(e.type, e.r, e);
   }
@@ -25,8 +28,8 @@ function update(dt) {
   if (S.nightOn && !S.nightQ.length && !S.pests.some(p => p.night)) morning();
   S.nightA += ((S.nightOn ? 1 : 0) - S.nightA) * Math.min(1, dt * 1.5);
   S.btFx = Math.max(0, S.btFx - dt);
-  if (S.btReady && BT_LIFE > 0) { S.btLife -= dt; if (S.btLife <= 0) { S.btReady = false; S.btSpoiled++; if (S.sel === 'bt') S.sel = null; S.fx.push({ x: 120 + 4 * 75 + 35, y: 112, t: 2, text: 'Bt karışımı bozuldu', c: '#b0452f' }); SFX.no(); } }
-  if (S.btPrep != null) { S.btPrep -= dt; if (S.btPrep <= 0) { S.btPrep = null; S.btReady = true; S.btLife = BT_LIFE; S.fx.push({ x: 120 + 4 * 75 + 35, y: 112, t: 2, text: `Bt hazır: ${BT_LIFE} sn içinde kullan`, c: '#2f7a4c' }); tone(784, 0.12, 'triangle', 0.08); tone(1046, 0.14, 'triangle', 0.08, 0.1); } }
+  if (S.btReady && BT_LIFE > 0) { S.btLife -= dt; if (S.btLife <= 0) { S.btReady = false; S.btSpoiled++; if (S.sel === 'bt') S.sel = null; S.fx.push({ x: 120 + 4 * 75 + 35, y: R3 ? 92 : 112, t: 2, text: 'Bt karışımı bozuldu', c: '#b0452f' }); SFX.no(); } }
+  if (S.btPrep != null) { S.btPrep -= dt; if (S.btPrep <= 0) { S.btPrep = null; S.btReady = true; S.btLife = BT_LIFE; S.fx.push({ x: 120 + 4 * 75 + 35, y: R3 ? 92 : 112, t: 2, text: `Bt hazır: ${BT_LIFE} sn içinde kullan`, c: '#2f7a4c' }); tone(784, 0.12, 'triangle', 0.08); tone(1046, 0.14, 'triangle', 0.08, 0.1); } }
   if (S.hatchAt != null && S.gt >= S.hatchAt) { S.eggs = [0, 0, 0, 0, 0]; S.hatchAt = null; S.hatchMsg = true; }
   for (const l of S.larvae) {
     if (l.st === 'egg' && l.hatch != null && S.gt >= l.hatch) { l.st = 'open'; l.t = 0; if (S.l1 && S.l1.firstOpen == null) S.l1.firstOpen = S.gt; if (S.hatchMsg) { S.hatchMsg = false; S.fx.push({ x: 300, y: Y0 + 40, t: 1.8, text: 'Tırtıllar çıkıyor!', c: '#6b7a1e' }); tone(660, 0.15, 'triangle', 0.08); tone(880, 0.15, 'triangle', 0.08, 0.12); } }
@@ -44,8 +47,9 @@ function update(dt) {
     if (u.k === 'kompost' && u.t >= u.rate) { u.t = 0; S.tokens.push({ x: u.x + (Math.random() - 0.5) * 20, y: u.y - 30, ty: u.y + 10, v: 25, life: window.__tl || 12 }); tone(1046, 0.08, 'sine', 0.05); }
     if (u.k === 'ladybug' && u.t >= 1.3) { const tgt = S.pests.some(p => p.r === u.r && p.type === 'aphid' && p.x > u.x - 10 && p.x < W + 10); if (tgt) { u.t = 0; u.fire = 1; S.shots.push({ x: u.x + 16, y: u.y - 20, r: u.r, ph: Math.random() * 6 }); SFX.shoot(); } }
     if (u.k === 'kukurt' && !u.off && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'kulleme' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; const p0 = tg.reduce((a, b) => (a.x < b.x ? a : b)); p0.hp -= 45; p0.hit = 0.15; S.sprays.push({ x: u.x + 30, y: u.y - 12, r: u.r, t: 0.5, sulfur: true }); SFX.spray(); if (S.temp >= 32) { const b = 0.8; S.harvest -= b; S.lossBurn = (S.lossBurn || 0) + b; S.rowDmg[u.r] += b; S.fx.push({ x: u.x, y: u.y - 46, t: 1.2, text: 'yaprak yanığı', c: '#c0571f' }); } } }
-    if (u.k === 'bordo' && u.t >= 1.8) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'mildew' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= 42; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 9, r: u.r, t: 0.5 }); SFX.spray(); } }
+    if (u.k === 'bordo' && u.t >= 1.8 && !(LEVELS[S.level].onceden && S.weather === 'yağmurlu')) { const tg = S.pests.filter(p => p.r === u.r && p.type === 'mildew' && p.x > u.x && p.x < u.x + CW * 3.4); if (tg.length) { u.t = 0; u.fire = 1; tg.forEach(p => { p.hp -= 42; p.hit = 0.15; }); S.sprays.push({ x: u.x + 30, y: u.y - 9, r: u.r, t: 0.5 }); SFX.spray(); } }
   }
+  if (S.tavuk && S.tavuk.st === 'kos') { const k = S.tavuk; k.x += 330 * dt; for (const p of S.pests) if (p.r === k.r && p.type === 'aphid' && p.x < k.x + 26 && p.hp > 0) { p.hp = 0; S.tavukYedi = (S.tavukYedi || 0) + 1; } if (k.x > W + 40) k.st = 'gitti'; }
   // atışlar
   for (const s of S.shots) { s.x += 330 * dt; const p = S.pests.find(p => p.r === s.r && p.type === 'aphid' && Math.abs(p.x - s.x) < 18 && p.hp > 0); if (p) { p.hp -= 20; p.hit = 0.12; s.dead = true; SFX.hit(); burst(s.x, s.y + 16, 5, '#e03a2e'); } if (s.x > W + 20) s.dead = true; }
   S.shots = S.shots.filter(s => !s.dead);
@@ -62,9 +66,10 @@ function update(dt) {
     } else {
       const u = S.units.find(u => u.r === p.r && u.k !== 'trap' && p.x - u.x < 34 && p.x - u.x > -6);
       if (u) { p.eat = u; u.hurt = 0.15; u.hp -= PEST[p.type].dps * (lateRush ? 4 : 1) * dt; if (Math.random() < dt * 4) SFX.munch(); if (u.hp <= 0) { u.dead = true; burst(u.x, u.y, 14, '#8a5a34'); SFX.pop(); } }
-      else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1) * (p.type === 'kulleme' && S.temp >= 35 ? 0.35 : 1); }
+      else { p.eat = null; p.x -= p.spd * dt * (S.pi >= S.plan.length ? 1.6 : 1) * (p.type === 'kulleme' && S.temp >= 35 ? 0.35 : 1) * (p.type === 'mildew' && S.weather === 'yağmurlu' && LEVELS[S.level].onceden && !S.koru[p.r] ? (window.__yh || YAG_HIZ) : 1); }
     }
     if (p.x < 150 && p.night) { p.hp = 0; p.reached = true; if (!p.male) { S.eggs[p.r]++; S.larvae.push({ r: p.r, f: S.flights.length, slot: Math.floor(Math.random() * 3), ox: Math.random() * 2 - 1, oy: Math.random(), hatch: null, st: 'egg', t: 0, acc: 0, ph: Math.random() * 6 }); } }
+    else if (p.x < 150 && p.type === 'aphid' && S.tavuk && S.tavuk.st === 'bekle' && S.tut >= 99) { tavukKos(p.r); p.x = 151; }
     else if (p.x < 150) { p.hp = 0; p.reached = true; S.lossPest = (S.lossPest || 0) + PEST[p.type].harm * (p.big ? 2 : 1); S.lossBy = S.lossBy || {}; S.lossBy[p.type] = (S.lossBy[p.type] || 0) + PEST[p.type].harm * (p.big ? 2 : 1); S.harvest -= PEST[p.type].harm * (p.big ? 2 : 1); S.rowDmg[p.r] += PEST[p.type].harm * (p.big ? 2 : 1); S.shake = 8; SFX.harm(); burst(110, p.y, 14, '#7b3a8a'); S.fx.push({ x: 110, y: p.y - 30, t: 1.2, text: '-' + PEST[p.type].harm * (p.big ? 2 : 1) + '% hasat' }); }
     if (p.hp <= 0 && !p.counted) { p.counted = true; if (!p.reached && !p.caught) { S.killed++; S.corpses.push({ type: p.type, x: p.x, y: p.y, r: p.r, big: p.big, ph: p.ph, t: 0.6 }); SFX.pop(); burst(p.x, p.y, 12, p.type === 'mildew' || p.type === 'kulleme' ? '#e8ebe0' : '#8bc34a'); } }
   }
@@ -76,7 +81,7 @@ function update(dt) {
   S.shake *= 0.88;
   // öğretici
   thrAlert();
-  if (S.level === 1) level1Tick(); else if (S.level === 3) level3Tick(); else tutTick();
+  if (S.level === 1) level1Tick(); else if (S.level === 3) level3Tick(); else if (S.level === 4) level4Tick(); else tutTick();
   // son
   if (S.level === 1) return;
   if (S.harvest < 70 && S.state === 'play') { S.state = 'lose'; setTimeout(finishLevel, 900); SFX.lose(); }
@@ -122,6 +127,20 @@ function level3Tick() {
   if (L.step >= 3 && L.step < 5 && S.temp < 32) { L.step = 5; if (kk.some(u => u.off)) showTip('Hava serinledi. Kapalı kükürt makinelerine dokunup yeniden aç.', 'low'); }
   if (L.step === 5 && !kk.some(u => u.off) && tip.classList.contains('on')) { L.step = 6; hideTip(); }
 }
+// Pamuk bölümde bir kez koşar: mantara karışmaz, yalnızca böcek yer.
+function tavukKos(r) { S.tavuk = { st: 'kos', r, x: 120 }; S.fx.push({ x: 260, y: rowY(r) - 10, t: 2, text: 'Pamuk yetişti!', c: '#e09a12' }); for (let i = 0; i < 4; i++) tone(620 + (i % 2) * 260, 0.07, 'square', 0.05, i * 0.09); }
+const YAG_HIZ = 2.2; // yağmurda korumasız sırada mildiyö bu kat hızlı yayılır
+// Bordo koruyucudur: yağmur başladığında bordosu olan sıraya mildiyö zayıf gelir.
+function yagmurKorumasi(yagmur) {
+  if (!yagmur) { S.koru = S.koru.map(() => false); if (S.pi > 1) S.risk = null; return; }
+  S.koru = S.koru.map((_, r) => S.units.some(u => u.k === 'bordo' && u.r === r)); S.yagN = (S.yagN || 0) + 1; const rk = S.risk || [], ok = rk.filter(r => S.koru[r]).length;
+  S.riskOk = (S.riskOk || 0) + ok; S.riskAll = (S.riskAll || 0) + rk.length; S.fx.push({ x: 480, y: R3 ? 92 : 118, t: 2.6, text: `Beklenen ${rk.length} sıranın ${ok} tanesi korundu`, c: ok === rk.length ? '#2f7a4c' : '#b0452f' });
+}
+function level4Tick() {
+  const L = S.l4 || (S.l4 = { step: 0 }), bo = S.units.filter(u => u.k === 'bordo');
+  if (L.step === 0 && S.risk) { L.step = 1; S.tutPulse = cardRect(slotOf('bordo')); showTip('Bordo hastalıktan önce kurulursa korur. Damla işaretli sıralara yağmurdan önce koy.', 'low'); }
+  if (L.step === 1 && (S.weather === 'yağmurlu' || (S.risk && S.risk.every(r => bo.some(u => u.r === r))))) { L.step = 2; hideTip(); }
+}
 function startNight(n) {
   S.nightOn = true; S.nightN = n; S.nightCount = 0; S.eggs = [0, 0, 0, 0, 0]; S.nightQ = [];
   const sex = Array.from({ length: n }, (_, i) => i % 2 === 0); for (let i = sex.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sex[i], sex[j]] = [sex[j], sex[i]]; }
@@ -146,7 +165,7 @@ function larvaDmg(l, a) { S.lossLarva = (S.lossLarva || 0) + a; S.harvest -= a; 
 function prepBt() {
   const cost = CARDS.find(c => c.k === 'bt').cost; if (S.btReady || S.btPrep != null) return false; if (S.emek < cost) { why(CARDS.find(c => c.k === 'bt')); return false; }
   S.emek -= cost; S.btPrep = BT_PREP; S.btPrepAt = S.gt; if (S.l1 && S.l1.prepAt == null) S.l1.prepAt = S.gt; S.sel = null;
-  S.fx.push({ x: 120 + 4 * 75 + 35, y: 112, t: 1.6, text: `Bt hazırlanıyor (${BT_PREP} sn)`, c: '#2f7a4c' }); SFX.plant(); return true;
+  S.fx.push({ x: 120 + 4 * 75 + 35, y: R3 ? 92 : 112, t: 1.6, text: `Bt hazırlanıyor (${BT_PREP} sn)`, c: '#2f7a4c' }); SFX.plant(); return true;
 }
 function useBt() {
   if (!S.btReady) { SFX.no(); return; }

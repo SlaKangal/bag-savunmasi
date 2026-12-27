@@ -21,7 +21,7 @@ function draw() {
   g.setTransform(DPR * SC, 0, 0, DPR * SC, 0, 0);
   const sh = S.shake; if (sh > 0.3) g.translate((Math.random() - 0.5) * sh, (Math.random() - 0.5) * sh);
   const t = S.t;
-  if (R3) draw3D(t); else if (perde()) return; else draw2D(t);
+  if (R3) draw3D(t); else if (perde()) return; else { draw2D(t); if (S.risk) for (const r of S.risk) { g.fillStyle = S.units.some(u => u.k === 'bordo' && u.r === r) ? '#6b9a2e' : '#3f8fd0'; g.beginPath(); g.arc(W - 60, rowY(r), 13, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 16px system-ui'; g.textAlign = 'center'; g.fillText('!', W - 60, rowY(r) + 6); g.textAlign = 'left'; } }
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);
@@ -105,14 +105,14 @@ function drawChip(t) {
   else if (eggs) txt = `Tırtıllar çıkıyor…` + (inn ? ` · tanede ${inn}` : '');
   else if (inn) txt = `Tanede ${inn} tırtıl · Bt artık işlemez`;
   if (!txt) return;
-  g.font = '700 15px "Baloo 2",system-ui,sans-serif'; const w = g.measureText(txt).width + 34, x = 560 - w / 2, y = 104;
+  g.font = '700 15px "Baloo 2",system-ui,sans-serif'; const w = g.measureText(txt).width + 34, x = 560 - w / 2, y = R3 ? 75 : 104;
   g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 8; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.fillStyle = S.nightOn ? '#1f2a4f' : warn ? '#6b7a1e' : '#4a2c14'; g.fill(); g.restore();
   if (warn) { g.strokeStyle = `rgba(255,214,80,${0.5 + 0.4 * Math.sin(t * 8)})`; g.lineWidth = 2.5; g.beginPath(); g.roundRect(x, y, w, 26, 13); g.stroke(); }
   blob(x + 15, y + 13, 5, 5, S.nightOn ? '#ffe9a8' : '#ffd34d');
   g.fillStyle = '#fff6e3'; g.fillText(txt, x + 26, y + 18.5);
 }
 const CARD_X = 120, CARD_W = 70, CARD_GAP = 5;
-function cardRect(i) { return { x: CARD_X + i * (CARD_W + CARD_GAP), y: 8, w: CARD_W, h: 88 }; }
+function cardRect(i) { return { x: CARD_X + i * (CARD_W + CARD_GAP), y: R3 ? 6 : 8, w: CARD_W, h: R3 ? 63 : 88 }; }
 function canIcon(x, y, s) {
   g.save(); g.translate(x, y); g.scale(s, s);
   g.beginPath(); g.roundRect(-13, -12, 26, 32, 7); g.fillStyle = lg(-13, 0, 13, 0, ['#8e2b22', '#e0574a', '#b3362b']); g.fill(); g.lineWidth = 2.2; g.strokeStyle = INK; g.stroke();
@@ -158,25 +158,28 @@ function cardBody(c, i) {
   g.textAlign = 'left';
 }
 function drawHUD(t) {
+  if (R3) emekPanel3(); else {
   blit(sprite('p_emek', 0, 0, 122, 106, () => woodPanel(8, 8, 104, 88, 14)), 0, 0);
   if (R3) g.drawImage(R3.thumbs.gold, 36, 11, 48, 48); else leafToken(60, 36, 17, t); g.textAlign = 'center'; S.emS = S.emS == null ? S.emek : S.emS; if (S.emek > S.emS) S.emP = 1; S.emS = S.emek; S.emP = (S.emP || 0) * 0.9; g.font = `800 ${24 + S.emP * 7}px "Baloo 2",system-ui,sans-serif`; g.fillStyle = 'rgba(40,20,5,.5)'; g.fillText(S.emek, 61, 82); g.fillStyle = '#fff6e3'; g.fillText(S.emek, 60, 80); g.font = '700 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.8)'; g.fillText('EMEK', 60, 93); g.textAlign = 'left';
+  }
   shown().forEach((c, i) => {
-    const r = cardRect(i), sel = S.sel === c.k, afford = S.emek >= c.cost, ready = S.cd[c.k] <= 0, lift = sel ? 6 : 0, ry = r.y - lift, cx = r.x + r.w / 2;
+    const r = cardRect(i), sel = S.sel === c.k, afford = S.emek >= c.cost, ready = S.cd[c.k] <= 0, lift = sel ? (R3 ? 3 : 6) : 0, ry = r.y - lift, cx = r.x + r.w / 2;
     if (sel) { g.strokeStyle = `rgba(255,190,50,${0.35 + 0.2 * Math.sin(t * 6)})`; g.lineWidth = 9; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); }
     blit(sprite('card_' + c.k + i, r.x - 8, 0, r.w + 16, r.h + 16, () => cardBody(c, i)), 0, -lift);
     if (!S.avail.includes(c.k)) { g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = 'rgba(60,45,30,.72)'; g.fillRect(r.x, ry, r.w, r.h); g.restore(); const lx = cx, ly = ry + 40; g.strokeStyle = '#e8d7b0'; g.lineWidth = 3.5; g.beginPath(); g.arc(lx, ly - 6, 7, Math.PI, 0); g.stroke(); g.beginPath(); g.roundRect(lx - 10, ly - 6, 20, 16, 3); g.fillStyle = '#e8d7b0'; g.fill(); blob(lx, ly + 1, 2, 2.5, '#5a4630'); return; }
     if (sel) { g.lineWidth = 3.5; g.strokeStyle = '#ffb627'; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); }
     if (c.k === 'bt') {
       if (S.btReady) { g.strokeStyle = `rgba(90,220,130,${0.6 + 0.35 * Math.sin(t * 6)})`; g.lineWidth = 4; g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.stroke(); g.beginPath(); g.roundRect(cx - 24, ry + 2, 48, 16, 8); g.fillStyle = '#2f7a4c'; g.fill(); g.fillStyle = '#fff'; g.font = '800 12px "Baloo 2",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(BT_LIFE > 0 ? `HAZIR ${Math.ceil(S.btLife)}` : 'HAZIR', cx, ry + 14); g.textAlign = 'left'; return; }
-      if (S.btPrep != null) { g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = 'rgba(20,60,35,.45)'; g.fillRect(r.x, ry, r.w, r.h); const f = S.btPrep / BT_PREP, ccy = ry + 36; g.fillStyle = 'rgba(10,30,18,.55)'; g.beginPath(); g.moveTo(cx, ccy); g.arc(cx, ccy, 80, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f); g.closePath(); g.fill(); g.fillStyle = '#eaffef'; g.font = '800 18px "Baloo 2",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(Math.ceil(S.btPrep), cx, ccy + 6); g.textAlign = 'left'; g.restore(); return; }
+      if (S.btPrep != null) { g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = 'rgba(20,60,35,.45)'; g.fillRect(r.x, ry, r.w, r.h); const f = S.btPrep / BT_PREP, ccy = ry + (R3 ? 24 : 36); g.fillStyle = 'rgba(10,30,18,.55)'; g.beginPath(); g.moveTo(cx, ccy); g.arc(cx, ccy, 80, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f); g.closePath(); g.fill(); g.fillStyle = '#eaffef'; g.font = '800 18px "Baloo 2",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(Math.ceil(S.btPrep), cx, ccy + 6); g.textAlign = 'left'; g.restore(); return; }
     }
     if (c.k !== 'kurek' && (!afford || !ready)) {
       g.save(); g.beginPath(); g.roundRect(r.x, ry, r.w, r.h, 12); g.clip(); g.fillStyle = 'rgba(50,30,12,.42)'; g.fillRect(r.x, ry, r.w, r.h);
-      if (!afford) { g.fillStyle = 'rgba(214,69,53,.35)'; g.fillRect(r.x, ry + r.h - 26, r.w, 26); }
-      if (!ready) { const f = S.cd[c.k] / c.cd, ccy = ry + 36; g.fillStyle = 'rgba(30,18,6,.5)'; g.beginPath(); g.moveTo(cx, ccy); g.arc(cx, ccy, 80, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f); g.closePath(); g.fill(); g.fillStyle = '#fff6e3'; g.font = '800 18px "Baloo 2",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(Math.ceil(S.cd[c.k]), cx, ccy + 6); g.textAlign = 'left'; }
+      if (!afford) { g.fillStyle = 'rgba(214,69,53,.35)'; g.fillRect(r.x, ry + r.h - (R3 ? 18 : 26), r.w, R3 ? 18 : 26); }
+      if (!ready) { const f = S.cd[c.k] / c.cd, ccy = ry + (R3 ? 24 : 36); g.fillStyle = 'rgba(30,18,6,.5)'; g.beginPath(); g.moveTo(cx, ccy); g.arc(cx, ccy, 80, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * f); g.closePath(); g.fill(); g.fillStyle = '#fff6e3'; g.font = '800 18px "Baloo 2",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(Math.ceil(S.cd[c.k]), cx, ccy + 6); g.textAlign = 'left'; }
       g.restore();
     }
   });
+  if (R3) { hasatPanel3(t); return; }
   const hx = 648, hy = 8, bx = hx + 14, by = hy + 40, bw = 276;
   g.textAlign = 'left';
   blit(sprite('p_hasat', hx - 6, 0, 318, 106, () => { woodPanel(hx, hy, 304, 88, 14); grapeIcon(hx + 26, hy + 22, 5.2); g.beginPath(); g.roundRect(bx, by, bw, 17, 8.5); g.fillStyle = '#3a210e'; g.fill(); g.font = '600 12px "Baloo 2",system-ui,sans-serif'; g.fillStyle = 'rgba(255,240,215,.85)'; g.fillText('%70 altı: verim kaybı', bx, hy + 76); }), 0, 0);
@@ -214,8 +217,30 @@ function drawMorningCard(b, t, a, sc) {
 }
 // 3B görünümde bildirimler oyun alanını kapatmaz: üst panelin altında ince şerit.
 const TINT = { gece: '#27365E', trap: '#4a2f66', moth: '#4a2f66', 'sıcak': '#7a4420', 'yağmurlu': '#2f4a58' };
+// ---- 3B görünümün ince üst paneli: ufuk görünsün ----
+function emekPanel3() {
+  blit(sprite('p_emek3', 0, 0, 122, 80, () => glassPanel(8, 6, 104, 63, 13)), 0, 0); g.drawImage(R3.thumbs.gold, 12, 14, 38, 38);
+  S.emS = S.emS == null ? S.emek : S.emS; if (S.emek > S.emS) S.emP = 1; S.emS = S.emek; S.emP = (S.emP || 0) * 0.9;
+  g.textAlign = 'center'; g.font = `800 ${25 + S.emP * 7}px ${F3}`; g.fillStyle = '#fff6e3'; g.fillText(S.emek, 78, 41); g.font = `700 11px ${F3}`; g.fillStyle = '#cbbf9e'; g.fillText('EMEK', 78, 57); g.textAlign = 'left';
+}
+function hasatPanel3(t) {
+  const hx = 648, hy = 6, bx = hx + 12, by = hy + 34, bw = 238;
+  blit(sprite('p_hasat3', hx - 6, 0, 318, 80, () => { glassPanel(hx, hy, 304, 63, 13); grapeIcon(hx + 22, hy + 17, 4.2); g.beginPath(); g.roundRect(bx, by, bw, 14, 7); g.fillStyle = 'rgba(10,14,10,.6)'; g.fill(); }), 0, 0);
+  S.hvS = S.hvS == null ? S.harvest : S.hvS + (S.harvest - S.hvS) * 0.07; const hv = clamp(S.harvest, 0, 100), hs = clamp(S.hvS, 0, 100);
+  g.font = `800 ${S.temp != null ? 15.5 : 18}px ${F3}`; const ht = 'Hasat %' + Math.round(hv), hw = g.measureText(ht).width; g.fillStyle = '#fff6e3'; g.fillText(ht, hx + 38, hy + 24);
+  if (S.temp != null) { g.font = `700 12px ${F3}`; g.fillStyle = S.temp >= 32 ? '#ffb08a' : '#e9dfc4'; g.fillText(S.temp + '°C', hx + 43 + hw, hy + 23); }
+  weatherIcon(hx + 192, hy + 17, 10.5, S.nightA > 0.5 ? 'gece' : S.weather, t);
+  { const dl = S.dayLabel || 'Hazırlık'; let fs = 13; do { g.font = `700 ${fs}px ${F3}`; fs -= 0.5; } while (g.measureText(dl).width > 46 && fs > 9.5); g.fillStyle = '#fff6e3'; g.fillText(dl, hx + 206, hy + 22); }
+  g.beginPath(); g.arc(hx + 278, hy + 31, 19, 0, 7); g.fillStyle = 'rgba(255,240,200,.14)'; g.fill(); g.strokeStyle = 'rgba(255,240,200,.5)'; g.lineWidth = 1.4; g.stroke(); g.fillStyle = '#fff6e3'; g.beginPath(); g.roundRect(hx + 271, hy + 23, 5, 16, 1.6); g.roundRect(hx + 280, hy + 23, 5, 16, 1.6); g.fill();
+  const col = hv > 85 ? ['#a66fd0', '#68408C'] : hv > 75 ? ['#e3a04f', '#b0661e'] : ['#ff7a66', '#c0392b'];
+  if (hs > hv + 0.2) { g.beginPath(); g.roundRect(bx + 1.5, by + 1.5, (bw - 3) * hs / 100, 11, 5.5); g.fillStyle = '#ff9a7a'; g.fill(); }
+  if (hv > 0) { g.beginPath(); g.roundRect(bx + 1.5, by + 1.5, (bw - 3) * hv / 100, 11, 5.5); g.fillStyle = lg(0, by, 0, by + 14, col); g.fill(); g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.roundRect(bx + 5, by + 3, Math.max(0, (bw - 10) * hv / 100), 3, 1.5); g.fill(); }
+  const tx = bx + bw * 0.7; g.fillStyle = '#ffd34d'; g.fillRect(tx - 1, by - 3, 2.5, 20); tri(tx + 1, by - 3, tx + 9, by, tx + 1, by + 3); g.fill();
+  if (S.res > 0 || S.residue > 0) { g.fillStyle = '#ffb4a8'; g.font = `700 10.5px ${F3}`; g.fillText(`Direnç ${S.res} · Kalıntı ${S.residue}`, bx, hy + 59); }
+  else { const prog = S.plan.length ? S.pi / S.plan.length : 0; g.beginPath(); g.roundRect(bx, hy + 53, bw, 4, 2); g.fillStyle = 'rgba(255,240,200,.18)'; g.fill(); if (prog > 0) { g.beginPath(); g.roundRect(bx, hy + 53, bw * prog, 4, 2); g.fillStyle = '#e6bc68'; g.fill(); } }
+}
 function toast3(b, t) {
-  const D = b.dur || 4.2, a = clamp(Math.min(b.t / 0.25, (D - b.t) / 0.4), 0, 1), y = 134 - (1 - a) * 14, rows = b.rows, w = rows ? 620 : 560, h = rows ? 70 : 46, x = W / 2 - w / 2;
+  const D = b.dur || 4.2, a = clamp(Math.min(b.t / 0.25, (D - b.t) / 0.4), 0, 1), y = 104 - (1 - a) * 14, rows = b.rows, w = rows ? 620 : 560, h = rows ? 70 : 46, x = W / 2 - w / 2;
   g.save(); g.globalAlpha = a; const k = g.getTransform().a; g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 10 * k; g.shadowOffsetY = 3 * k; g.beginPath(); g.roundRect(x, y, w, h, 14); g.fillStyle = 'rgba(32,44,35,.94)'; g.fill(); g.shadowColor = 'transparent'; g.save(); g.clip(); g.fillStyle = TINT[b.icon] || '#68408C'; g.fillRect(x, y, 50, h); g.restore(); g.lineWidth = 1; g.strokeStyle = 'rgba(255,240,200,.28)'; g.stroke();
   weatherIcon(x + 25, y + h / 2 + (b.icon === 'grape' || b.icon === 'trap' ? 5 : 0), 13, b.icon || 'güneşli', t);
   const fit = (txt, wt, mx, max) => { let fs = mx; do { g.font = `${wt} ${fs}px ${F3}`; fs -= 0.5; } while (g.measureText(txt).width > max && fs > 9); };

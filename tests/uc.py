@@ -9,7 +9,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
         ctx = await b.new_context(viewport={'width': 844, 'height': 390} if M else {'width': 1280, 'height': 720}, device_scale_factor=2 if M else 1, is_mobile=M, has_touch=M, service_workers='block'); await ctx.route(lambda u: 'google' in u, lambda r: r.abort())
-        await ctx.add_init_script("localStorage.setItem('bag.hkOff','true');localStorage.setItem('bag.tut','1')")
+        await ctx.add_init_script("localStorage.setItem('bag.hkOff','true');localStorage.setItem('bag.tut','1');['aphid','moth','larva','mildew','kulleme','bt'].forEach(k=>localStorage.setItem('bag.gor_'+k,'true'))")
         pg = await ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: errs.append(m.text) if m.type in ('error', 'warning') and 'ERR_FAILED' not in m.text and 'GPU stall' not in m.text else None)
         t0 = time.time(); await pg.goto(url, wait_until='domcontentloaded')
         try: await pg.wait_for_function("()=>window.__b && window.__b.R3", timeout=60000)
