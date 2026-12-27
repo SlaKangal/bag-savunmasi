@@ -24,6 +24,7 @@ function resim(k) { // 3B modelin fotoğrafı; çizgi görünümde baş harf
   if (R3 && R3.thumbs[k]) { if (!RES[k]) RES[k] = R3.thumbs[k].toDataURL(); return `<img src="${RES[k]}" alt="">`; }
   return `<span class="bhf">${BILGI[k].n[0]}</span>`;
 }
+const gelNot = k => GEL[k] ? `<span class="gnt">★ ${GEL[k].ne}</span>` : '';
 const cip = (k, c) => `<span class="bcp ${c}">${resim(k)}${BILGI[k].n}</span>`;
 function etki(k) { // aracın hedefi ya da zararlının çözümü
   const b = BILGI[k];
@@ -49,7 +50,7 @@ function bilgiDokun(q, p) {
   if (R3 && S.tavuk && S.tavuk.st === 'bekle') { const d = R3.proj(1.9, 0.35, R3.zRow(2) + 0.8); if (Math.hypot(d.x - q.x, d.y - q.y) < 32) { bilgi('tavuk'); return true; } }
   if (en) { bilgi(en); return true; }
   if (q.y < (R3 ? 72 : 100)) { if (q.x < 140) { bilgi('emek'); return true; } if (q.x > 630 && q.x < 900) { bilgi('hasat'); return true; } return false; }
-  const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u) { if (u.k === 'kukurt') return false; bilgi(u.k); return true; }
+  const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u) { if (u.k === 'kukurt') return false; bilgi(u.k); gelSec(u); return true; }
   if (p.x > 0 && p.x < X0 - 6 && p.y > Y0) { bilgi('bag'); return true; }
   bilgiKapat(); return false;
 }
@@ -76,6 +77,8 @@ function bilgiCiz(t) {
 function rehber(geri, sek) {
   sek = sek || 'arac'; const L = Object.keys(BILGI).filter(k => BILGI[k].tur === sek);
   overlay(`<div class="rbas"><h2>Bağ Rehberi</h2><div class="sec" role="tablist"><button role="tab" id="rA" aria-selected="${sek === 'arac'}" class="${sek === 'arac' ? 'on' : ''}">Araçlar</button><button role="tab" id="rZ" aria-selected="${sek !== 'arac'}" class="${sek !== 'arac' ? 'on' : ''}">Zararlılar</button></div><button class="btn" id="rKapat">Tamam</button></div>
-  <div class="rlis">${L.map(k => `<div class="rog">${resim(k)}<div><b>${BILGI[k].n}</b><p>${BILGI[k].kisa}</p><div class="bst">${etki(k)}</div></div></div>`).join('')}</div>`, 'rhb');
+  <div class="rlis">${L.map(k => `<div class="rog">${resim(k)}<div><b>${BILGI[k].n}</b><p>${BILGI[k].kisa}</p><div class="bst">${etki(k)}</div>${gelNot(k)}</div></div>`).join('')}</div>${geri === startScreen ? `<div class="rtek">${store.get('hk_in1', false) ? '<button class="lnk" id="storyAgain">Hikâyeyi yinele</button>' : ''}${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Öğreticiyi yinele</button>' : ''}</div>` : ''}`, 'rhb');
+  const sa = $('#storyAgain'); if (sa) sa.onclick = () => { resetStory(); SFX.drum(); startScreen(); };
+  const ta = $('#tutAgain'); if (ta) ta.onclick = () => { store.set('tut', 0); ac(); closeOv(); newState(2); };
   $('#rA').onclick = () => rehber(geri, 'arac'); $('#rZ').onclick = () => rehber(geri, 'zararli'); $('#rKapat').onclick = () => { SFX.drum(); geri(); };
 }

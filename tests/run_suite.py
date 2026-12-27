@@ -76,7 +76,7 @@ async def main():
 
         # 6a yerel kayıt: tut
         await pg.wait_for_timeout(500); await pg.reload(); await pg.wait_for_timeout(400)
-        rep('6a Kayıt: öğretici bitti bilgisi', await pg.is_visible('#tutAgain') and (await pg.evaluate("()=>localStorage.getItem('bag.tut')")) == '1', 'reload sonrası #tutAgain görünür mü')
+        await pg.click('#rehberAc'); rep('6a Kayıt: öğretici bitti bilgisi', await pg.is_visible('#tutAgain') and (await pg.evaluate("()=>localStorage.getItem('bag.tut')")) == '1', 'reload sonrası #tutAgain görünür mü')
         # 2b hızlı ardışık dokunuş (aynı kare içinde)
         global HUMAN_MS
         try:

@@ -83,6 +83,7 @@ function endQuote(level, win) {
   const q = !win ? ['dede', 'Olsun evlat. Bağ bir yere kaçmıyor, yine deneriz.']
     : level === 1 ? ['zeynep', S.flights[0] && S.flights[0].bored > 2 ? 'Taneye giren tırtıla artık bir şey işlemez.' : 'Tuzak sayımı ile salkım kontrolü en iyi ikilidir.']
     : level === 3 ? ['riza', (S.lossBurn || 0) > 5 ? 'Bak, senin yapraklar da kavruldu. Demek bir ben değilmişim!' : S.offHeat ? 'Kükürdü kapatmak da varmış, hiç aklıma gelmemişti.' : 'Bu sıcakta bağı ayakta tuttun ya, helal olsun.']
+    : level === 5 ? ['dede', S.harvest >= 95 ? 'Bugünü de tertemiz bitirdin. Yarın da beklerim!' : 'Bugün de bağ ayakta. Yarın başka bir hava var.']
     : level === 4 ? ['zeynep', S.riskAll && S.riskOk === S.riskAll ? 'Bütün riskli sıralar hazırdı. Tahmini okumak budur!' : 'Yağmurdan önce kurulan bordo, sonra kurulandan kıymetlidir.']
     : ['dede', S.killedGood ? 'İlaç işi çözdü ama uğur böcekleri de gitti.' : S.ilacUsed ? 'Hasat tamam. Seneye o ilacı da bırakırız.' : 'İlaçsız da oluyormuş evlat. Usulün tuttu.'];
   const f = FACE[q[0]];
@@ -123,7 +124,7 @@ function pauseMenu() {
   if (!S || S.state !== 'play' || $('#ov').classList.contains('on')) return;
   const lv = MAP.find(m => m.id === S.level), kal = typeof kaliteAyar === 'function' && typeof kaliteKur === 'function';
   const anahtar = (id, ad) => `<button class="ayr" id="${id}" role="switch"><span>${ad}</span><i></i></button>`;
-  overlay(`<div class="durak"><div class="dsol"><h2>Duraklatıldı</h2><p>${lv ? lv.title : ''} · Hasat %${Math.max(0, Math.round(S.harvest))}</p>
+  overlay(`<div class="durak"><div class="dsol"><h2>Duraklatıldı</h2><p>${lv ? lv.title : S.level === 5 ? 'Günün Bağı' : ''} · Hasat %${Math.max(0, Math.round(S.harvest))}</p>
     <button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button><button class="btn g" id="pMenu">Bölümler</button><button class="btn g" id="pRehber">Bağ Rehberi</button></div>
   <div class="dsag"><div class="ayrs">${anahtar('pSound', 'Ses efektleri')}${sesVar() ? anahtar('pOrtam', 'Ortam sesi') + anahtar('pMuzik', 'Müzik') : ''}${canBuzz ? anahtar('pBuzz', 'Titreşim') : ''}</div>
     ${kal ? `<div class="ayl"><span id="pKalAd">Grafik kalitesi</span><div class="sec" id="pKalite" role="radiogroup" aria-labelledby="pKalAd">${KALITE.map(([q, ad]) => `<button role="radio" data-q="${q}">${ad}</button>`).join('')}</div></div>` : ''}
@@ -148,7 +149,7 @@ function pauseMenu() {
   isle(); const iv = setInterval(() => { if (!kart.isConnected || !$('#ov').classList.contains('on')) clearInterval(iv); else isle(); }, 500);
   $('#pResume').onclick = () => { ac(); closeOv(); };
   $('#pRehber').onclick = () => rehber(() => { closeOv(); pauseMenu(); });
-  $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); closeOv(); newState(S.level); };
+  $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); if (S.level === 5) { gunBasla(); return; } closeOv(); newState(S.level); };
   $('#pMenu').onclick = () => { ac(); hideTip(); S.state = 'menu'; startScreen(); };
   setTimeout(() => { const b = $('#pResume'); if (b) b.focus({ preventScroll: true }); }, 0);
 }

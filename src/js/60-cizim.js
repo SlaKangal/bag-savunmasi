@@ -26,6 +26,7 @@ function draw() {
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);
   bilgiCiz(t);
+  if (S.state === 'play') gelCiz(t);
   if (S.tutPulse) { const p = S.tutPulse; g.strokeStyle = `rgba(255,182,39,${0.6 + 0.4 * Math.sin(t * 8)})`; g.lineWidth = 5; g.beginPath(); g.roundRect(p.x - 4, p.y - 4, p.w + 8, p.h + 8, 14); g.stroke(); }
   if (S.dragCard && S.ptr) { g.globalAlpha = 0.85; if (S.sel === 'kurek') shovel(S.ptr.x, S.ptr.y); else if (S.sel === 'ilac') canIcon(S.ptr.x, S.ptr.y, 1); else if (S.sel === 'bt') btIcon(S.ptr.x, S.ptr.y, 1); else DRAW[S.sel](S.ptr.x, S.ptr.y, t); g.globalAlpha = 1; }
 }
@@ -98,7 +99,7 @@ function drawLarvae(t) {
 function drawChip(t) {
   let txt = null, warn = false;
   const open = S.larvae.filter(l => l.st === 'open'), eggs = S.larvae.filter(l => l.st === 'egg').length, inn = S.larvae.filter(l => l.st === 'in').length;
-  if (S.level === 3) { const kk = S.units.filter(u => u.k === 'kukurt'), on = kk.filter(u => !u.off).length, off = kk.length - on; if (S.temp >= 32 && on) { txt = `${S.temp}°C · ${on} kükürt makinesi açık: atış başına yaprak yanığı` + (S.temp >= 35 ? ' · külleme yavaş' : ' · külleme hâlâ hızlı'); warn = true; } else if (S.temp >= 32 && off) txt = `${S.temp}°C · kükürt kapalı` + (S.temp >= 35 ? ' · külleme yavaş' : ' · külleme ilerliyor'); else if (S.temp < 32 && off) txt = `${off} kükürt makinesi kapalı · dokunup aç`; }
+  if (S.level === 3 || (S.level === 5 && S.avail.includes('kukurt'))) { const kk = S.units.filter(u => u.k === 'kukurt'), on = kk.filter(u => !u.off).length, off = kk.length - on; if (S.temp >= 32 && on) { txt = `${S.temp}°C · ${on} kükürt makinesi açık: atış başına yaprak yanığı` + (S.temp >= 35 ? ' · külleme yavaş' : ' · külleme hâlâ hızlı'); warn = true; } else if (S.temp >= 32 && off) txt = `${S.temp}°C · kükürt kapalı` + (S.temp >= 35 ? ' · külleme yavaş' : ' · külleme ilerliyor'); else if (S.temp < 32 && off) txt = `${off} kükürt makinesi kapalı · dokunup aç`; }
   if (!txt && S.nightOn) { const k = S.units.filter(u => u.k === 'trap').length; txt = k ? `Gece · tuzak başına ${(S.nightCount / k).toFixed(1).replace('.', ',')} erkek (eşik ${THRs})` : 'Gece · tuzak yok, hiçbir şey göremiyorsun'; }
   else if (S.hatchAt != null && S.eggs.some(n => n > 0)) txt = `Yumurtalar açılıyor: ~${Math.ceil(S.hatchAt - S.gt)} sn`;
   else if (open.length) { const m = Math.min(...open.map(l => 9 - l.t)); txt = `Açıkta ${open.length} tırtıl · taneye girmelerine ${Math.ceil(m)} sn` + (inn ? ` · tanede ${inn}` : ''); warn = true; }

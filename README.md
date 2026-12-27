@@ -102,3 +102,8 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - Pamuk (`S.tavuk`): İlk gece dışında her bölümde bir kez, asmaya ulaşan ilk bitin sırasını temizler.
 - `GELISIM` (85-ekranlar.js): toplam yıldıza göre bağa eklenen parçalar; modeller `sahne.js` içinde `GP`.
 - Testler: `tests/bahar.py` (denge), `tests/pamuk.py`.
+
+## Araç geliştirme ve Günün Bağı
+- `src/js/76-gelistir.js`: kurulu araca dokununca "Geliştir" düğmesi. Her araç bir kez gelişir (İlk gece'de kapalı).
+- `src/js/84-gunun-bagi.js`: tarihten üretilen günlük bölüm (4 tema × 5 kural), puan, seri, paylaşım metni. İlk gece geçilince açılır.
+- `tests/gunun_bagi.py [gün sayısı]`: gelecek günleri insan benzeri botla dener. `tests/gunluk.py`: telefon ekranında dokunma testi.

@@ -24,7 +24,7 @@ async def main():
             res.append(ok); print(('PASS' if ok else 'FAIL'), lv, f'giriş {k}/{n_in} satır, hikâyede saat {gt0:.2f}->{gt1:.2f}, sonra {gt2:.2f}, kapanış {ko}/{n_out}, söz {q}, tekrar oynayınca hikâye {again_story}')
             await pg.keyboard.press('p'); await pg.wait_for_timeout(100); await pg.click('#pMenu'); await pg.wait_for_timeout(200)
         # Geç tuşu tüm sahneyi atlar; "baştan göster" sıfırlar
-        await pg.click('#storyAgain'); await pg.wait_for_timeout(200); await pg.click('#l1'); await pg.wait_for_timeout(200); await pg.click('#stSkip'); await pg.wait_for_timeout(200)
+        await pg.click('#rehberAc'); await pg.click('#storyAgain'); await pg.wait_for_timeout(200); await pg.click('#l1'); await pg.wait_for_timeout(200); await pg.click('#stSkip'); await pg.wait_for_timeout(200)
         sk = not await pg.is_visible('#ov.on'); print(('PASS' if sk else 'FAIL'), 'Geç ve baştan göster'); res.append(sk)
         # Sekme gizlenince duraklatma menüsü
         await pg.evaluate("()=>{ Object.defineProperty(document,'hidden',{configurable:true,get:()=>true}); document.dispatchEvent(new Event('visibilitychange')); }")
