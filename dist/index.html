@@ -158,6 +158,15 @@ body.uc #cv{position:relative;border-radius:0;box-shadow:none}
 #gun b{font-size:15px;font-weight:800;color:#3a2410}#gun span{font-size:12.5px;font-weight:600}#gun:disabled{background:rgba(32,44,35,.85);border-color:rgba(255,240,200,.25);color:#cbbf9e}#gun:disabled b{color:#e9e0c8}
 @media (max-width:760px){.srm{display:none}#gun{margin-left:auto}}
 .rtek{display:flex;gap:18px}.rtek:empty{display:none}
+/* Bölüm numarası ve kilit açılışı */
+.lvno{position:absolute;right:-7px;top:-7px;min-width:24px;height:24px;border-radius:12px;background:var(--uzum);border:2px solid #fff3d0;color:#fff;font:800 14px/20px system-ui,sans-serif;text-align:center;text-shadow:none}
+.locked .lvno{background:#5b6152;border-color:#8d8b74}.lvmo{white-space:nowrap}
+.kac{position:absolute;inset:0;border-radius:50%;background:#47503f;display:flex;align-items:center;justify-content:center;animation:kac 1.55s ease-in both}
+@keyframes kac{0%,45%{transform:none;opacity:1}52%{transform:rotate(-13deg)}58%{transform:rotate(13deg)}64%{transform:rotate(-10deg)}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.yolac{stroke-dasharray:1 1;animation:yolac .95s ease-out both}@keyframes yolac{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.yeniac .lvgo{animation:gelis .45s 1.5s cubic-bezier(.3,1.6,.5,1) both}@keyframes gelis{from{transform:scale(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.kac{display:none}.yolac,.yeniac .lvgo{animation:none}}
+.mapft{flex-wrap:nowrap;white-space:nowrap}.mapft .srm{min-width:0;overflow:hidden;text-overflow:ellipsis}.mapft>*{flex-shrink:0}.mapft .srm{flex-shrink:1}@media (max-width:760px){.mapft{flex-wrap:wrap}}
 </style>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div id="yuk" class="on" role="status"><div class="yk"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g fill="#8a57b4"><circle cx="22" cy="24" r="8"/><circle cx="36" cy="24" r="8"/><circle cx="29" cy="36" r="8"/><circle cx="43" cy="35" r="7"/><circle cx="36" cy="47" r="7"/></g><path d="M31 16q0-8 8-11" stroke="#b77c4c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 12q12-8 18 2-10 6-18-2z" fill="#86b440"/></svg><b>Bağ hazırlanıyor…</b></div></div>
@@ -1881,29 +1890,32 @@ const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fil
 function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
 // Mevsim yolu: düğümler YOL noktalarında durur, son noktadan sonra patika tepelerin ardına kıvrılır (yeni bölümlere yer).
 const YOL = [[10, 40], [30, 37], [50, 46], [70, 37], [88.5, 46]], YOL_D = ['M-10 122C20 116 46 86 76 80', 'M76 80C126 70 178 70 228 74', 'M228 74C280 76 330 90 380 92', 'M380 92C432 94 480 76 532 74', 'M532 74C580 72 630 88 673 92', 'M673 92C704 94 736 84 770 66'];
-function yolCiz(acik) {
+function yolCiz(acik, yeni) { // yeni: kilidi şimdi açılan düğümün sırası
   // telli asma sırası: direkler, yaprak kümesi, birkaç salkım
   const sira = (x, y, n, k, c, c2) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${Array.from({ length: Math.floor(n / 2) + 1 }, (_, i) => `M${i * 24} 0v-22`).join('')}" stroke="#5f4029" stroke-width="2.6" stroke-linecap="round"/>${Array.from({ length: n * 2 + 1 }, (_, i) => `<ellipse cx="${i * 6}" cy="${-17 - (i * 5 % 4)}" rx="6.5" ry="${6 + i * 3 % 3}" fill="${i % 3 ? c : c2}"/>`).join('')}${Array.from({ length: n }, (_, i) => `<path d="M${i * 12 + 3}-12h6l-3 8z" fill="#5a3479" stroke="#5a3479" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}</g>`;
   return `<svg class="yolsvg" viewBox="0 0 760 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mvs"><stop offset="0" stop-color="#557f3e"/><stop offset=".5" stop-color="#a08a3f"/><stop offset="1" stop-color="#8a5148"/></linearGradient><linearGradient id="gky"><stop offset="0" stop-color="#3b5583"/><stop offset=".28" stop-color="#8b86a0"/><stop offset=".5" stop-color="#f0c67c"/><stop offset=".74" stop-color="#e09a78"/><stop offset="1" stop-color="#8f648f"/></linearGradient><linearGradient id="glg" x2="0" y2="1"><stop offset="0" stop-color="#1d2a20" stop-opacity="0"/><stop offset="1" stop-color="#1d2a20" stop-opacity=".62"/></linearGradient></defs>
     <rect width="760" height="200" fill="url(#gky)"/><path d="M0 50Q110 16 230 40T470 30T760 34V200H0z" fill="url(#mvs)" opacity=".5"/><path d="M0 74Q150 42 330 60T760 54V200H0z" fill="url(#mvs)" opacity=".75"/><path d="M0 118Q200 92 400 106T760 102V200H0z" fill="url(#mvs)"/>
     ${sira(212, 62, 5, 0.8, '#6d9a46', '#86b058')}${sira(430, 58, 5, 0.8, '#a99a42', '#c4b257')}${sira(14, 84, 5, 0.8, '#6d9a46', '#86b058')}${sira(158, 150, 6, 0.9, '#78a24c', '#93bb62')}${sira(352, 150, 5, 0.9, '#b39a45', '#ceb65c')}${sira(546, 150, 5, 0.85, '#a4603f', '#bf7a50')}
     <path d="M0 60H760V200H0z" fill="url(#glg)"/>
-    <g fill="none" stroke-linecap="round"><path d="${YOL_D.join('')}" stroke="#3a2416" stroke-opacity=".4" stroke-width="19"/><path d="${YOL_D.join('')}" stroke="#b77c4c" stroke-width="14"/><path d="${YOL_D.join('')}" stroke="#d9a878" stroke-width="3" stroke-dasharray="1 13"/>${YOL_D.map((d, i) => i < acik ? `<path d="${d}" stroke="#f0ca7c" stroke-width="6"/>` : '').join('')}</g></svg>`;
+    <g fill="none" stroke-linecap="round"><path d="${YOL_D.join('')}" stroke="#3a2416" stroke-opacity=".4" stroke-width="19"/><path d="${YOL_D.join('')}" stroke="#b77c4c" stroke-width="14"/><path d="${YOL_D.join('')}" stroke="#d9a878" stroke-width="3" stroke-dasharray="1 13"/>${YOL_D.map((d, i) => i < acik ? `<path d="${d}" stroke="#f0ca7c" stroke-width="6"${i === yeni ? ' pathLength="1" class="yolac"' : ''}/>` : '').join('')}</g></svg>`;
 }
 function startScreen() {
   const sr = siradaki(), acik = MAP.reduce((a, m, i) => levelOpen(i) ? i + 1 : a, 0);
+  // Kilidi yeni açılan bölüm bir kez, oyuncunun gözü önünde açılır
+  const gor = store.get('acik', null), yeni = !unlockAll() && gor != null && acik > gor ? acik - 1 : -1; if (!unlockAll() && acik !== gor) store.set('acik', acik);
   const nodes = MAP.map((m, i) => { const open = levelOpen(i), st = store.get(m.best, 0), cur = m === sr;
-    return `<button class="lv${open ? '' : ' locked'}${cur ? ' cur' : ''}${st ? ' ok' : ''}" id="${m.el}" style="left:${YOL[i][0]}%;top:${YOL[i][1]}%" ${open ? '' : 'disabled'} aria-label="${m.month}: ${m.title}${open ? `, ${st} yıldız` : ' (kilitli)'}">
-      <span class="lvic">${open ? MAP_ICON[m.icon] : KILIT}</span><span class="lvyz"><span class="lvmo">${m.month}</span><b>${m.title}</b>
-      ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${MAP[i - 1].title}</span>`}</span></button>`; }).join('');
+    return `<button class="lv${open ? '' : ' locked'}${cur ? ' cur' : ''}${st ? ' ok' : ''}${i === yeni ? ' yeniac' : ''}" id="${m.el}" style="left:${YOL[i][0]}%;top:${YOL[i][1]}%" ${open ? '' : 'disabled'} aria-label="${i + 1}. bölüm, ${m.month}: ${m.title}${open ? `, ${st} yıldız` : ' (kilitli)'}">
+      <span class="lvic">${open ? MAP_ICON[m.icon] : KILIT}<i class="lvno">${i + 1}</i>${i === yeni ? `<span class="kac">${KILIT}</span>` : ''}</span><span class="lvyz"><span class="lvmo">${i + 1}. Bölüm · ${m.month}</span><b>${m.title}</b>
+      ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${i}. bölümü bitir</span>`}</span></button>`; }).join('');
   overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
-  <div class="map">${yolCiz(acik)}${nodes}<span id="gls"></span></div>
-  <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm dccb48</span><button id="gun"></button><span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
+  <div class="map">${yolCiz(acik, yeni)}${nodes}<span id="gls"></span></div>
+  <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm a41ee4</span><button id="gun"></button><span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
   $('#rehberAc').onclick = () => rehber(startScreen);
   { const t = topYildiz(), s = GELISIM.find(([n]) => n > t); $('#gls').textContent = s ? `Bağına sıradaki: ${s[1]} (${s[0] - t} yıldız kaldı)` : 'Bağın tamamlandı!'; if (R3) R3.gelisim(t); }
+  if (yeni > 0) { const c = $('#card'); setTimeout(() => { if (c.querySelector('.yeniac')) { SFX.ready(); buzz(25); } }, 1050); }
   gunKart();
   showOff();
-  const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5 && !unlockAll()) { store.set('unlockAll', true); SFX.drum(); startScreen(); } };
+  const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5) { store.set('unlockAll', !store.get('unlockAll', false)); SFX.drum(); startScreen(); } };
   MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id); }; });
 }
 function nextOf(id) { const i = MAP.findIndex(m => m.id === id); return i < 0 ? null : MAP[i + 1] || null; }
@@ -1937,7 +1949,7 @@ function sonuc(o) {
   const odul = [], ty = topYildiz(), yg = GELISIM.filter(([n]) => n <= ty && n > ty - yeni).pop(); if (R3) R3.gelisim(ty);
   if (yg) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M6 10v10h12V10" fill="none" stroke="#a9d873" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bağına geldi: ${yg[1]}</span>`);
   if (o.odul) odul.push(o.odul); else if (yeni) odul.push(`<span class="odl">${STAR(true)}${yeni} yeni yıldız</span>`); else if (prev) odul.push(`<span class="odl s">En iyi sonucun: ${prev} yıldız</span>`);
-  if (nx && !unlockAll() && prev < 1 && stars >= 1) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="#e6bc68" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="3" fill="#e6bc68"/></svg>Yeni bölüm: ${nx.title}</span>`);
+  if (nx && !unlockAll() && prev < 1 && stars >= 1) odul.push(`<span class="odl"><svg viewBox="0 0 24 24"><path d="M8 11V8a4 4 0 0 1 7.6-1.7" fill="none" stroke="#e6bc68" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="3" fill="#e6bc68"/></svg>${MAP.indexOf(nx) + 1}. bölüm açıldı</span>`);
   if (!win) odul.push(`<span class="odl s">Bölümün %${gec} kadarını geçtin</span>`);
   const satir = (c, ic, b, t) => `<div class="krr ${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><p><b>${b}</b>${t}</p></div>`;
   overlay(`<div class="son" id="son"><div class="sonsol">${win ? `<div class="stars" aria-label="${stars} yıldız">${[1, 2, 3].map(i => `<span class="yl">${STAR(false)}${i <= stars ? `<span class="yd" style="--y:${i}">${STAR(true)}</span>` : ''}</span>`).join('')}</div>` : ''}${sepet(hv)}<p class="hsy"><b id="sonYuzde" data-son="${hv}">%${hv}</b> hasat</p></div>
@@ -1960,7 +1972,7 @@ function sonuc(o) {
 }
 function wireEnd(id) {
   $('#again').onclick = () => { ac(); SFX.drum(); if (id === 5) { gunBasla(); return; } closeOv(); newState(id); };
-  const n = $('#next'); if (n) n.onclick = () => { ac(); SFX.drum(); startLevel(nextOf(id).id); };
+  const n = $('#next'); if (n) n.onclick = () => { ac(); SFX.drum(); const nx = nextOf(id); if (!unlockAll() && MAP.indexOf(nx) + 1 > store.get('acik', 1)) startScreen(); else startLevel(nx.id); };
   $('#menu').onclick = () => { ac(); startScreen(); };
 }
 // Yanlış yoksa verilecek makul hedef.
@@ -2087,7 +2099,7 @@ if (swOk) {
   const fail = () => { if (offState !== 'hazir') { offState = 'hata'; showOff(); } };
   navigator.serviceWorker.register('sw.js').catch(fail); check().catch(fail); // kayıt güncellemesi ağda takılsa da eldeki kopya "hazır" sayılır
   // Sayfa eski sürümden açıldıysa, yenisi hazır olunca haritadayken kendiliğinden yenilenir (oyun ortasında asla).
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-dccb489b7c')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-a41ee4cf72')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
   try { navigator.storage.persist().catch(() => {}); } catch (e) {}
 }
 showOff();

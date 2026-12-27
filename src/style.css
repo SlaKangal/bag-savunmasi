@@ -137,3 +137,12 @@ body.uc #cv{position:relative;border-radius:0;box-shadow:none}
 #gun b{font-size:15px;font-weight:800;color:#3a2410}#gun span{font-size:12.5px;font-weight:600}#gun:disabled{background:rgba(32,44,35,.85);border-color:rgba(255,240,200,.25);color:#cbbf9e}#gun:disabled b{color:#e9e0c8}
 @media (max-width:760px){.srm{display:none}#gun{margin-left:auto}}
 .rtek{display:flex;gap:18px}.rtek:empty{display:none}
+/* Bölüm numarası ve kilit açılışı */
+.lvno{position:absolute;right:-7px;top:-7px;min-width:24px;height:24px;border-radius:12px;background:var(--uzum);border:2px solid #fff3d0;color:#fff;font:800 14px/20px system-ui,sans-serif;text-align:center;text-shadow:none}
+.locked .lvno{background:#5b6152;border-color:#8d8b74}.lvmo{white-space:nowrap}
+.kac{position:absolute;inset:0;border-radius:50%;background:#47503f;display:flex;align-items:center;justify-content:center;animation:kac 1.55s ease-in both}
+@keyframes kac{0%,45%{transform:none;opacity:1}52%{transform:rotate(-13deg)}58%{transform:rotate(13deg)}64%{transform:rotate(-10deg)}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.yolac{stroke-dasharray:1 1;animation:yolac .95s ease-out both}@keyframes yolac{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.yeniac .lvgo{animation:gelis .45s 1.5s cubic-bezier(.3,1.6,.5,1) both}@keyframes gelis{from{transform:scale(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.kac{display:none}.yolac,.yeniac .lvgo{animation:none}}
+.mapft{flex-wrap:nowrap;white-space:nowrap}.mapft .srm{min-width:0;overflow:hidden;text-overflow:ellipsis}.mapft>*{flex-shrink:0}.mapft .srm{flex-shrink:1}@media (max-width:760px){.mapft{flex-wrap:wrap}}
