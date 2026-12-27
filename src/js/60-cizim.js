@@ -25,6 +25,7 @@ function draw() {
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);
+  bilgiCiz(t);
   if (S.tutPulse) { const p = S.tutPulse; g.strokeStyle = `rgba(255,182,39,${0.6 + 0.4 * Math.sin(t * 8)})`; g.lineWidth = 5; g.beginPath(); g.roundRect(p.x - 4, p.y - 4, p.w + 8, p.h + 8, 14); g.stroke(); }
   if (S.dragCard && S.ptr) { g.globalAlpha = 0.85; if (S.sel === 'kurek') shovel(S.ptr.x, S.ptr.y); else if (S.sel === 'ilac') canIcon(S.ptr.x, S.ptr.y, 1); else if (S.sel === 'bt') btIcon(S.ptr.x, S.ptr.y, 1); else DRAW[S.sel](S.ptr.x, S.ptr.y, t); g.globalAlpha = 1; }
 }

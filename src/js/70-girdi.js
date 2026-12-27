@@ -6,8 +6,9 @@ cv.addEventListener('pointerdown', e => {
   // emek topla
   for (const tk of S.tokens) if (!tk.fly && Math.hypot(tk.x - p.x, tk.y - p.y) < 30) { tk.fly = true; S.emek += tk.v; S.fx.push({ x: 92, y: 66, t: 1, text: '+' + tk.v, c: '#e09a12' }); SFX.pick(); tutEvent('collect'); return; }
   // kart seç
-  { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { why(c); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
+  { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (S.sel !== c.k) bilgi(c.k, true); else bilgiKapat(); if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { if (ilkBt()) return; prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { why(c); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
   if (p.x > 900 && p.x < 958 && p.y > 2 && p.y < 52) { pauseMenu(); return; }
+  if (!S.sel && bilgiDokun(q, p)) return;
   if (!S.sel) { const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u && u.k === 'kukurt') { u.off = !u.off; S.fx.push({ x: u.x, y: u.y - 50, t: 1.2, text: u.off ? 'kükürt kapandı' : 'kükürt açıldı', c: u.off ? '#7a6a52' : '#c79a00' }); tone(u.off ? 330 : 660, 0.08, 'square', 0.06); return; } }
   if (S.sel === 'bt' && p.y > Y0) { useBt(); return; }
   const cell = cellAtP(p); if (cell && S.sel) place(cell);
@@ -19,6 +20,11 @@ function why(c) {
   SFX.no(); const i = slotOf(c.k), r = cardRect(Math.max(0, i)), eksik = c.cost - S.emek;
   S.fx = S.fx.filter(f => !f.why); S.fx.push({ why: true, x: Math.max(150, r.x + r.w / 2), y: 118, t: 1.8, text: eksik > 0 ? `${c.n}: ${eksik} emek eksik` : `${c.n}: ${Math.ceil(S.cd[c.k])} sn sonra hazır`, c: '#b0452f' });
 }
+// Bt'ye ilk kez dokunan oyuncunun emeği hemen harcanmaz: önce ne olduğunu görür, ikinci dokunuşta hazırlar.
+function ilkBt() {
+  if (store.get('gor_bt', false) || S.btPrep != null || S.emek < 75) return false; store.set('gor_bt', true); const r = cardRect(slotOf('bt'));
+  S.fx.push({ why: true, x: Math.max(170, r.x + r.w / 2), y: 118, t: 3, text: 'Hazırlamak için bir daha dokun', c: '#e09a12' }); return true;
+}
 function place(cell) {
   const card = CARDS.find(c => c.k === S.sel); if (!card) return;
   if (card.k === 'kurek') { const u = unitAt(cell.c, cell.r); if (u) { u.dead = true; SFX.plant(); burst(u.x, u.y, 10, '#8a5a34'); } S.sel = null; return; }
@@ -28,7 +34,7 @@ function place(cell) {
   if (unitAt(cell.c, cell.r)) { SFX.no(); S.fx.push({ x: colX(cell.c), y: rowY(cell.r) - 30, t: 1.4, text: 'Bu kare dolu', c: '#b0452f' }); return; }
   S.emek -= card.cost; S.cd[card.k] = card.cd;
   S.units.push({ k: card.k, c: cell.c, r: cell.r, x: colX(cell.c), y: rowY(cell.r) + 4, hp: card.hp, max: card.hp, born: S.t, t: card.k === 'kompost' ? 4 : 0.6, rate: window.__kr || 11, cap: 6, caught: 0 });
-  SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; tutEvent('place', card.k, cell);
+  SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; bilgiKapat(); tutEvent('place', card.k, cell);
 }
 function spray(cell) {
   S.ilacUsed++; S.res++; S.residue += S.final ? 2 : 1; SFX.boom(); S.shake = 10;

@@ -7,7 +7,7 @@ const js = readdirSync('src/js').filter(f => f.endsWith('.js')).sort().map(f => 
 const ozet = t => createHash('sha1').update(t).digest('hex').slice(0, 10), sahneV = ozet(readFileSync('src/uc/sahne.js', 'utf8'));
 let out = readFileSync('src/index.template.html', 'utf8').replace('<!--CSS1-->', css[0]).replace('<!--CSS2-->', css[1]).replace('<!--JS-->', js);
 const surum = ozet(out + sahneV); // sürüm hem sayfaya hem önbelleğe yazılır; 3B dosyası adresindeki özetle sayfaya bağlıdır
-out = out.replaceAll('__SURUM__', surum).replaceAll('__SAHNE__', sahneV);
+out = out.replaceAll('__SURUM__', surum).replaceAll('__SURUM6__', surum.slice(0, 6)).replaceAll('__SAHNE__', sahneV);
 writeFileSync('dist/index.html', out);
 // Mobil kurulum (PWA): manifest, ikonlar ve çevrimdışı önbellek
 mkdirSync('dist/icons', { recursive: true });

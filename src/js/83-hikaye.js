@@ -114,7 +114,7 @@ function pauseMenu() {
   const lv = MAP.find(m => m.id === S.level), kal = typeof kaliteAyar === 'function' && typeof kaliteKur === 'function';
   const anahtar = (id, ad) => `<button class="ayr" id="${id}" role="switch"><span>${ad}</span><i></i></button>`;
   overlay(`<div class="durak"><div class="dsol"><h2>Duraklatıldı</h2><p>${lv ? lv.title : ''} · Hasat %${Math.max(0, Math.round(S.harvest))}</p>
-    <button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button><button class="btn g" id="pMenu">Bölümler</button></div>
+    <button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button><button class="btn g" id="pMenu">Bölümler</button><button class="btn g" id="pRehber">Bağ Rehberi</button></div>
   <div class="dsag"><div class="ayrs">${anahtar('pSound', 'Ses efektleri')}${sesVar() ? anahtar('pOrtam', 'Ortam sesi') + anahtar('pMuzik', 'Müzik') : ''}${canBuzz ? anahtar('pBuzz', 'Titreşim') : ''}</div>
     ${kal ? `<div class="ayl"><span id="pKalAd">Grafik kalitesi</span><div class="sec" id="pKalite" role="radiogroup" aria-labelledby="pKalAd">${KALITE.map(([q, ad]) => `<button role="radio" data-q="${q}">${ad}</button>`).join('')}</div></div>` : ''}
     <div class="ayl"><span>Görünüm</span><button class="sec" id="pGfx"><span data-g="3b">3B</span><span data-g="2b">Çizgi</span></button></div><p class="ayn" id="pNot" role="status"></p></div></div>`);
@@ -137,6 +137,7 @@ function pauseMenu() {
   };
   isle(); const iv = setInterval(() => { if (!kart.isConnected || !$('#ov').classList.contains('on')) clearInterval(iv); else isle(); }, 500);
   $('#pResume').onclick = () => { ac(); closeOv(); };
+  $('#pRehber').onclick = () => rehber(() => { closeOv(); pauseMenu(); });
   $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); closeOv(); newState(S.level); };
   $('#pMenu').onclick = () => { ac(); hideTip(); S.state = 'menu'; startScreen(); };
   setTimeout(() => { const b = $('#pResume'); if (b) b.focus({ preventScroll: true }); }, 0);

@@ -1,7 +1,7 @@
 // Çevrimdışı oynamak için önbellek. Sürüm derlemede değişir; yeni sürüm gelince eski önbellek silinir.
-const V = 'bag-bae4ef76e3', FONTS = 'bag-yazi';
+const V = 'bag-6e0e7c0aad', FONTS = 'bag-yazi';
 const CORE = ['./', './index.html'];
-const EXTRA = ['./uc/sahne.js?v=6d94fba592', './uc/three.module.min.js', './uc/three.core.min.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];
+const EXTRA = ['./uc/sahne.js?v=4c7909c476', './uc/three.module.min.js', './uc/three.core.min.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.png'];
 const WAIT = 2500; // ağ bu sürede yanıt vermezse kayıtlı kopya açılır (iPhone'da istek askıda kalabiliyor)
 const fresh = u => new Request(u, { cache: 'reload' });
 self.addEventListener('install', e => {

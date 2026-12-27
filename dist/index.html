@@ -141,10 +141,22 @@ body.uc #cv{position:relative;border-radius:0;box-shadow:none}
 @media (orientation:portrait) and (pointer:coarse){body:not(.dikok) #dik{display:flex}}
 .srm{font-size:12px;opacity:.75;margin-left:auto}
 @media (prefers-reduced-motion:reduce){#yuk svg{animation:none}}
+#bil{position:fixed;z-index:9;left:50%;bottom:max(6px,calc(var(--sb)*.4));transform:translateX(-50%);display:none;align-items:center;gap:10px;width:max-content;max-width:min(690px,calc(100vw - var(--sl) - var(--sr) - 24px));padding:5px 14px 5px 7px;border-radius:15px;background:rgba(32,44,35,.95);color:#fff4d8;border:1px solid #e6bc68;box-shadow:0 3px 12px rgba(8,12,8,.4);pointer-events:none}
+#bil.on{display:flex;animation:ipucu .2s}#bil.zararli{border-color:#ff9a7a}body.ovon #bil{visibility:hidden}body.bilon #tip{visibility:hidden}
+#bil p{margin:0;font-size:13.5px;line-height:1.3}#bil p b{color:#ffd98a;margin-right:3px}#bil>img,#bil>.bhf{flex:none;width:46px;height:46px}
+.bhf{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--uzum);color:#fff;font-weight:800;font-size:20px}
+.bst{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:3px;font-size:13px}.bet{font-weight:700;color:#b9d98a}.bnt{color:#e9c7ae}
+.bcp{display:inline-flex;align-items:center;gap:4px;padding:1px 10px 1px 4px;border-radius:12px;background:rgba(115,151,74,.38);color:#fff4d8;font-weight:700}.bcp img,.bcp .bhf{width:22px;height:22px;font-size:12px}
+.rbas{display:flex;align-items:center;gap:14px;position:sticky;top:0}.rbas h2{margin:0;flex:none}.rbas .sec{flex:1}.rbas .btn{flex:none;min-width:104px}
+.rlis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;max-height:calc(100vh - 130px);overflow:auto;-webkit-overflow-scrolling:touch}
+.rog{display:flex;gap:10px;align-items:center;padding:7px 12px 7px 7px;border-radius:14px;background:#2b382e;color:#fff4d8;text-align:left}.rog>img,.rog>.bhf{flex:none;width:58px;height:58px}.rog b{color:#ffd98a;font-size:15.5px}.rog p{margin:1px 0 0;font-size:13.5px;line-height:1.32}
+@media (max-width:600px){.rlis{grid-template-columns:1fr}.rbas{flex-wrap:wrap}}
+@media (min-width:1000px) and (min-height:600px){#bil p,.bst{font-size:16px}#bil{max-width:860px;bottom:10px}}
 </style>
 <div id="wrap"><canvas id="cv"></canvas></div>
 <div id="yuk" class="on" role="status"><div class="yk"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g fill="#8a57b4"><circle cx="22" cy="24" r="8"/><circle cx="36" cy="24" r="8"/><circle cx="29" cy="36" r="8"/><circle cx="43" cy="35" r="7"/><circle cx="36" cy="47" r="7"/></g><path d="M31 16q0-8 8-11" stroke="#b77c4c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 12q12-8 18 2-10 6-18-2z" fill="#86b440"/></svg><b>Bağ hazırlanıyor…</b></div></div>
 <div id="dik"><div class="yk"><svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><rect x="14" y="30" width="68" height="38" rx="7" fill="none" stroke="#e6bc68" stroke-width="5"/><circle cx="73" cy="49" r="2.6" fill="#e6bc68"/><path d="M30 20q18-13 36 0m0 0l-1-10m1 10l-10 0" stroke="#a9d873" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Telefonu yan çevir</b><p>Dönmüyorsa Denetim Merkezi'ni aç ve dikey yön kilidini kapat.</p><button class="btn g" id="dikTamam">Dikey devam et</button></div></div>
+<div id="bil" role="status" aria-live="polite"></div>
 <div id="tip"><span id="tipF"></span><span id="tipT"></span><button id="tipX">Geç</button></div>
 <div class="ov" id="ov"><div class="card" id="card"></div></div>
 <div id="rot" class="need"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e3" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 12a9 9 0 0 1 9-9M21 12a9 9 0 0 1-9 9"/></svg>Telefonunu yan çevir. Bağ yatay sığıyor.<br><button id="rotGo" style="margin-top:16px;text-decoration:underline;color:#fff6e3;min-height:44px">Yine de dikey oyna</button></div>
@@ -965,6 +977,7 @@ function draw() {
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);
+  bilgiCiz(t);
   if (S.tutPulse) { const p = S.tutPulse; g.strokeStyle = `rgba(255,182,39,${0.6 + 0.4 * Math.sin(t * 8)})`; g.lineWidth = 5; g.beginPath(); g.roundRect(p.x - 4, p.y - 4, p.w + 8, p.h + 8, 14); g.stroke(); }
   if (S.dragCard && S.ptr) { g.globalAlpha = 0.85; if (S.sel === 'kurek') shovel(S.ptr.x, S.ptr.y); else if (S.sel === 'ilac') canIcon(S.ptr.x, S.ptr.y, 1); else if (S.sel === 'bt') btIcon(S.ptr.x, S.ptr.y, 1); else DRAW[S.sel](S.ptr.x, S.ptr.y, t); g.globalAlpha = 1; }
 }
@@ -1213,7 +1226,7 @@ function not3() { const e = $('#gor3'); if (!e) return; e.innerHTML = R3 ? '3B' 
 async function start3D() {
   if (busy3) return; if (!want3() || !/^https?:$/.test(location.protocol)) { yukle(false); return; }
   busy3 = true; hata3 = ''; yukle(true); const bek = setTimeout(() => yukle(false), 20000); try {
-    const m = await import(new URL('uc/sahne.js?v=6d94fba592' + (deneme3 ? '&d=' + deneme3 : ''), location.href).href); await new Promise(ok => setTimeout(ok, 60)); const c = document.createElement('canvas'); c.id = 'cv3'; $('#wrap').prepend(c);
+    const m = await import(new URL('uc/sahne.js?v=4c7909c476' + (deneme3 ? '&d=' + deneme3 : ''), location.href).href); await new Promise(ok => setTimeout(ok, 60)); const c = document.createElement('canvas'); c.id = 'cv3'; $('#wrap').prepend(c);
     const r3 = m.init(c, { W, H, X0, Y0, CW, CH, ROWS, COLS, larvaPos, rowY });
     R3 = old3 = r3; kaliteUygula(); document.body.classList.add('uc'); for (const k in SPC) delete SPC[k];
     deneme3 = 0;
@@ -1269,8 +1282,9 @@ cv.addEventListener('pointerdown', e => {
   // emek topla
   for (const tk of S.tokens) if (!tk.fly && Math.hypot(tk.x - p.x, tk.y - p.y) < 30) { tk.fly = true; S.emek += tk.v; S.fx.push({ x: 92, y: 66, t: 1, text: '+' + tk.v, c: '#e09a12' }); SFX.pick(); tutEvent('collect'); return; }
   // kart seç
-  { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { why(c); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
+  { const sc = shown(); for (let i = 0; i < sc.length; i++) { const r = cardRect(i); if (p.x > r.x && p.x < r.x + r.w && p.y > r.y && p.y < r.y + r.h) { const c = sc[i]; if (S.sel !== c.k) bilgi(c.k, true); else bilgiKapat(); if (c.k === 'bt' && S.avail.includes('bt') && !S.btReady) { if (ilkBt()) return; prepBt(); return; } if (!S.avail.includes(c.k) || (c.k !== 'kurek' && c.k !== 'bt' && (S.emek < c.cost || S.cd[c.k] > 0))) { why(c); return; } S.sel = S.sel === c.k ? null : c.k; S.dragCard = !!S.sel; tone(700, 0.05, 'triangle', 0.08); tutEvent('select', c.k); return; } } }
   if (p.x > 900 && p.x < 958 && p.y > 2 && p.y < 52) { pauseMenu(); return; }
+  if (!S.sel && bilgiDokun(q, p)) return;
   if (!S.sel) { const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u && u.k === 'kukurt') { u.off = !u.off; S.fx.push({ x: u.x, y: u.y - 50, t: 1.2, text: u.off ? 'kükürt kapandı' : 'kükürt açıldı', c: u.off ? '#7a6a52' : '#c79a00' }); tone(u.off ? 330 : 660, 0.08, 'square', 0.06); return; } }
   if (S.sel === 'bt' && p.y > Y0) { useBt(); return; }
   const cell = cellAtP(p); if (cell && S.sel) place(cell);
@@ -1282,6 +1296,11 @@ function why(c) {
   SFX.no(); const i = slotOf(c.k), r = cardRect(Math.max(0, i)), eksik = c.cost - S.emek;
   S.fx = S.fx.filter(f => !f.why); S.fx.push({ why: true, x: Math.max(150, r.x + r.w / 2), y: 118, t: 1.8, text: eksik > 0 ? `${c.n}: ${eksik} emek eksik` : `${c.n}: ${Math.ceil(S.cd[c.k])} sn sonra hazır`, c: '#b0452f' });
 }
+// Bt'ye ilk kez dokunan oyuncunun emeği hemen harcanmaz: önce ne olduğunu görür, ikinci dokunuşta hazırlar.
+function ilkBt() {
+  if (store.get('gor_bt', false) || S.btPrep != null || S.emek < 75) return false; store.set('gor_bt', true); const r = cardRect(slotOf('bt'));
+  S.fx.push({ why: true, x: Math.max(170, r.x + r.w / 2), y: 118, t: 3, text: 'Hazırlamak için bir daha dokun', c: '#e09a12' }); return true;
+}
 function place(cell) {
   const card = CARDS.find(c => c.k === S.sel); if (!card) return;
   if (card.k === 'kurek') { const u = unitAt(cell.c, cell.r); if (u) { u.dead = true; SFX.plant(); burst(u.x, u.y, 10, '#8a5a34'); } S.sel = null; return; }
@@ -1291,7 +1310,7 @@ function place(cell) {
   if (unitAt(cell.c, cell.r)) { SFX.no(); S.fx.push({ x: colX(cell.c), y: rowY(cell.r) - 30, t: 1.4, text: 'Bu kare dolu', c: '#b0452f' }); return; }
   S.emek -= card.cost; S.cd[card.k] = card.cd;
   S.units.push({ k: card.k, c: cell.c, r: cell.r, x: colX(cell.c), y: rowY(cell.r) + 4, hp: card.hp, max: card.hp, born: S.t, t: card.k === 'kompost' ? 4 : 0.6, rate: window.__kr || 11, cap: 6, caught: 0 });
-  SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; tutEvent('place', card.k, cell);
+  SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; bilgiKapat(); tutEvent('place', card.k, cell);
 }
 function spray(cell) {
   S.ilacUsed++; S.res++; S.residue += S.final ? 2 : 1; SFX.boom(); S.shake = 10;
@@ -1304,6 +1323,85 @@ function spray(cell) {
 }
 addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') { muted = !muted; store.set('muted', muted); } const n = +e.key; if (n >= 1 && n <= shown().length) { const c = shown()[n - 1]; if (c.k === 'bt' && !S.btReady) { prepBt(); return; } S.sel = S.sel === c.k ? null : c.k; } if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (S.sel && e.key === 'Escape') S.sel = null; else if ($('#ov').classList.contains('on')) { const r = $('#pResume'); if (r) r.click(); } else pauseMenu(); } });
 
+// ================= BİLGİ =================
+// Dokununca "bu ne, neye etki eder" şeridi; ilk kez gelen zararlının etiketi; Bağ Rehberi.
+const BILGI = {
+  kompost: { tur: 'arac', n: 'Kompost', kisa: 'Emek üretir. En sola koy, düşen altın yaprakları topla.', iyi: [], not: 'Zararlılara etkisi yok' },
+  ladybug: { tur: 'arac', n: 'Uğur böceği evi', kisa: 'Kendi sırasındaki yaprak bitlerini yer.', iyi: ['aphid'], not: 'Güveye ve mantara etkisiz' },
+  trap: { tur: 'arac', n: 'Feromon tuzağı', kisa: 'Erkek güveleri kokuyla çeker ve sayar. Sayı 1,5\'i geçerse tırtıl gelir.', iyi: ['moth'], not: 'Tırtılı durdurmaz, haber verir' },
+  bordo: { tur: 'arac', n: 'Bordo bulamacı', kisa: 'Önündeki 3 kareye bakırlı ilaç püskürtür.', iyi: ['mildew'], not: 'Böceklere ve küllemeye etkisiz' },
+  kukurt: { tur: 'arac', n: 'Kükürt makinesi', kisa: 'Önündeki 3 kareyi korur. 32°C üstünde yaprağı yakar: dokun, kapat.', iyi: ['kulleme'], not: 'Böceklere ve mildiyöye etkisiz' },
+  bt: { tur: 'arac', n: 'Bt', kisa: '20 sn\'de hazırlanır, 15 sn dayanır. Sarı halkaları görünce bağa uygula.', iyi: ['larva'], not: 'Yumurtaya ve tanenin içine işlemez' },
+  ilac: { tur: 'arac', n: 'Geniş spektrumlu ilaç', kisa: '3×3 karedeki böcekleri öldürür ama kalanlar dayanıklı olur.', iyi: ['aphid', 'moth'], not: 'Uğur böceğini de öldürür. Son çare' },
+  kurek: { tur: 'arac', n: 'Kürek', kisa: 'Yanlış koyduğun aracı kaldırır. Emek geri gelmez.', iyi: [], not: '' },
+  aphid: { tur: 'zararli', n: 'Yaprak biti', kisa: 'Yürüyerek gelir, yolundaki araçları kemirir, asmaya ulaşırsa hasadı düşürür.', cozum: ['ladybug'] },
+  moth: { tur: 'zararli', n: 'Salkım güvesi', kisa: 'Gece uçar ve salkımlara yumurta bırakır. Yumurtadan tırtıl çıkar.', cozum: ['trap', 'bt'] },
+  larva: { tur: 'zararli', n: 'Tırtıl', kisa: 'Yumurtadan çıkınca birkaç saniye açıkta kalır, sonra taneye girip üzümü yer.', cozum: ['bt'] },
+  mildew: { tur: 'zararli', n: 'Mildiyö', kisa: 'Yağmurdan sonra yayılan mantar hastalığı. Yaprağı ve salkımı hasta eder.', cozum: ['bordo'] },
+  kulleme: { tur: 'zararli', n: 'Külleme', kisa: 'Ilık ve kuru havada yayılan beyaz, unlu mantar.', cozum: ['kukurt'] },
+  bag: { tur: 'diger', n: 'Asmaların', kisa: 'Koruman gereken yer. Zararlı buraya ulaşırsa hasat düşer, yapraklar sararır.' },
+  emek: { tur: 'diger', n: 'Emek', kisa: 'Araçların bedeli. Düşen altın yapraklara dokundukça artar.' },
+  hasat: { tur: 'diger', n: 'Hasat', kisa: 'Bağın durumu. Bayrağın altına, yani %70\'e düşerse verim kaybedersin.' }
+};
+const bil = $('#bil'), RES = {}; let bilSon = 0, bilKart = null, vurgu = [], vurguT = 0;
+function resim(k) { // 3B modelin fotoğrafı; çizgi görünümde baş harf
+  if (R3 && R3.thumbs[k]) { if (!RES[k]) RES[k] = R3.thumbs[k].toDataURL(); return `<img src="${RES[k]}" alt="">`; }
+  return `<span class="bhf">${BILGI[k].n[0]}</span>`;
+}
+const cip = (k, c) => `<span class="bcp ${c}">${resim(k)}${BILGI[k].n}</span>`;
+function etki(k) { // aracın hedefi ya da zararlının çözümü
+  const b = BILGI[k];
+  if (b.tur === 'zararli') { const v = b.cozum.filter(c => !S || S.state === 'menu' || !S.avail || S.avail.includes(c)); return `<span class="bet">Çözüm</span>${(v.length ? v : b.cozum).map(c => cip(c, 'iyi')).join('')}`; }
+  return (b.iyi && b.iyi.length ? `<span class="bet">Etkili</span>${b.iyi.map(c => cip(c, 'iyi')).join('')}` : '') + (b.not ? `<span class="bnt">${b.not}</span>` : '');
+}
+function bilgi(k, kart) {
+  const b = BILGI[k]; if (!b) return; bilKart = kart ? k : null; bilSon = performance.now() + (kart ? 6500 : 5500);
+  bil.innerHTML = `${b.tur === 'diger' ? '' : resim(k)}<div><p><b>${b.n}</b> ${b.kisa}</p><div class="bst">${etki(k)}</div></div>`;
+  bil.className = 'on ' + b.tur; document.body.classList.add('bilon');
+  if (b.tur === 'zararli') { vurgu = b.cozum; vurguT = performance.now() + 5500; }
+}
+function bilgiKapat() { bil.classList.remove('on'); document.body.classList.remove('bilon'); bilKart = null; }
+// Ekrandaki yer: 3B'de izdüşüm, çizgi görünümde doğrudan
+const yerP = p => R3 ? R3.proj(R3.wx(p.x), p.type === 'moth' ? 0.85 : 0.3, R3.zRow(p.r)) : { x: p.x, y: p.y };
+const yerL = l => { const q = larvaPos(l); return R3 ? R3.proj(...R3.vineP(q.x, q.y, l.r)) : q; };
+const gorunur = p => !p.night || S.nightA < 0.25 || S.units.some(u => u.k === 'trap' && u.r === p.r && Math.abs(u.x - p.x) < 110);
+// Elinde kart yokken dokunulan şeyi açıklar. q: ekran noktası, p: oyun alanı noktası. İşlendiyse true.
+function bilgiDokun(q, p) {
+  let en = null, ed = 40; const bak = (y, k) => { const d = Math.hypot(y.x - q.x, y.y - q.y); if (d < ed) { ed = d; en = k; } };
+  for (const z of S.pests) if (z.hp > 0 && gorunur(z)) bak(yerP(z), z.type);
+  for (const l of S.larvae) if (l.st !== 'dead' && !(l.st === 'egg' && (S.nightOn || l.hatch == null))) { const d = yerL(l); if (Math.hypot(d.x - q.x, d.y - q.y) < 24) bak(d, 'larva'); }
+  if (en) { bilgi(en); return true; }
+  if (q.y < 100) { if (q.x < 140) { bilgi('emek'); return true; } if (q.x > 630 && q.x < 900) { bilgi('hasat'); return true; } return false; }
+  const ce = cellAtP(p), u = ce && unitAt(ce.c, ce.r); if (u) { if (u.k === 'kukurt') return false; bilgi(u.k); return true; }
+  if (p.x > 0 && p.x < X0 - 6 && p.y > Y0) { bilgi('bag'); return true; }
+  bilgiKapat(); return false;
+}
+// Zararlı ilk kez geldiğinde adı ve çözümü başının üstünde yazar, doğru kart parlar (tür başına bir kez).
+let tanit = null;
+function tanitTick() {
+  const n = performance.now(); if (bil.classList.contains('on') && (S.state !== 'play' || (n > bilSon && !(bilKart && S.sel === bilKart)))) bilgiKapat();
+  if (tanit && (tanit.S !== S || n > tanit.b || (tanit.p && tanit.p.hp <= 0) || (tanit.l && tanit.l.st !== 'open'))) tanit = null;
+  if (tanit || S.state !== 'play' || S.paused) return;
+  const p = S.pests.find(z => z.hp > 0 && z.x < W - 90 && gorunur(z) && !store.get('gor_' + z.type, false)), l = !p && !store.get('gor_larva', false) && S.larvae.find(z => z.st === 'open'), k = p ? p.type : l ? 'larva' : null;
+  if (!k || !BILGI[k].cozum.some(c => S.avail.includes(c))) return;
+  store.set('gor_' + k, true); tanit = { S, k, p, l, b: n + 6500 }; vurgu = BILGI[k].cozum; vurguT = n + 6500;
+}
+function bilgiCiz(t) {
+  if (!S || S.state !== 'play') return; tanitTick(); const n = performance.now();
+  if (n < vurguT) for (const k of vurgu) { const i = slotOf(k); if (i < 0) continue; const r = cardRect(i), a = 0.55 + 0.45 * Math.sin(t * 7); g.strokeStyle = `rgba(230,188,104,${a})`; g.lineWidth = 4; g.beginPath(); g.roundRect(r.x - 3, r.y - 3, r.w + 6, r.h + 6, 11); g.stroke(); }
+  if (!tanit) return; const y = tanit.p ? yerP(tanit.p) : yerL(tanit.l), b = BILGI[tanit.k], c = b.cozum.filter(k => S.avail.includes(k)).map(k => BILGI[k].n).join(' + ');
+  g.font = `800 17px ${F3}`; const w1 = g.measureText(b.n).width; g.font = `600 15px ${F3}`; const tx = 'Çözüm: ' + c, w = Math.max(w1, g.measureText(tx).width) + 24, x = clamp(y.x, w / 2 + 8, W - w / 2 - 8), alt = y.y - 104 < (S.banner ? 190 : 104), ty = alt ? y.y + 34 : y.y - 88;
+  g.fillStyle = 'rgba(32,44,35,.95)'; g.beginPath(); g.roundRect(x - w / 2, ty, w, 48, 11); g.fill(); g.strokeStyle = '#e6bc68'; g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = '#e6bc68'; g.beginPath(); const oy = alt ? ty : ty + 48, d = alt ? -9 : 9; g.moveTo(y.x - 8, oy); g.lineTo(y.x + 8, oy); g.lineTo(y.x, oy + d); g.fill();
+  g.textAlign = 'center'; g.font = `800 17px ${F3}`; g.fillStyle = '#ffd98a'; g.fillText(b.n, x, ty + 20); g.font = `600 15px ${F3}`; g.fillStyle = '#fff4d8'; g.fillText(tx, x, ty + 39); g.textAlign = 'left';
+}
+// Bağ Rehberi: bütün araçlar ve zararlılar tek yerde
+function rehber(geri, sek) {
+  sek = sek || 'arac'; const L = Object.keys(BILGI).filter(k => BILGI[k].tur === sek);
+  overlay(`<div class="rbas"><h2>Bağ Rehberi</h2><div class="sec" role="tablist"><button role="tab" id="rA" aria-selected="${sek === 'arac'}" class="${sek === 'arac' ? 'on' : ''}">Araçlar</button><button role="tab" id="rZ" aria-selected="${sek !== 'arac'}" class="${sek !== 'arac' ? 'on' : ''}">Zararlılar</button></div><button class="btn" id="rKapat">Tamam</button></div>
+  <div class="rlis">${L.map(k => `<div class="rog">${resim(k)}<div><b>${BILGI[k].n}</b><p>${BILGI[k].kisa}</p><div class="bst">${etki(k)}</div></div></div>`).join('')}</div>`, 'rhb');
+  $('#rA').onclick = () => rehber(geri, 'arac'); $('#rZ').onclick = () => rehber(geri, 'zararli'); $('#rKapat').onclick = () => { SFX.drum(); geri(); };
+}
 // ================= ÖĞRETİCİ =================
 // Tek satırlık ipucu şeridi: en altta, son sıranın toprağının altında durur; dokunuşlar altındaki bağa geçer.
 const tip = $('#tip');
@@ -1448,7 +1546,7 @@ function pauseMenu() {
   const lv = MAP.find(m => m.id === S.level), kal = typeof kaliteAyar === 'function' && typeof kaliteKur === 'function';
   const anahtar = (id, ad) => `<button class="ayr" id="${id}" role="switch"><span>${ad}</span><i></i></button>`;
   overlay(`<div class="durak"><div class="dsol"><h2>Duraklatıldı</h2><p>${lv ? lv.title : ''} · Hasat %${Math.max(0, Math.round(S.harvest))}</p>
-    <button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button><button class="btn g" id="pMenu">Bölümler</button></div>
+    <button class="btn" id="pResume">Devam et</button><button class="btn g" id="pRestart">Baştan başla</button><button class="btn g" id="pMenu">Bölümler</button><button class="btn g" id="pRehber">Bağ Rehberi</button></div>
   <div class="dsag"><div class="ayrs">${anahtar('pSound', 'Ses efektleri')}${sesVar() ? anahtar('pOrtam', 'Ortam sesi') + anahtar('pMuzik', 'Müzik') : ''}${canBuzz ? anahtar('pBuzz', 'Titreşim') : ''}</div>
     ${kal ? `<div class="ayl"><span id="pKalAd">Grafik kalitesi</span><div class="sec" id="pKalite" role="radiogroup" aria-labelledby="pKalAd">${KALITE.map(([q, ad]) => `<button role="radio" data-q="${q}">${ad}</button>`).join('')}</div></div>` : ''}
     <div class="ayl"><span>Görünüm</span><button class="sec" id="pGfx"><span data-g="3b">3B</span><span data-g="2b">Çizgi</span></button></div><p class="ayn" id="pNot" role="status"></p></div></div>`);
@@ -1471,6 +1569,7 @@ function pauseMenu() {
   };
   isle(); const iv = setInterval(() => { if (!kart.isConnected || !$('#ov').classList.contains('on')) clearInterval(iv); else isle(); }, 500);
   $('#pResume').onclick = () => { ac(); closeOv(); };
+  $('#pRehber').onclick = () => rehber(() => { closeOv(); pauseMenu(); });
   $('#pRestart').onclick = () => { ac(); SFX.drum(); hideTip(); closeOv(); newState(S.level); };
   $('#pMenu').onclick = () => { ac(); hideTip(); S.state = 'menu'; startScreen(); };
   setTimeout(() => { const b = $('#pResume'); if (b) b.focus({ preventScroll: true }); }, 0);
@@ -1495,7 +1594,7 @@ const unlockAll = () => store.get('unlockAll', false) || /[?&]hepsi\b/.test(loca
 function levelOpen(i) { return i === 0 || unlockAll() || store.get(MAP[i - 1].best, 0) >= 1; }
 const swOk = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window;
 let offState = swOk ? 'bekle' : '';
-function showOff() { not3(); const e = $('#offl'); if (e) { e.textContent = offState === 'hazir' ? '✓ İnternetsiz oynamaya hazır' : offState === 'bekle' ? 'İnternetsiz oyun için kaydediliyor…' : offState === 'hata' ? 'İnternetsiz kayıt yapılamadı' : ''; } }
+function showOff() { not3(); const e = $('#offl'); if (e) { e.textContent = offState === 'hazir' ? '✓ İnternetsiz hazır' : offState === 'bekle' ? 'Kaydediliyor…' : offState === 'hata' ? 'İnternetsiz kayıt yapılamadı' : ''; } }
 const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#cbbf9e" stroke-width="3.5" stroke-linecap="round"/><rect x="9" y="18" width="22" height="16" rx="5" fill="#cbbf9e"/><circle cx="20" cy="26" r="2.6" fill="#4a4636"/></svg>';
 // Sıradaki bölüm: yıldızı olmayan ilk açık bölüm; hepsi oynandıysa yıldızı eksik ilk bölüm.
 function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
@@ -1518,9 +1617,10 @@ function startScreen() {
       ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${MAP[i - 1].title}</span>`}</span></button>`; }).join('');
   overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
   <div class="map">${yolCiz(acik)}${nodes}</div>
-  <div class="mapft"><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm bae4ef76e3</span>
-  ${store.get('hk_in1', false) ? '<button class="lnk" id="storyAgain">Hikâyeyi baştan göster</button>' : ''}
-  ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Sezon öğreticisini oyna</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
+  <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm 6e0e7c</span>
+  ${store.get('hk_in1', false) ? '<button class="lnk" id="storyAgain">Hikâyeyi yinele</button>' : ''}
+  ${store.get('tut', 0) ? '<button class="lnk" id="tutAgain">Öğretici</button>' : ''}<span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
+  $('#rehberAc').onclick = () => rehber(startScreen);
   showOff();
   const lg = document.querySelector('#card .logo'); let taps = 0; if (lg) lg.onclick = () => { if (++taps >= 5 && !unlockAll()) { store.set('unlockAll', true); SFX.drum(); startScreen(); } };
   MAP.forEach(m => { const b = $('#' + m.el); if (b && !b.disabled) b.onclick = () => { ac(); SFX.drum(); startLevel(m.id); }; });
@@ -1686,7 +1786,7 @@ if (swOk) {
   const fail = () => { if (offState !== 'hazir') { offState = 'hata'; showOff(); } };
   navigator.serviceWorker.register('sw.js').catch(fail); check().catch(fail); // kayıt güncellemesi ağda takılsa da eldeki kopya "hazır" sayılır
   // Sayfa eski sürümden açıldıysa, yenisi hazır olunca haritadayken kendiliğinden yenilenir (oyun ortasında asla).
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-bae4ef76e3')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-6e0e7c0aad')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
   try { navigator.storage.persist().catch(() => {}); } catch (e) {}
 }
 showOff();

@@ -92,3 +92,7 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - Kalite: `kaliteKur('oto'|'dusuk'|'orta'|'yuksek')`. Oto, orta ile başlar; akıcılık düşerse çözünürlüğü, sonra ayrıntıyı azaltır. Adrese `?fps` eklenince ölçülen kare hızı görünür.
 - `gorunumKur('3b'|'2b')` oyunu yenilemeden görünüm değiştirir.
 - Testler: `tests/ayar.py`, `tests/ses.py`, `tests/ekranlar.py <klasör> 844x390`, `tests/esdeger.py` (sesler artık Math.random tüketmediği için eski sürümle tohum eşliği yalnızca eski ses dosyasıyla kurulur).
+
+## Bilgi şeridi ve Bağ Rehberi
+- `src/js/75-bilgi.js`: `BILGI` tablosu (araç → etkili olduğu zararlı, zararlı → çözüm). Kart/zararlı/araç/asma/HUD dokunuşunda alt şerit; ilk karşılaşmada etiket (`bag.gor_<tür>`); harita ve duraklatmada rehber.
+- Yeni araç ya da zararlı eklerken `BILGI` satırı da eklenmeli. Test: `tests/bilgi.py`.
