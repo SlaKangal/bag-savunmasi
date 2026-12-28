@@ -448,11 +448,11 @@
         "type": "aphid"
       },
       {
-        "t": 108,
+        "t": 112,
         "ev": "fore",
         "text": "Tahmin: sağanak",
-        "sub": "Bu kez üç sırada mildiyö bekleniyor. Damlalara bak, bordoyu şimdiden kur.",
-        "risk": 3
+        "sub": "Bu kez dört sırada mildiyö bekleniyor. Bordoyu şimdiden kur, süre kısa.",
+        "risk": 4
       },
       {
         "t": 158,
@@ -473,11 +473,17 @@
       },
       {
         "t": [
-          166,
+          164,
+          170,
           178,
-          190
+          186,
+          194
         ],
-        "type": "aphid"
+        "type": "aphid",
+        "big": [
+          178,
+          194
+        ]
       },
       {
         "t": 202,
@@ -491,13 +497,13 @@
       {
         "t": {
           "from": 206,
-          "step": 5,
-          "count": 6
+          "step": 1.8,
+          "count": 16
         },
         "type": "aphid",
         "big": {
-          "every": 3,
-          "offset": 2
+          "every": 2,
+          "offset": 1
         }
       }
     ]
