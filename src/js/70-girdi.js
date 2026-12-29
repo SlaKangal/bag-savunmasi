@@ -31,15 +31,15 @@ function ilkBt() {
 }
 function place(cell) {
   const card = CARDS.find(c => c.k === S.sel); if (!card) return;
-  if (card.k === 'kurek') { const u = unitAt(cell.c, cell.r); if (u) { u.dead = true; SFX.plant(); burst(u.x, u.y, 10, '#8a5a34'); } S.sel = null; return; }
+  if (card.k === 'kurek') { const u = unitAt(cell.c, cell.r); if (u) { u.dead = true; const c = CARDS.find(x => x.k === u.k); if (S.t - u.born < 6 && !u.sv && c) { S.emek += c.cost; S.fx.push({ x: u.x, y: Math.max(130, u.y - 30), t: 1.6, text: `+${c.cost} emek geri geldi`, c: '#e09a12' }); } SFX.plant(); burst(u.x, u.y, 10, '#8a5a34'); } S.sel = null; return; }
   if (card.k === 'bt') { useBt(); return; }
   if (card.k === 'ag') { agKur(cell.r); return; }
   if (S.emek < card.cost || S.cd[card.k] > 0) { why(card); S.sel = null; return; }
   if (card.k === 'ilac') { spray(cell); S.emek -= card.cost; S.cd.ilac = card.cd; S.sel = null; return; }
   if (unitAt(cell.c, cell.r)) { SFX.no(); S.fx.push({ x: colX(cell.c), y: rowY(cell.r) - 30, t: 1.4, text: 'Bu kare dolu', c: '#b0452f' }); return; }
-  S.emek -= card.cost; S.cd[card.k] = card.cd;
+  S.emek -= card.cost; S.cd[card.k] = card.cd; const once = aracVar(card.k, cell.r);
   S.units.push({ k: card.k, c: cell.c, r: cell.r, x: colX(cell.c), y: rowY(cell.r) + 4, hp: card.hp, max: card.hp, born: S.t, t: card.k === 'kompost' ? 4 : 0.6, rate: window.__kr || 11, cap: 6, caught: 0 });
-  SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; bilgiKapat(); tutEvent('place', card.k, cell);
+  SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; bilgiKapat(); neyiYerlesti(card.k, cell.r, once); tutEvent('place', card.k, cell);
 }
 function spray(cell) {
   S.ilacUsed++; S.res++; S.residue += S.final ? 2 : 1; SFX.boom(); S.shake = 10;

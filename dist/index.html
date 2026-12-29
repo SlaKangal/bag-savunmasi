@@ -1025,6 +1025,7 @@ function draw() {
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);
+  neyiCiz(t);
   bilgiCiz(t);
   if (S.state === 'play') gelCiz(t);
   if (S.tutPulse) { const p = S.tutPulse; g.strokeStyle = `rgba(255,182,39,${0.6 + 0.4 * Math.sin(t * 8)})`; g.lineWidth = 5; g.beginPath(); g.roundRect(p.x - 4, p.y - 4, p.w + 8, p.h + 8, 14); g.stroke(); }
@@ -1381,15 +1382,15 @@ function ilkBt() {
 }
 function place(cell) {
   const card = CARDS.find(c => c.k === S.sel); if (!card) return;
-  if (card.k === 'kurek') { const u = unitAt(cell.c, cell.r); if (u) { u.dead = true; SFX.plant(); burst(u.x, u.y, 10, '#8a5a34'); } S.sel = null; return; }
+  if (card.k === 'kurek') { const u = unitAt(cell.c, cell.r); if (u) { u.dead = true; const c = CARDS.find(x => x.k === u.k); if (S.t - u.born < 6 && !u.sv && c) { S.emek += c.cost; S.fx.push({ x: u.x, y: Math.max(130, u.y - 30), t: 1.6, text: `+${c.cost} emek geri geldi`, c: '#e09a12' }); } SFX.plant(); burst(u.x, u.y, 10, '#8a5a34'); } S.sel = null; return; }
   if (card.k === 'bt') { useBt(); return; }
   if (card.k === 'ag') { agKur(cell.r); return; }
   if (S.emek < card.cost || S.cd[card.k] > 0) { why(card); S.sel = null; return; }
   if (card.k === 'ilac') { spray(cell); S.emek -= card.cost; S.cd.ilac = card.cd; S.sel = null; return; }
   if (unitAt(cell.c, cell.r)) { SFX.no(); S.fx.push({ x: colX(cell.c), y: rowY(cell.r) - 30, t: 1.4, text: 'Bu kare dolu', c: '#b0452f' }); return; }
-  S.emek -= card.cost; S.cd[card.k] = card.cd;
+  S.emek -= card.cost; S.cd[card.k] = card.cd; const once = aracVar(card.k, cell.r);
   S.units.push({ k: card.k, c: cell.c, r: cell.r, x: colX(cell.c), y: rowY(cell.r) + 4, hp: card.hp, max: card.hp, born: S.t, t: card.k === 'kompost' ? 4 : 0.6, rate: window.__kr || 11, cap: 6, caught: 0 });
-  SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; bilgiKapat(); tutEvent('place', card.k, cell);
+  SFX.plant(); burst(colX(cell.c), rowY(cell.r) + 30, 10, '#8a5a34'); S.sel = null; bilgiKapat(); neyiYerlesti(card.k, cell.r, once); tutEvent('place', card.k, cell);
 }
 function spray(cell) {
   S.ilacUsed++; S.res++; S.residue += S.final ? 2 : 1; SFX.boom(); S.shake = 10;
@@ -1414,7 +1415,7 @@ const BILGI = {
   ilac: { tur: 'arac', n: 'Geniş spektrumlu ilaç', kisa: '3×3 karedeki böcekleri öldürür ama kalanlar dayanıklı olur.', iyi: ['aphid', 'moth'], not: 'Uğur böceğini de öldürür. Son çare' },
   korkuluk: { tur: 'arac', n: 'Korkuluk', kisa: 'Kendi sırasını ve iki komşusunu korur. Kuşlar 3 kez sonra ona alışır.', iyi: ['kus'], not: 'Böceğe ve mantara etkisiz' },
   ag: { tur: 'arac', n: 'Kuş ağı', kisa: 'Dokunduğun sıranın asmalarını örter. Kalıcıdır, kuşlar alışamaz.', iyi: ['kus'], not: 'Böcekler altından geçer' },
-  kurek: { tur: 'arac', n: 'Kürek', kisa: 'Yanlış koyduğun aracı kaldırır. Emek geri gelmez.', iyi: [], not: '' },
+  kurek: { tur: 'arac', n: 'Kürek', kisa: 'Yanlış koyduğun aracı kaldırır. İlk 6 saniyede emeği geri verir.', iyi: [], not: '' },
   aphid: { tur: 'zararli', n: 'Yaprak biti', kisa: 'Yürüyerek gelir, yolundaki araçları kemirir, asmaya ulaşırsa hasadı düşürür.', cozum: ['ladybug'] },
   moth: { tur: 'zararli', n: 'Salkım güvesi', kisa: 'Gece uçar ve salkımlara yumurta bırakır. Yumurtadan tırtıl çıkar.', cozum: ['trap', 'bt'] },
   larva: { tur: 'zararli', n: 'Tırtıl', kisa: 'Yumurtadan çıkınca birkaç saniye açıkta kalır, sonra taneye girip üzümü yer.', cozum: ['bt'] },
@@ -1612,6 +1613,47 @@ function level6Tick() {
   if (L.step <= 2 && S.gt > 36 && !S.kus.length) { L.step = 3; if (!kv) { S.tutPulse = cardRect(slotOf('korkuluk')); showTip('Hep peşlerinde koşamazsın. Korkuluk kendi sırasını ve iki komşusunu korur.', 'low'); son(9000, 3); } }
   if (L.step === 3 && kv) { L.step = 4; S.tutPulse = null; hideTip(); }
   if (L.step >= 3 && L.step < 6 && S.units.some(u => u.k === 'korkuluk' && u.alis >= alisSinir(u) && !u.sv)) { L.step = 6; showTip('Kuşlar korkuluğa alıştı. Ona dokunup parlak bant tak ya da sırayı ağ ile kapat.', 'low'); son(9000, 6); }
+}
+// ================= NEYİ NEREYE =================
+// Yeni oyuncuya hangi aracın hangi sıraya gideceğini gösterir; tür başına 3 doğru yerleştirmeden sonra yardım kendiliğinden çekilir.
+const OGR_TAM = 3, OGR_TUR = { aphid: ['best1', 'best3'], kulleme: ['best3'], mildew: ['best', 'best4'] };
+const ogrSay = tur => store.get('ogr_' + tur, OGR_TUR[tur].every(b => store.get(b, 0) >= 1) ? OGR_TAM : 0), ogreniyor = tur => ogrSay(tur) < OGR_TAM;
+const aracVar = (k, r) => S.units.some(u => u.k === k && u.r === r && !u.dead);
+// Çözümü eksik sıralar: her sıranın en öndeki karşılıksız zararlısı
+function acikSiralar() {
+  const o = []; for (const tur in OGR_TUR) { const c = BILGI[tur].cozum[0]; if (!S.avail.includes(c)) continue; for (let r = 0; r < ROWS; r++) { if (aracVar(c, r)) continue; const p = S.pests.filter(z => z.type === tur && z.r === r && z.hp > 0 && z.x < W - 70).sort((a, b) => a.x - b.x)[0]; if (p) o.push({ tur, c, r, p }); } } return o;
+}
+function aracResim(k, x, y, b) { if (R3 && R3.thumbs[k]) { g.drawImage(R3.thumbs[k], x - b / 2, y - b / 2, b, b); return; } g.save(); g.translate(x, y + 2); g.scale(b / 84, b / 84); DRAW[k](0, 0, 0); g.restore(); }
+function neyiCiz(t) {
+  if (S.state !== 'play') return;
+  // kart köşesinde etkili olduğu zararlının resmi (kalıcı)
+  if (R3) shown().forEach((c, i) => { const h = BILGI[c.k] && BILGI[c.k].iyi && BILGI[c.k].iyi[0]; if (!h || !R3.thumbs[h] || !S.avail.includes(c.k) || c.k === 'bt') return; const r = cardRect(i), x = r.x + r.w - 11, y = r.y + 12; g.fillStyle = 'rgba(178,58,40,.95)'; g.beginPath(); g.arc(x, y, 12.5, 0, 7); g.fill(); g.strokeStyle = '#ffe9c4'; g.lineWidth = 1.5; g.stroke(); g.drawImage(R3.thumbs[h], x - 13, y - 13, 26, 26); });
+  if (S.level === 1 && S.l1 && S.l1.step === 0) return;
+  const a = acikSiralar(), sec = S.sel && S.sel !== 'kurek' ? a.filter(q => q.c === S.sel && ogreniyor(q.tur)) : [];
+  // kart seçiliyken gideceği sıra parlar
+  for (const q of sec) {
+    const al = 0.2 + 0.12 * Math.sin(t * 6), z = R3 && R3.zRow(q.r), k = R3 ? [[X0 + 4, -0.46], [X0 + CW * 7, -0.46], [X0 + CW * 7, 0.46], [X0 + 4, 0.46]].map(([x, d]) => R3.proj(R3.wx(x), 0.03, z + d)) : [[X0, -1], [X0 + CW * 7, -1], [X0 + CW * 7, 1], [X0, 1]].map(([x, d]) => ({ x, y: rowY(q.r) + d * CH / 2 }));
+    g.beginPath(); k.forEach((v, i) => i ? g.lineTo(v.x, v.y) : g.moveTo(v.x, v.y)); g.closePath(); g.fillStyle = `rgba(255,214,120,${al})`; g.fill(); g.strokeStyle = 'rgba(255,226,150,.9)'; g.lineWidth = 2.5; g.stroke();
+  }
+  // zararlının başında gereken araç
+  if (S.sel || S.banner || tanit) return;
+  for (const q of a) {
+    if (!ogreniyor(q.tur)) continue; const y0 = yerP(q.p), y = { x: clamp(y0.x, 40, W - 40), y: y0.y }, by = Math.max(106, y.y - 70 + Math.sin(t * 4) * 3), kart = CARDS.find(c => c.k === q.c), ok = S.emek >= kart.cost && !(S.cd[q.c] > 0);
+    g.globalAlpha = ok ? 1 : 0.72; g.fillStyle = 'rgba(32,44,35,.95)'; g.beginPath(); g.roundRect(y.x - 29, by - 29, 58, 55, 15); g.fill(); g.strokeStyle = ok ? '#a9d873' : '#cbbf9e'; g.lineWidth = 2.5; g.stroke();
+    g.beginPath(); g.moveTo(y.x - 7, by + 26); g.lineTo(y.x + 7, by + 26); g.lineTo(y.x, by + 35); g.fillStyle = ok ? '#a9d873' : '#cbbf9e'; g.fill(); aracResim(q.c, y.x, by - 1, 52); g.globalAlpha = 1;
+    if (ok) { const r = cardRect(slotOf(q.c)); g.strokeStyle = `rgba(169,216,115,${0.55 + 0.45 * Math.sin(t * 6)})`; g.lineWidth = 3.5; g.beginPath(); g.roundRect(r.x - 2, r.y - 2, r.w + 4, r.h + 4, 11); g.stroke(); }
+  }
+}
+// Yerleştirme sonrası: doğruysa öğrenme sayılır, yanlışsa nedeni ve doğrusu yazar
+function neyiYerlesti(k, r, once) {
+  const iyi = (BILGI[k] || {}).iyi || []; if (!iyi.length || k === 'trap' || k === 'korkuluk') return;
+  const tur = [...new Set(S.pests.filter(p => p.r === r && p.hp > 0 && OGR_TUR[p.type]).map(p => p.type))];
+  const d = tur.find(x => iyi.includes(x)); if (d) { if (!once && ogreniyor(d)) store.set('ogr_' + d, ogrSay(d) + 1); return; }
+  const y = tur.find(x => !aracVar(BILGI[x].cozum[0], r) && S.avail.includes(BILGI[x].cozum[0])); if (!y) return;
+  const kisa = { ladybug: 'Uğur böceği', bordo: 'Bordo', kukurt: 'Kükürt' }, ye = { aphid: 'bite', mildew: 'mildiyöye', kulleme: 'küllemeye' };
+const c = BILGI[y].cozum[0]; bilKart = null; bilSon = performance.now() + 6500;
+  bil.innerHTML = `${resim(y)}<div><p><b>${kisa[k]} ${ye[y]} işlemez.</b> Bu sıraya şunu koy:</p><div class="bst">${cip(c, 'iyi')}<span class="bnt">Yanlışı 6 sn içinde kürekle kaldırırsan emeği geri gelir</span></div></div>`;
+  bil.className = 'on zararli'; document.body.classList.add('bilon'); vurgu = [c, 'kurek']; vurguT = performance.now() + 5500; SFX.no();
 }
 // ================= ÖĞRETİCİ =================
 // Tek satırlık ipucu şeridi: en altta, son sıranın toprağının altında durur; dokunuşlar altındaki bağa geçer.
@@ -1914,7 +1956,7 @@ function startScreen() {
       ${open && (st || !cur) ? `<span class="lvstars">${[1, 2, 3].map(k => STAR(k <= st)).join('')}</span>` : ''}${cur ? `<span class="lvgo">${st ? 'Yeniden oyna' : 'Oyna'}</span>` : ''}${open ? '' : `<span class="lvkl">Önce ${i}. bölümü bitir</span>`}</span></button>`; }).join('');
   overlay(`<div class="hd"><svg class="logo" viewBox="0 0 110 70" aria-hidden="true"><path d="M58 14c10-12 30-10 38 0-8 2-16 10-18 18-6-8-14-14-20-18z" fill="#7cb342" stroke="#3c6a1d" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 8c2 6 4 10 4 16" stroke="#5a7a22" stroke-width="3.5" fill="none" stroke-linecap="round"/><g stroke="#3b1048" stroke-width="2"><circle cx="40" cy="28" r="8" fill="#8a44a0"/><circle cx="56" cy="28" r="8" fill="#6b2d7e"/><circle cx="72" cy="28" r="8" fill="#8a44a0"/><circle cx="48" cy="42" r="8" fill="#6b2d7e"/><circle cx="64" cy="42" r="8" fill="#8a44a0"/><circle cx="56" cy="56" r="8" fill="#6b2d7e"/></g><g fill="#fff" opacity=".55"><circle cx="37" cy="25" r="2"/><circle cx="53" cy="25" r="2"/><circle cx="69" cy="25" r="2"/><circle cx="45" cy="39" r="2"/><circle cx="61" cy="39" r="2"/><circle cx="53" cy="53" r="2"/></g><ellipse cx="16" cy="52" rx="12" ry="10" fill="#e3342a" stroke="#3a2414" stroke-width="2.5"/><circle cx="27" cy="53" r="6" fill="#2a1f1a" stroke="#3a2414" stroke-width="2"/><path d="M4 52h18" stroke="#3a2414" stroke-width="2"/><g fill="#3a2414"><circle cx="10" cy="47" r="2.2"/><circle cx="10" cy="57" r="2.2"/><circle cx="17" cy="47" r="1.8"/><circle cx="17" cy="57" r="1.8"/></g><circle cx="28.5" cy="51.5" r="1.6" fill="#fff"/></svg><div><h2>Bağ Savunması</h2><p>${sr ? `<b>${sr.title}</b> · ${sr.dur} · ${sr.desc}` : 'Bütün yıldızlar toplandı. Bağ sana emanet!'}</p></div><span class="tot" aria-label="Toplam yıldız">${STAR(true)} ${MAP.reduce((a, m) => a + store.get(m.best, 0), 0)} / ${MAP.length * 3}</span></div>
   <div class="map">${yolCiz(acik, yeni)}${nodes}<span id="gls"></span></div>
-  <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm ddc85a</span><button id="gun"></button><span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
+  <div class="mapft"><button class="lnk" id="rehberAc">Bağ Rehberi</button><span id="offl"></span><span id="gor3"></span><span class="srm">Sürüm 25c677</span><button id="gun"></button><span class="kb">Klavye: 1-7 kart · P duraklat</span></div>`, 'hrt');
   $('#rehberAc').onclick = () => rehber(startScreen);
   { const t = topYildiz(), s = GELISIM.find(([n]) => n > t); $('#gls').textContent = s ? `Bağına sıradaki: ${s[1]} (${s[0] - t} yıldız kaldı)` : 'Bağın tamamlandı!'; if (R3) R3.gelisim(t); }
   if (yeni > 0) { const c = $('#card'); setTimeout(() => { if (c.querySelector('.yeniac')) { SFX.ready(); buzz(25); } }, 1050); }
@@ -2096,7 +2138,7 @@ function loop(now) { const real = (now - last) / 1000, dt = Math.min(0.05, real)
 newState(); S.paused = true; startScreen(); requestAnimationFrame(loop); start3D();
 const fpsShow = /[?&]fps\b/.test(location.search);
 function drawFps() { const i = R3 ? R3.info() : null; g.font = '700 12px system-ui'; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(4, H - 22, 330, 18); g.fillStyle = '#fff'; g.fillText(`${Math.round(fpsA)} FPS · ${R3 ? '3B ' + R3.q + ' ×' + R3.pr.toFixed(2) + ' · ' + i.calls + ' çağrı · ' + Math.round(i.triangles / 1000) + 'b üçgen' : '2B'}`, 8, H - 9); }
-window.__b = { get fps() { return fpsA; }, evre, get R3() { return R3; }, gunBolumu, gunKur, gelistir, gunPuan, gunMetin, endScreen, damlaYer, yagmuraKalan, kusYer, kusDokun, agKur, spawn, rowY, get view3() { return view3; }, LEVELS, finishLevel, STORY, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
+window.__b = { get fps() { return fpsA; }, evre, get R3() { return R3; }, gunBolumu, gunKur, gelistir, gunPuan, gunMetin, endScreen, acikSiralar, ogreniyor, placeSec: (c, r) => place({ c, r }), damlaYer, yagmuraKalan, kusYer, kusDokun, agKur, spawn, rowY, get view3() { return view3; }, LEVELS, finishLevel, STORY, slotOf, get S() { return S; }, place: (c, r, k) => { S.sel = k; place({ c, r }); }, update, draw, useBt, prepBt, newState, CARDS, setBtLife: v => { BT_LIFE = v; }, get LOWFX() { return LOWFX; } };
 // Çevrimdışı önbellek: yalnızca kendi adresinde (GitHub Pages gibi) çalışırken; Claude önizlemesinde ve dosyadan açınca kapalı.
 // Kayıt bitince haritada "İnternetsiz oynamaya hazır" yazar; yazı ancak oyun dosyası gerçekten önbellekteyse çıkar.
 if (swOk) {
@@ -2104,7 +2146,7 @@ if (swOk) {
   const fail = () => { if (offState !== 'hazir') { offState = 'hata'; showOff(); } };
   navigator.serviceWorker.register('sw.js').catch(fail); check().catch(fail); // kayıt güncellemesi ağda takılsa da eldeki kopya "hazır" sayılır
   // Sayfa eski sürümden açıldıysa, yenisi hazır olunca haritadayken kendiliğinden yenilenir (oyun ortasında asla).
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-ddc85a8c47')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', async () => { if (await caches.has('bag-25c6774853')) return; const t = setInterval(() => { if ($('#ov').classList.contains('hrt') && $('#ov').classList.contains('on')) { clearInterval(t); location.reload(); } }, 500); });
   try { navigator.storage.persist().catch(() => {}); } catch (e) {}
 }
 showOff();

@@ -10,7 +10,7 @@ const BILGI = {
   ilac: { tur: 'arac', n: 'Geniş spektrumlu ilaç', kisa: '3×3 karedeki böcekleri öldürür ama kalanlar dayanıklı olur.', iyi: ['aphid', 'moth'], not: 'Uğur böceğini de öldürür. Son çare' },
   korkuluk: { tur: 'arac', n: 'Korkuluk', kisa: 'Kendi sırasını ve iki komşusunu korur. Kuşlar 3 kez sonra ona alışır.', iyi: ['kus'], not: 'Böceğe ve mantara etkisiz' },
   ag: { tur: 'arac', n: 'Kuş ağı', kisa: 'Dokunduğun sıranın asmalarını örter. Kalıcıdır, kuşlar alışamaz.', iyi: ['kus'], not: 'Böcekler altından geçer' },
-  kurek: { tur: 'arac', n: 'Kürek', kisa: 'Yanlış koyduğun aracı kaldırır. Emek geri gelmez.', iyi: [], not: '' },
+  kurek: { tur: 'arac', n: 'Kürek', kisa: 'Yanlış koyduğun aracı kaldırır. İlk 6 saniyede emeği geri verir.', iyi: [], not: '' },
   aphid: { tur: 'zararli', n: 'Yaprak biti', kisa: 'Yürüyerek gelir, yolundaki araçları kemirir, asmaya ulaşırsa hasadı düşürür.', cozum: ['ladybug'] },
   moth: { tur: 'zararli', n: 'Salkım güvesi', kisa: 'Gece uçar ve salkımlara yumurta bırakır. Yumurtadan tırtıl çıkar.', cozum: ['trap', 'bt'] },
   larva: { tur: 'zararli', n: 'Tırtıl', kisa: 'Yumurtadan çıkınca birkaç saniye açıkta kalır, sonra taneye girip üzümü yer.', cozum: ['bt'] },
