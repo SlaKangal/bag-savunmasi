@@ -10,6 +10,7 @@ cv.addEventListener('pointerdown', e => {
   if (p.x > 898 && p.x < 960 && p.y >= 0 && p.y < (R3 ? 72 : 52)) { pauseMenu(); return; }
   if (S.kus.length && kusDokun(q)) return;
   if (S.sel === 'ag' && p.y > Y0 && p.y < Y0 + ROWS * CH) { agKur(Math.floor((p.y - Y0) / CH)); return; }
+  if (S.boz && bozDokun(q, p)) return;
   if (damlaDokun(q)) return;
   if (!S.sel && gelDokun(q)) return;
   if (!S.sel && bilgiDokun(q, p)) return;

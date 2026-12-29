@@ -4,7 +4,7 @@ const damlaYer = (r, t) => R3 ? R3.proj(10.55, 0.35 + 0.06 * Math.sin((t || 0) *
 const damlaOk = r => S.weather === 'yağmurlu' ? S.koru[r] : S.units.some(u => u.k === 'bordo' && u.r === r && !u.dead);
 function yagmuraKalan() { if (S.weather === 'yağmurlu') return null; const e = S.plan.slice(S.pi).find(e => e.ev === 'day' && e.weather === 'yağmurlu'); return e ? Math.max(0, Math.ceil(e.t - S.gt)) : null; }
 function damlaCiz(t) {
-  if (!S.risk) return; const kal = yagmuraKalan(), hazir = S.emek >= 75 && !(S.cd.bordo > 0);
+  if (!S.risk || S.leke) return; const kal = yagmuraKalan(), hazir = S.emek >= 75 && !(S.cd.bordo > 0);
   for (const r of S.risk) {
     const ok = damlaOk(r), q = damlaYer(r, t), R = ok ? 17 : 24, acil = !ok && kal != null && kal <= 15;
     if (!ok && hazir && kal != null) { g.strokeStyle = `rgba(255,214,120,${0.35 + 0.35 * Math.sin(t * 5)})`; g.lineWidth = 5; g.beginPath(); g.arc(q.x, q.y, R + 5, 0, 7); g.stroke(); }
@@ -15,7 +15,7 @@ function damlaCiz(t) {
   }
 }
 function damlaDokun(q) {
-  if (!S.risk || (S.sel && S.sel !== 'bordo') || !S.avail.includes('bordo')) return false;
+  if (!S.risk || S.leke || (S.sel && S.sel !== 'bordo') || !S.avail.includes('bordo')) return false;
   const r = S.risk.find(r => { const d = damlaYer(r, 0); return !damlaOk(r) && Math.hypot(q.x - d.x, q.y - d.y) < 32; }); if (r == null) return false;
   const c = [2, 3, 1, 4, 5, 6].find(c => !unitAt(c, r)); if (c == null) return false;
   S.sel = 'bordo'; place({ c, r }); S.sel = null; return true;

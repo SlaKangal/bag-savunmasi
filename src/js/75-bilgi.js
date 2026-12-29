@@ -19,6 +19,7 @@ const BILGI = {
   kus: { tur: 'zararli', n: 'Sığırcık sürüsü', kisa: 'Araçların üstünden uçup salkıma konar. Dokununca ürker, ama her çırpıştan sonra soluklanman gerekir.', cozum: ['korkuluk', 'ag'] },
   tavuk: { tur: 'diger', n: 'Pamuk', kisa: 'Bağın tavuğu. Asmalara ulaşan ilk böceği görünce o sırayı baştan sona temizler. Bölümde bir kez koşar, mantara karışmaz.' },
   bag: { tur: 'diger', n: 'Asmaların', kisa: 'Koruman gereken yer. Zararlı buraya ulaşırsa hasat düşer, yapraklar sararır.' },
+  duvar: { tur: 'diger', n: 'Taş duvar', kisa: 'Böcekleri asmaya ulaşmadan oyalar. Güçlendir, zarar görünce onar. Mantarı durdurmaz.' },
   emek: { tur: 'diger', n: 'Emek', kisa: 'Araçların bedeli. Düşen altın yapraklara dokundukça artar.' },
   hasat: { tur: 'diger', n: 'Hasat', kisa: 'Bağın durumu. Bayrağın altına, yani %70\'e düşerse verim kaybedersin.' }
 };
@@ -42,7 +43,7 @@ function bilgi(k, kart) {
 }
 function bilgiKapat() { bil.classList.remove('on'); document.body.classList.remove('bilon'); bilKart = null; }
 // Ekrandaki yer: 3B'de izdüşüm, çizgi görünümde doğrudan
-const yerP = p => R3 ? R3.proj(R3.wx(p.x), p.type === 'moth' ? 0.85 : 0.3, R3.zRow(p.r)) : { x: p.x, y: p.y };
+const yerP = p => R3 ? R3.proj(R3.wx(p.x), p.type === 'moth' || havada(p) ? 0.95 : 0.3, R3.zRow(p.r)) : { x: p.x, y: p.y };
 const yerL = l => { const q = larvaPos(l); return R3 ? R3.proj(...R3.vineP(q.x, q.y, l.r)) : q; };
 const gorunur = p => !p.night || S.nightA < 0.25 || S.units.some(u => u.k === 'trap' && u.r === p.r && Math.abs(u.x - p.x) < 110);
 // Elinde kart yokken dokunulan şeyi açıklar. q: ekran noktası, p: oyun alanı noktası. İşlendiyse true.

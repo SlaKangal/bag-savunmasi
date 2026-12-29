@@ -188,9 +188,9 @@ function ladyb(x, y, s, t, ph, fly, face, wfo) {
 // ---- zararlılar
 const PDRAW = {
   aphid(p, t) {
-    const x = p.x, y = p.y, s = p.big ? 1.45 : 1, walk = !p.eat, ph = p.ph;
+    const x = p.x, y = p.y - (havada(p) ? 26 : 0), s = p.boss ? 2.3 : p.big ? 1.45 : 1, walk = !p.eat, ph = p.ph;
     const bob = walk ? Math.abs(Math.sin(t * 9 + ph)) * 2 : Math.abs(Math.sin(t * 14 + ph)) * 1.2;
-    shadow(x + 2, y + 19 * s, 20 * s);
+    shadow(x + 2, p.y + 19 * s, 20 * s);
     g.save(); g.translate(x, y); g.scale(s, s); if (p.hit > 0) g.scale(1.12, 0.9);
     const body = p.big ? ['#c3e49a', '#7cb342', '#4b7a22'] : ['#e0f5b4', '#9ccc65', '#5f8f2e'], ln = '#2f4f14';
     g.strokeStyle = ln; g.lineWidth = 2.2; g.lineCap = 'round';

@@ -86,6 +86,17 @@ const STORY = {
   out6: { place: 'Ağustos sonu', lines: [
     ['riza', 'Seninkiler salkım salkım duruyor. Benim korkuluğun şapkasına yuva yapmışlar!'],
     ['dede', 'Kuş da doysun, bağ da dursun. Ayarını bulmuşsun evlat.']
+  ] },
+  in7: { place: 'Eylül · bağ bozumu', lines: [
+    ['dede', 'Geldi çattı bağ bozumu! Kasaları dizdim, sepetler hazır. Olgunu bekletme, dökülür.'],
+    ['zeynep', 'Bu sefer tahmin sırayı söylemiyor. Yaprağa bak: sarı, yağ damlamış gibi leke varsa mildiyö oradadır.'],
+    ['riza', 'Bir de şu taş duvarı sağlamlaştır derim. Bizim tarafta kocaman bir ana bit gördüm, yanında yavruları!'],
+    ['zeynep', 'Yaprak biti yumurtasız da çoğalır, canlı yavru doğurur. Ana biti durdurmazsan sürü bitmez.']
+  ] },
+  out7: { place: 'Eylül akşamı', lines: [
+    ['dede', 'Şu kasalara bak! Dedemin zamanında böyle bozum görmedim.'],
+    ['riza', 'Duvarı da örmüşsün, kale gibi olmuş. Gel bu akşam şıra benden.'],
+    ['zeynep', 'Lekeyi kimse göstermeden sen gördün. Bağcılık tam olarak bu.']
   ] }
 };
 // Bölüm sonu ekranında görünen kısa söz (her oynayışta)
@@ -93,6 +104,7 @@ function endQuote(level, win) {
   const q = !win ? ['dede', 'Olsun evlat. Bağ bir yere kaçmıyor, yine deneriz.']
     : level === 1 ? ['zeynep', S.flights[0] && S.flights[0].bored > 2 ? 'Taneye giren tırtıla artık bir şey işlemez.' : 'Tuzak sayımı ile salkım kontrolü en iyi ikilidir.']
     : level === 3 ? ['riza', (S.lossBurn || 0) > 5 ? 'Bak, senin yapraklar da kavruldu. Demek bir ben değilmişim!' : S.offHeat ? 'Kükürdü kapatmak da varmış, hiç aklıma gelmemişti.' : 'Bu sıcakta bağı ayakta tuttun ya, helal olsun.']
+    : level === 7 ? ['dede', S.kasa >= BOZ.hedef3 ? 'Kasalar doldu taştı! Bu bozumun lafı kış boyu edilir.' : 'Bozum bereketli geçti. Seneye bir kasa fazlasını isterim.']
     : level === 6 ? ['riza', S.ag.some(x => x) ? 'Ağı pahalı diye almamıştım, meğer asıl pahalısı almamakmış.' : 'Benim korkuluğa üç günde alıştılar, seninkine de alışırlar bak.']
     : level === 5 ? ['dede', S.harvest >= 95 ? 'Bugünü de tertemiz bitirdin. Yarın da beklerim!' : 'Bugün de bağ ayakta. Yarın başka bir hava var.']
     : level === 4 ? ['zeynep', S.riskAll && S.riskOk === S.riskAll ? 'Bütün riskli sıralar hazırdı. Tahmini okumak budur!' : 'Yağmurdan önce kurulan bordo, sonra kurulandan kıymetlidir.']

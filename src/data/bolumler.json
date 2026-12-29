@@ -652,5 +652,179 @@
         "type": "aphid"
       }
     ]
+  },
+  "7": {
+    "name": "Bağ bozumu",
+    "emek": 175,
+    "skyEarly": {
+      "until": 45,
+      "every": 6
+    },
+    "skyStart": 3,
+    "sky": {
+      "default": 11
+    },
+    "hatchDelay": 12,
+    "cards": [
+      "kompost",
+      "ladybug",
+      "bordo",
+      "kurek"
+    ],
+    "onceden": true,
+    "plan": [
+      {
+        "t": 0,
+        "ev": "day",
+        "text": "Eylül",
+        "sub": "Salkımlar olgunlaşıyor. Parlayana dokun, topla.",
+        "weather": "güneşli",
+        "temp": 21
+      },
+      {
+        "t": [
+          16,
+          28,
+          39,
+          50,
+          60
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": 20,
+        "ev": "fore",
+        "text": "Tahmin: yağmur",
+        "sub": "Yaprağında sarı leke olan sıraları bul, oraya bordo kur.",
+        "risk": 2
+      },
+      {
+        "t": 74,
+        "ev": "day",
+        "text": "Yağmur",
+        "sub": "Yağmurda ilaç işlemez, salkım toplanmaz.",
+        "weather": "yağmurlu",
+        "temp": 15
+      },
+      {
+        "t": {
+          "from": 77,
+          "step": 14.0,
+          "count": 2
+        },
+        "type": "mildew",
+        "risk": true
+      },
+      {
+        "t": [
+          86,
+          98
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": 110,
+        "ev": "day",
+        "text": "Güneş açtı",
+        "sub": "Salkımlar yeniden olgunlaşıyor. Lekeleri gözle.",
+        "weather": "güneşli",
+        "temp": 19
+      },
+      {
+        "t": [
+          113,
+          118,
+          123,
+          128,
+          133,
+          138,
+          144,
+          150,
+          156,
+          161
+        ],
+        "type": "aphid",
+        "big": [
+          128,
+          144,
+          156,
+          161
+        ]
+      },
+      {
+        "t": 117,
+        "ev": "fore",
+        "text": "Tahmin: sağanak",
+        "sub": "Bu kez üç sıra lekelenecek. Hangileri?",
+        "risk": 3
+      },
+      {
+        "t": 166,
+        "ev": "day",
+        "text": "Sağanak",
+        "sub": "Korunan sıralarda mildiyö zayıf gelir.",
+        "weather": "yağmurlu",
+        "temp": 14
+      },
+      {
+        "t": {
+          "from": 169,
+          "step": 6.6,
+          "count": 5
+        },
+        "type": "mildew",
+        "risk": true
+      },
+      {
+        "t": [
+          174,
+          186
+        ],
+        "type": "aphid"
+      },
+      {
+        "t": 206,
+        "ev": "day",
+        "text": "BÜYÜK DALGA",
+        "sub": "Ana bit yavrularıyla geliyor. Duvarını ve evlerini hazırla!",
+        "weather": "güneşli",
+        "temp": 20,
+        "fin": true
+      },
+      {
+        "t": [
+          216
+        ],
+        "type": "aphid",
+        "boss": true
+      },
+      {
+        "t": [
+          126,
+          147,
+          215.0,
+          220.0,
+          225.0,
+          230.0,
+          235.0,
+          240.0,
+          245.0
+        ],
+        "type": "aphid",
+        "kanat": true
+      },
+      {
+        "t": {
+          "from": 211,
+          "step": 1.1,
+          "count": 40
+        },
+        "type": "aphid",
+        "big": {
+          "every": 3,
+          "offset": 2
+        }
+      }
+    ]
   }
 }

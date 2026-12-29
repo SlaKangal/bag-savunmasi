@@ -113,3 +113,4 @@ Testler Playwright (Python) ve Chrome kullanır. Sonuçlar bot ve emülasyon son
 - v30: kuş kovalamada soluklanma 1,8 sn ve yakınlık şartı; hızlı oyuncu yalnız dokunarak 1 yıldız alır (kus_denge.py 'HIZLI OYUNCU'). Sıla: 5. bölüm zevkli.
 - v32: 4. bölüm ikinci yağmur sertleşti (4 riskli sıra, 46 sn, son bit dalgası 16); 3 yıldız = bütün riskli sıralar korunmuş + hasat en az %92. Plan: 6. bölümden sonra damla yok, ipucu yapraktaki sarı leke; 10+ yağmur olasılıklı.
 - v33: arkadaş testi ('neyi neye ekeceğimi bilemedim', 'kale savunması gibi olsa daha çok sarardı', 'genel olarak iyi'). 79-neyi-nereye.js: zararlı başında araç, kartta hedef resmi, parlayan sıra, yanlış araçta neden, kürek 6 sn iade; tests/neyi_nereye.py.
+- v34: 6. bölüm Bağ bozumu (iç kimlik 7, best7; 79b-bag-bozumu.js): salkım toplama (22 kasa), sarı leke (damla yok), güçlendirilebilir duvar, kanatlı bit, ana bit, büyük dalga. Toplam 18 yıldız. tests/bozum.py, tests/bozum_denge.py.

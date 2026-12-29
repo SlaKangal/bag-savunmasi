@@ -25,6 +25,7 @@ function draw() {
   drawHUD(t);
   drawChip(t);
   if (S.banner) drawBanner(S.banner, t);
+  if (S.boz) { bozCiz(t); bozHud(t); }
   neyiCiz(t);
   bilgiCiz(t);
   if (S.state === 'play') gelCiz(t);

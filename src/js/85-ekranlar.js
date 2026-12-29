@@ -8,9 +8,11 @@ const MAP = [
   { id: 3, el: 'l3', month: 'Temmuz', icon: 'sicak', title: 'Yaz sıcağı', dur: '~3,5 dk', desc: 'Külleme ve kükürt: sıcakta yanık mı, külleme mi?', best: 'best3' },
   { id: 2, el: 'go', month: 'Eylül', icon: 'uzum', title: 'Dört günlük sezon', dur: '~5 dk', desc: 'Hepsi bir arada: yaprak biti, mildiyö, güve ve ilacın bedeli.', best: 'best' },
   { id: 4, el: 'l4', month: 'Nisan', icon: 'yagmur', title: 'Ertesi bahar', dur: '~4 dk', desc: 'Tahmini oku: yağmurdan önce doğru sıraları koru.', best: 'best4' },
-  { id: 6, el: 'l6', month: 'Ağustos', icon: 'kus', title: 'Sığırcık sürüsü', dur: '~4 dk', desc: 'Kuşlar üzüme göz dikti: kovala, korkut ya da ağ ger.', best: 'best6' }
+  { id: 6, el: 'l6', month: 'Ağustos', icon: 'kus', title: 'Sığırcık sürüsü', dur: '~4 dk', desc: 'Kuşlar üzüme göz dikti: kovala, korkut ya da ağ ger.', best: 'best6' },
+  { id: 7, el: 'l7', month: 'Eylül', icon: 'kasa', title: 'Bağ bozumu', dur: '~4,5 dk', desc: 'Topla, lekeyi bul, duvarı ör. Büyük dalga geliyor.', best: 'best7' }
 ];
 const MAP_ICON = {
+  kasa: '<svg viewBox="0 0 40 40"><g stroke="#3b1048" stroke-width="1.5"><circle cx="12" cy="16" r="5" fill="#8a44a0"/><circle cx="20" cy="13" r="5" fill="#6b2d7e"/><circle cx="28" cy="16" r="5" fill="#8a44a0"/><circle cx="16" cy="20" r="5" fill="#6b2d7e"/><circle cx="24" cy="20" r="5" fill="#8a44a0"/></g><path d="M20 9c2-5 7-6 11-4-2 4-6 6-11 4z" fill="#7cb342" stroke="#3c6a1d" stroke-width="1.5"/><path d="M4 20h32l-3 15H7z" fill="#c98d52" stroke="#6a4022" stroke-width="2" stroke-linejoin="round"/><path d="M5 25h30M6.500 30h27" stroke="#6a4022" stroke-width="1.8"/></svg>',
   kus: '<svg viewBox="0 0 40 40"><path d="M7 22c2-8 9-12 16-10 3-4 9-4 11 0l4 2-4 2c0 9-7 15-16 14L6 34l5-6c-2-1-4-3-4-6z" fill="#3d3a52" stroke="#1f1d2c" stroke-width="2" stroke-linejoin="round"/><path d="M13 21c5-3 10-2 13 1-3 5-9 6-13-1z" fill="#68408c"/><circle cx="30" cy="14" r="1.7" fill="#fff"/><path d="M34 13l5 1.500-5 2z" fill="#e6a93c"/></svg>',
   yagmur: '<svg viewBox="0 0 40 40"><path d="M11 24a7 7 0 0 1 1-14 9 9 0 0 1 17 2 6 6 0 0 1 0 12z" fill="#b9c9d6" stroke="#6f8596" stroke-width="2"/><g stroke="#4a90c2" stroke-width="3" stroke-linecap="round"><path d="M14 29l-2 5M21 29l-2 5M28 29l-2 5"/></g></svg>',
   gece: '<svg viewBox="0 0 40 40"><path d="M25 6a14 14 0 1 0 9 22A12 12 0 0 1 25 6z" fill="#ffe9a8" stroke="#c9a24a" stroke-width="2"/></svg>',
@@ -26,7 +28,7 @@ const KILIT = '<svg viewBox="0 0 40 40"><path d="M13 19v-5a7 7 0 0 1 14 0v5" fil
 // Sıradaki bölüm: yıldızı olmayan ilk açık bölüm; hepsi oynandıysa yıldızı eksik ilk bölüm.
 function siradaki() { const a = MAP.filter((m, i) => levelOpen(i)); return a.find(m => !store.get(m.best, 0)) || a.find(m => store.get(m.best, 0) < 3) || null; }
 // Mevsim yolu: düğümler YOL noktalarında durur, son noktadan sonra patika tepelerin ardına kıvrılır (yeni bölümlere yer).
-const YOL = [[10, 40], [30, 37], [50, 46], [70, 37], [88.5, 46]], YOL_D = ['M-10 122C20 116 46 86 76 80', 'M76 80C126 70 178 70 228 74', 'M228 74C280 76 330 90 380 92', 'M380 92C432 94 480 76 532 74', 'M532 74C580 72 630 88 673 92', 'M673 92C704 94 736 84 770 66'];
+const YOL = [[8.7, 40], [25, 37], [41.5, 46], [58, 37], [74.5, 46], [90.5, 37]], YOL_D = ['M-10 122C16 116 40 86 66 80', 'M66 80C106 70 148 70 190 74', 'M190 74C232 78 274 90 315 92', 'M315 92C358 94 398 76 441 74', 'M441 74C482 74 524 90 566 92', 'M566 92C608 94 648 76 688 74', 'M688 74C716 72 742 62 770 52'];
 function yolCiz(acik, yeni) { // yeni: kilidi şimdi açılan düğümün sırası
   // telli asma sırası: direkler, yaprak kümesi, birkaç salkım
   const sira = (x, y, n, k, c, c2) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${Array.from({ length: Math.floor(n / 2) + 1 }, (_, i) => `M${i * 24} 0v-22`).join('')}" stroke="#5f4029" stroke-width="2.6" stroke-linecap="round"/>${Array.from({ length: n * 2 + 1 }, (_, i) => `<ellipse cx="${i * 6}" cy="${-17 - (i * 5 % 4)}" rx="6.5" ry="${6 + i * 3 % 3}" fill="${i % 3 ? c : c2}"/>`).join('')}${Array.from({ length: n }, (_, i) => `<path d="M${i * 12 + 3}-12h6l-3 8z" fill="#5a3479" stroke="#5a3479" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}</g>`;
@@ -114,7 +116,7 @@ function wireEnd(id) {
 }
 // Yanlış yoksa verilecek makul hedef.
 const hedef = (hv, stars, esik) => stars < 3 ? `3 yıldız için hasadı en az %${esik} ile bitir.` : hv < 100 ? 'Hedefi büyüt: hasadı hiç kayıpsız bitirmeyi dene.' : 'Aynı sonucu daha az araçla almayı dene.';
-function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); if (S.level === 4) return endScreen4(); if (S.level === 5) return endScreen5(); if (S.level === 6) return endScreen6(); endScreen2(); }
+function endScreen() { if (S.level === 1) return endScreen1(); if (S.level === 3) return endScreen3(); if (S.level === 4) return endScreen4(); if (S.level === 5) return endScreen5(); if (S.level === 6) return endScreen6(); if (S.level === 7) return endScreen7(); endScreen2(); }
 function endScreen4() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), lb = S.lossBy || {}, mil = Math.round(lb.mildew || 0), bit = Math.round(lb.aphid || 0), ok = S.riskOk || 0, al = S.riskAll || 0;
   const prev = store.get('best4', 0), stars = win ? (hv >= 92 && ok === al ? 3 : hv >= 80 ? 2 : 1) : 0; if (stars > prev) store.set('best4', stars);
@@ -133,8 +135,17 @@ function endScreen6() {
   <div class="facts"><div>Korkuluk ucuzdur ama üç uçuştan sonra kuşlar ona alışır. Ağ pahalıdır, bir kez gerilir ve hep korur.</div>
   <div><b>Gerçekte de böyle:</b> Sığırcık sürüleri olgun üzüme gelir. Korkuluk ve ses gibi ürkütücülerin etkisi, kuşlar alıştıkça azalır; bu yüzden yeri ve türü sık sık değiştirilir. En güvenilir yöntem ağdır.</div></div>` });
 }
+function endScreen7() {
+  const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), lb = S.lossBy || {}, mil = Math.round(lb.mildew || 0), bit = Math.round(lb.aphid || 0), ok = S.riskOk || 0, al = S.riskAll || 0, ka = S.kasa;
+  const prev = store.get('best7', 0), stars = win ? (hv >= 85 && ka >= BOZ.hedef3 ? 3 : ka >= BOZ.hedef2 ? 2 : 1) : 0; if (stars > prev) store.set('best7', stars);
+  const iyi = S.bossOl && win ? `Ana biti durdurdun ve ${ka} kasa üzüm topladın.` : al && ok === al ? 'Lekeli sıraların hepsini kendin buldun ve zamanında korudun.' : ka ? `${ka} kasa üzüm topladın.` : 'Bozumun nasıl işlediğini gördün.';
+  const sonra = mil > 5 && ok < al ? `Tahmin çıkınca yapraklara bak: ${al} lekeli sıranın ${ok} tanesini koruyabildin.` : bit > 5 ? (S.duvN ? 'Büyük dalgadan önce uğur böceği evlerini geliştir, ana bitin sırasına ikincisini koy.' : 'Büyük dalgadan önce taş duvarı güçlendir: duvara dokunman yeter.') : ka < BOZ.hedef3 ? `3 yıldız için ${BOZ.hedef3} kasa topla: ${S.kacan} salkım elinden kaçtı.` : hedef(hv, stars, 85);
+  sonuc({ id: 7, win, hv, stars, prev, title: !win ? 'Bu kez olmadı' : stars === 3 ? 'Bereketli bir bozum!' : 'Bozum tamamlandı', alt: win ? `${ka} kasa üzüm` : 'Hasat %70\'in altına düştü.', iyi, sonra, analiz: `<div class="stat"><div><b>${ka}</b><span>toplanan kasa</span></div><div><b>${S.kacan}</b><span>kaçan salkım</span></div><div><b>${ok}/${al}</b><span>bulunan lekeli sıra</span></div><div><b>${S.duvN || 0}</b><span>duvar işi</span></div></div>
+  <div class="facts"><div>Kayıplar: mildiyö %${mil}, yaprak biti %${bit}. 3 yıldız: ${BOZ.hedef3} kasa ve en az %85 hasat.</div>
+  <div><b>Gerçekte de böyle:</b> Mildiyönün ilk belirtisi yaprağın üst yüzünde sarımsı, yağ damlamış gibi görünen lekelerdir. Yaprak bitleri döllenmeden canlı yavru doğurabildiği için sayıları kısa sürede katlanır.</div></div>` });
+}
 // ----- Bağın gelişimi: toplam yıldız arttıkça bağa yeni bir şey eklenir (yalnızca görünüm) -----
-const GELISIM = [[1, 'Arı kovanları'], [3, 'Onarılan kulübe'], [5, 'Eski kuyu'], [7, 'Korkuluk'], [9, 'Bağ ışıkları'], [12, 'Hasat sofrası'], [15, 'Şenlik bayrakları']];
+const GELISIM = [[1, 'Arı kovanları'], [3, 'Onarılan kulübe'], [5, 'Eski kuyu'], [7, 'Korkuluk'], [9, 'Bağ ışıkları'], [12, 'Hasat sofrası'], [15, 'Şenlik bayrakları'], [18, 'Şıra fıçıları']];
 const topYildiz = () => MAP.reduce((a, m) => a + store.get(m.best, 0), 0);
 function endScreen3() {
   const win = S.state === 'win', hv = Math.max(0, Math.round(S.harvest)), burn = S.lossBurn || 0, lb = S.lossBy || {};
